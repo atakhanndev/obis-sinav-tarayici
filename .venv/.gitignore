@@ -1,0 +1,42 @@
+# Python önbellek ve derlenmiş dosyalar
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Sanal ortamlar
+venv/
+.venv/
+env/
+ENV/
+
+# Ortam değişkenleri ve gizli anahtarlar
+.env
+.env.*
+!.env.example
+
+# Çalışma zamanı taramaları ve benchmark geçici dosyaları
+storage/scans/*
+storage/_bench_tmp/
+storage/*.webp
+*.tmp
+*.log
+
+# Elle indirilen örnek/test PDF çıktıları (istersen takip etmeyebilirsin)
+*_ornek_sinav.pdf
+*_hizli_demo.pdf
+
+# Test ve analiz önbellekleri
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+htmlcov/
+.coverage
+
+# Editör ve işletim sistemi dosyaları
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
