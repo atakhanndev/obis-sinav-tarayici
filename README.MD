@@ -230,10 +230,11 @@ Gerçek saha kullanımında hiçbir akademisyenin Word'e tek tek QR yapıştırm
 
 ## Lisans
 
-Bu proje [MIT Lisansı](LICENSE) ile lisanslanmıştır. *(Depoya `LICENSE` dosyasını eklediğinde bu bağlantı otomatik aktif olur.)*
+Bu proje [MIT Lisansı](LICENSE) ile lisanslanmıştır.
 
 ---
 
 <div align="center">
-  Geliştirici: <strong>Atakhan Özfidan</strong> • <a href="https://github.com/atakhanndev">github.com/atakhanndev</a>
+  Geliştirici: <strong>Atakhan Özfidan</strong> • <a href="https://github.com/atakhanndev">github.com/atakhanndev</a> & <strong>Gemini</strong> • <a href="https://gemini.google.com/">gemini.google.com/</a>
+  
 </div>
