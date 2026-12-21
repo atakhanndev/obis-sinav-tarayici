@@ -7,7 +7,6 @@
   <style>
     :root {
       --navy: #0f172a;
-      --navy-soft: #1e293b;
       --bg: #f1f5f9;
       --card: #ffffff;
       --text: #0f172a;
@@ -27,7 +26,6 @@
     }
 
     * { box-sizing: border-box; }
-
     body {
       margin: 0;
       font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
@@ -36,7 +34,6 @@
       line-height: 1.45;
     }
 
-    /* Üst Bar */
     .topbar {
       background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
       color: #fff;
@@ -44,237 +41,147 @@
       box-shadow: 0 4px 16px rgba(15, 23, 42, 0.18);
     }
     .topbar-inner {
-      max-width: 1200px;
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 14px;
+      max-width: 1240px; margin: 0 auto;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px;
     }
     .brand { display: flex; align-items: center; gap: 12px; }
     .brand-icon {
-      width: 42px;
-      height: 42px;
-      border-radius: 10px;
-      background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
+      width: 42px; height: 42px; border-radius: 10px;
+      background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.22);
+      display: grid; place-items: center; flex-shrink: 0;
     }
     .brand h1 { margin: 0; font-size: 19px; font-weight: 700; letter-spacing: -0.01em; }
     .brand-meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 2px; }
     .brand-sub { font-size: 12.5px; color: #cbd5e1; }
     .demo-pill {
-      display: inline-block;
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.03em;
-      background: rgba(56, 189, 248, 0.18);
-      color: #bae6fd;
+      display: inline-block; padding: 2px 8px; border-radius: 999px;
+      font-size: 11px; font-weight: 700; letter-spacing: 0.03em;
+      background: rgba(56, 189, 248, 0.18); color: #bae6fd;
       border: 1px solid rgba(125, 211, 252, 0.35);
     }
     .topbar-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
     .topbar select {
-      background: rgba(255, 255, 255, 0.1);
-      color: #fff;
+      background: rgba(255, 255, 255, 0.1); color: #fff;
       border: 1px solid rgba(255, 255, 255, 0.25);
-      border-radius: 8px;
-      padding: 8px 12px;
-      font: inherit;
-      font-size: 13px;
-      max-width: 300px;
+      border-radius: 8px; padding: 8px 12px; font: inherit; font-size: 13px; max-width: 360px;
     }
     .topbar select option { color: #0f172a; background: #fff; }
     .btn-ghost {
-      background: rgba(255, 255, 255, 0.08);
-      color: #e2e8f0;
+      background: rgba(255, 255, 255, 0.08); color: #e2e8f0;
       border: 1px solid rgba(255, 255, 255, 0.24);
-      padding: 8px 12px;
-      border-radius: 8px;
-      font: inherit;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
+      padding: 8px 12px; border-radius: 8px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer;
     }
     .btn-ghost:hover { background: rgba(255, 255, 255, 0.18); }
 
-    /* Ana Alan */
-    .wrap { max-width: 1200px; margin: 0 auto; padding: 22px 24px 40px; }
+    .wrap { max-width: 1240px; margin: 0 auto; padding: 20px 24px 40px; }
 
-    /* Tanıtım / Özet Şeridi */
-    .hero-strip {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 18px 20px;
-      margin-bottom: 18px;
-      box-shadow: var(--shadow);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 16px;
+    /* KVKK & On-Premise Şeridi */
+    .kvkk-strip {
+      background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 11px;
+      padding: 9px 14px; margin-bottom: 16px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+      font-size: 12.5px; color: #166534;
     }
-    .hero-text { max-width: 620px; }
+    .kvkk-left { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .kvkk-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+    .hero-strip {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      padding: 18px 20px; margin-bottom: 16px; box-shadow: var(--shadow);
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;
+    }
+    .hero-text { max-width: 680px; }
     .hero-text h2 { margin: 0 0 4px; font-size: 16.5px; }
     .hero-text p { margin: 0; font-size: 13.5px; color: var(--muted); }
     .metric-chip {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      background: #f8fafc;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 14px;
+      display: flex; align-items: center; gap: 10px;
+      background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; padding: 10px 14px;
     }
-    .metric-chip strong { font-size: 15px; color: var(--primary-dark); display: block; }
+    .metric-chip strong { font-size: 14.5px; color: var(--primary-dark); display: block; }
     .metric-chip span { font-size: 12px; color: var(--muted); }
 
-    /* Canlı Akış Stepper */
-    .stepper {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
-      margin-bottom: 18px;
-    }
+    .stepper { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 16px; }
     @media (max-width: 780px) { .stepper { grid-template-columns: repeat(2, 1fr); } }
     .step-item {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 12px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      box-shadow: var(--shadow);
-      font-size: 13px;
-      color: var(--muted);
+      background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+      padding: 10px 12px; display: flex; align-items: center; gap: 10px;
+      box-shadow: var(--shadow); font-size: 13px; color: var(--muted);
     }
     .step-num {
-      width: 26px;
-      height: 26px;
-      border-radius: 50%;
-      background: #e2e8f0;
-      color: #475569;
-      font-weight: 700;
-      font-size: 12px;
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
+      width: 26px; height: 26px; border-radius: 50%; background: #e2e8f0; color: #475569;
+      font-weight: 700; font-size: 12px; display: grid; place-items: center; flex-shrink: 0;
     }
     .step-item.active { border-color: var(--primary); color: var(--text); font-weight: 600; background: var(--primary-soft); }
     .step-item.active .step-num { background: var(--primary); color: #fff; }
     .step-item.done { border-color: #bbf7d0; color: var(--ok); font-weight: 600; }
     .step-item.done .step-num { background: var(--ok); color: #fff; }
 
-    /* Kartlar & Grid */
     .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 18px;
-      margin-bottom: 18px;
-      box-shadow: var(--shadow);
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      padding: 18px; margin-bottom: 18px; box-shadow: var(--shadow);
     }
-    .action-grid {
-      display: grid;
-      grid-template-columns: 1fr 1.35fr;
-      gap: 16px;
-      align-items: stretch;
-    }
-    @media (max-width: 820px) { .action-grid { grid-template-columns: 1fr; } }
+    .action-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 16px; align-items: stretch; }
+    @media (max-width: 860px) { .action-grid { grid-template-columns: 1fr; } }
 
     .action-box {
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 16px;
-      background: #f8fafc;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 12px;
+      border: 1px solid var(--border); border-radius: 12px; padding: 16px; background: #f8fafc;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
     }
     .action-box h3 { margin: 0 0 4px; font-size: 14.5px; }
     .action-box p { margin: 0; font-size: 12.5px; color: var(--muted); }
+    .chk-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px; margin-bottom: 12px; }
+    @media (max-width: 600px) { .chk-grid { grid-template-columns: 1fr; } }
+    .chk-label { display: flex; align-items: center; gap: 7px; font-size: 12.5px; color: #334155; cursor: pointer; }
 
     .dropzone {
-      border: 2px dashed #93c5fd;
-      border-radius: 12px;
-      background: #eff6ff;
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      text-align: center;
-      gap: 8px;
-      cursor: pointer;
-      transition: background 0.15s ease, border-color 0.15s ease;
+      border: 2px dashed #93c5fd; border-radius: 12px; background: #eff6ff; padding: 16px;
+      display: flex; flex-direction: column; justify-content: center; align-items: center;
+      text-align: center; gap: 8px; cursor: pointer; transition: background 0.15s ease, border-color 0.15s ease;
     }
-    .dropzone:hover, .dropzone.dragover {
-      background: #dbeafe;
-      border-color: var(--primary);
-    }
+    .dropzone:hover, .dropzone.dragover { background: #dbeafe; border-color: var(--primary); }
     .dropzone strong { font-size: 14px; color: var(--primary-dark); }
     .dropzone span { font-size: 12px; color: #475569; }
     .dropzone input { display: none; }
 
-    /* Form & Butonlar */
     .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
-    select, input[type="text"], input[type="number"], input[type="search"] {
-      font: inherit;
-      font-size: 13.5px;
-      padding: 8px 11px;
-      border-radius: 8px;
-      border: 1px solid #cbd5e1;
-      background: #fff;
-      color: var(--text);
+    select, input[type="text"], input[type="number"], input[type="search"], textarea {
+      font: inherit; font-size: 13.5px; padding: 8px 11px; border-radius: 8px;
+      border: 1px solid #cbd5e1; background: #fff; color: var(--text);
     }
-    select:focus, input:focus {
-      outline: 2px solid rgba(37, 99, 235, 0.25);
-      border-color: var(--primary);
-    }
+    input.invalid { border-color: var(--err); background: #fef2f2; }
+    select:focus, input:focus, textarea:focus { outline: 2px solid rgba(37, 99, 235, 0.25); border-color: var(--primary); }
     button {
-      font: inherit;
-      font-size: 13.5px;
-      font-weight: 600;
-      padding: 9px 14px;
-      border-radius: 8px;
-      border: none;
-      cursor: pointer;
-      background: var(--primary);
-      color: #fff;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      transition: background 0.15s ease;
+      font: inherit; font-size: 13px; font-weight: 600; padding: 8px 13px; border-radius: 8px;
+      border: none; cursor: pointer; background: var(--primary); color: #fff;
+      display: inline-flex; align-items: center; gap: 6px; transition: background 0.15s ease;
     }
     button:hover { background: var(--primary-dark); }
-    button:disabled { opacity: 0.6; cursor: not-allowed; }
+    button:disabled { opacity: 0.55; cursor: not-allowed; }
     button.secondary { background: #e2e8f0; color: var(--text); }
     button.secondary:hover { background: #cbd5e1; }
     button.outline { background: #fff; color: var(--primary-dark); border: 1px solid #bfdbfe; }
     button.outline:hover { background: var(--primary-soft); }
+    button.emerald { background: #15803d; color: #fff; }
+    button.emerald:hover { background: #166534; }
+    button.danger-soft { background: #fee2e2; color: var(--err); padding: 5px 9px; font-size: 12px; }
+    button.danger-soft:hover { background: #fecaca; }
+    button.sm { padding: 5px 10px; font-size: 12px; }
 
-    /* Mesaj Çubuğu */
     .toast {
-      padding: 11px 14px;
-      border-radius: 10px;
-      font-size: 13.5px;
-      font-weight: 500;
-      margin-top: 14px;
-      display: none;
-      align-items: center;
-      gap: 8px;
+      padding: 11px 14px; border-radius: 10px; font-size: 13.5px; font-weight: 500;
+      margin-top: 14px; display: none; align-items: center; gap: 8px;
     }
     .toast.show { display: flex; }
     .toast.ok { background: var(--ok-bg); color: var(--ok); border: 1px solid #bbf7d0; }
     .toast.err { background: var(--err-bg); color: var(--err); border: 1px solid #fecaca; }
     .toast.info { background: var(--primary-soft); color: var(--primary-dark); border: 1px solid #bfdbfe; }
+
+    .perf-bar {
+      display: none; margin-top: 12px; padding: 10px 12px; border-radius: 9px;
+      background: #f8fafc; border: 1px solid var(--border);
+      font-size: 12.5px; color: #334155; flex-wrap: wrap; gap: 10px 14px; align-items: center;
+    }
+    .perf-bar.show { display: flex; }
 
     .spinner {
       width: 15px; height: 15px; border: 2px solid rgba(29, 78, 216, 0.25);
@@ -283,266 +190,188 @@
     }
     @keyframes spin { to { transform: rotate(360deg); } }
 
-    /* KPI Kartları */
-    .stats {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 14px;
-      margin-bottom: 18px;
-    }
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 18px; }
     @media (max-width: 780px) { .stats { grid-template-columns: repeat(2, 1fr); } }
     .stat-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 15px 16px;
-      box-shadow: var(--shadow);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+      padding: 15px 16px; box-shadow: var(--shadow);
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
     }
     .stat-label { font-size: 12.5px; color: var(--muted); }
     .stat-num { font-size: 26px; font-weight: 800; margin-top: 2px; letter-spacing: -0.02em; }
-    .stat-icon {
-      width: 40px; height: 40px; border-radius: 10px;
-      display: grid; place-items: center; flex-shrink: 0;
-    }
+    .stat-icon { width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center; flex-shrink: 0; }
     .ic-blue { background: #eff6ff; color: var(--primary); }
     .ic-green { background: #dcfce7; color: var(--ok); }
     .ic-amber { background: #fef3c7; color: var(--warn); }
     .ic-red { background: #fee2e2; color: var(--err); }
 
-    /* Sekmeler */
     .tabs {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-      margin-bottom: 14px;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 10px;
+      display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px;
+      border-bottom: 1px solid var(--border); padding-bottom: 10px;
     }
-    button.tab-btn {
-      background: transparent;
-      color: var(--muted);
-      border: 1px solid transparent;
-      padding: 8px 13px;
-    }
+    button.tab-btn { background: transparent; color: var(--muted); border: 1px solid transparent; padding: 8px 12px; font-size: 13px; }
     button.tab-btn:hover { background: #e2e8f0; color: var(--text); }
-    button.tab-btn.active {
-      background: var(--navy);
-      color: #fff;
-    }
-    .tab-badge {
-      padding: 1px 7px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 700;
-      background: var(--err);
-      color: #fff;
-    }
+    button.tab-btn.active { background: var(--navy); color: #fff; }
+    .tab-badge { padding: 1px 7px; border-radius: 999px; font-size: 11px; font-weight: 700; background: var(--err); color: #fff; }
     .tab-badge.zero { background: #cbd5e1; color: #475569; }
 
-    /* Rozet & Tablo */
     .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      padding: 3px 9px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 600;
-      white-space: nowrap;
+      display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px;
+      border-radius: 999px; font-size: 11.8px; font-weight: 600; white-space: nowrap;
     }
     .b-ok { background: var(--ok-bg); color: var(--ok); }
     .b-warn { background: var(--warn-bg); color: var(--warn); }
     .b-err { background: var(--err-bg); color: var(--err); }
     .b-blue { background: var(--primary-soft); color: var(--primary-dark); }
+    .b-slate { background: #e2e8f0; color: #334155; }
 
     table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
-    th, td { text-align: left; padding: 12px 10px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+    th, td { text-align: left; padding: 11px 10px; border-bottom: 1px solid var(--border); vertical-align: middle; }
     th { color: var(--muted); font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.04em; background: #f8fafc; }
     tbody tr:hover { background: #f8fafc; }
 
-    .mini-progress {
-      width: 84px; height: 6px; border-radius: 999px; background: #e2e8f0; overflow: hidden; margin-top: 4px;
-    }
+    .mini-progress { width: 84px; height: 6px; border-radius: 999px; background: #e2e8f0; overflow: hidden; margin-top: 4px; }
     .mini-progress > div { height: 100%; background: var(--ok); }
     .mini-progress.incomplete > div { background: var(--warn); }
 
-    .empty-state {
-      text-align: center;
-      padding: 34px 16px;
-      color: var(--muted);
-      font-size: 14px;
-    }
+    .empty-state { text-align: center; padding: 32px 16px; color: var(--muted); font-size: 14px; }
     .empty-state strong { display: block; color: var(--text); margin-bottom: 4px; }
 
-    /* Kontrol Bekleyenler */
-    .review-item {
-      display: grid;
-      grid-template-columns: 190px 1fr;
-      gap: 18px;
-      padding: 16px;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      margin-bottom: 12px;
-      background: #fff;
+    /* Analytics */
+    .kpi-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-bottom: 18px; }
+    @media (max-width: 820px) { .kpi-row { grid-template-columns: repeat(2, 1fr); } }
+    .kpi-box {
+      background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px;
     }
-    @media (max-width: 720px) { .review-item { grid-template-columns: 1fr; } }
-    .thumb {
-      width: 100%;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      cursor: zoom-in;
-      background: #f8fafc;
+    .kpi-box span { display: block; font-size: 11.8px; color: var(--muted); }
+    .kpi-box strong { display: block; font-size: 21px; font-weight: 800; color: var(--navy); margin-top: 2px; }
+    .analytics-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 16px; }
+    @media (max-width: 900px) { .analytics-grid { grid-template-columns: 1fr; } }
+    .panel-box { border: 1px solid var(--border); border-radius: 12px; padding: 15px; background: #f8fafc; }
+    .panel-box h3 { margin: 0 0 10px; font-size: 14.5px; }
+    .q-bar-item {
+      background: #fff; border: 1px solid var(--border); border-radius: 9px; padding: 10px 12px; margin-bottom: 9px;
+    }
+    .q-bar-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 13px; margin-bottom: 6px; }
+    .bar-track { height: 10px; border-radius: 999px; background: #e2e8f0; overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 999px; transition: width 0.25s ease; }
+    .opt-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 7px; font-size: 11.5px; }
+    .opt-pill { padding: 2px 7px; border-radius: 6px; background: #f1f5f9; border: 1px solid var(--border); color: #334155; }
+    .opt-pill.correct { background: var(--ok-bg); border-color: #86efac; color: var(--ok); font-weight: 700; }
+
+    /* Student Portal */
+    .readonly-banner {
+      background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 10px;
+      padding: 10px 14px; margin-bottom: 14px; font-size: 13px; color: #1e3a8a;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+    }
+    .thumb-strip { display: flex; gap: 12px; flex-wrap: wrap; margin: 12px 0; }
+    .thumb-card {
+      width: 128px; border: 1px solid var(--border); border-radius: 8px; padding: 6px; background: #fff; text-align: center;
+    }
+    .thumb-card img { width: 100%; border-radius: 4px; cursor: zoom-in; border: 1px solid #e2e8f0; }
+    .thumb-card span { display: block; font-size: 11.5px; color: var(--muted); margin-top: 4px; }
+    .obj-card {
+      border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; background: #fff; margin-bottom: 10px;
     }
 
-    /* Karşılaştırma / Tanıtım Sekmesi */
-    .compare-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
-      margin-bottom: 18px;
+    /* OBİS Mock */
+    .check-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 16px; }
+    @media (max-width: 720px) { .check-grid { grid-template-columns: 1fr; } }
+    .check-card {
+      border: 1px solid var(--border); border-radius: 10px; padding: 11px 13px; background: #fff;
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
     }
+    .check-card.ok { border-left: 4px solid var(--ok); }
+    .check-card.warn { border-left: 4px solid var(--warn); }
+    .check-card.blocker { border-left: 4px solid var(--err); }
+    pre.json-view {
+      background: #0f172a; color: #e2e8f0; border-radius: 10px; padding: 14px;
+      font-size: 12px; line-height: 1.5; max-height: 360px; overflow: auto; margin: 0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    .review-item {
+      display: grid; grid-template-columns: 185px 1fr; gap: 18px;
+      padding: 16px; border: 1px solid var(--border); border-radius: 12px; margin-bottom: 12px; background: #fff;
+    }
+    @media (max-width: 720px) { .review-item { grid-template-columns: 1fr; } }
+    .thumb { width: 100%; border: 1px solid var(--border); border-radius: 8px; cursor: zoom-in; background: #f8fafc; }
+
+    .blank-panel { margin-top: 16px; border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; background: #f8fafc; }
+    .blank-panel summary { cursor: pointer; font-weight: 600; font-size: 13.5px; color: #334155; }
+
+    .setup-box { border: 1px solid var(--border); border-radius: 12px; padding: 16px; background: #f8fafc; margin-bottom: 18px; }
+    .setup-box h3 { margin: 0 0 8px; font-size: 15px; }
+
+    .key-grid { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+    .key-chip {
+      display: flex; align-items: center; gap: 6px; padding: 6px 10px;
+      background: #fff; border: 1px solid var(--border); border-radius: 8px; font-size: 13px;
+    }
+    .key-chip select { padding: 4px 6px; font-size: 13px; }
+
+    .compare-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 18px; }
     @media (max-width: 780px) { .compare-grid { grid-template-columns: 1fr; } }
-    .compare-card {
-      border-radius: 12px;
-      padding: 18px;
-      border: 1px solid var(--border);
-    }
+    .compare-card { border-radius: 12px; padding: 18px; border: 1px solid var(--border); }
     .compare-card.old { background: #fff5f5; border-color: #fecaca; }
     .compare-card.new { background: #f0fdf4; border-color: #bbf7d0; }
     .compare-card h3 { margin: 0 0 10px; font-size: 15.5px; }
     .compare-card ul { margin: 0; padding-left: 18px; font-size: 13.5px; }
     .compare-card li { margin-bottom: 6px; }
-    .arch-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-    }
+    .arch-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
     @media (max-width: 780px) { .arch-grid { grid-template-columns: 1fr; } }
-    .arch-card {
-      background: #f8fafc;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 14px;
-    }
+    .arch-card { background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; padding: 14px; }
     .arch-card strong { display: block; margin-bottom: 4px; font-size: 13.5px; color: var(--primary-dark); }
-    .arch-card p { margin: 0; font-size: 12.5px; color: var(--muted); }
+    .arch-card p { margin: 0; font-size: 12.8px; color: var(--muted); }
 
-    /* Bölünmüş Ekran Modal */
     .modal {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.78);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 18px;
-      z-index: 60;
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.78);
+      display: flex; align-items: center; justify-content: center; padding: 18px; z-index: 60;
     }
     .modal.hidden { display: none; }
     .modal-shell {
-      background: #fff;
-      border-radius: 14px;
-      width: 100%;
-      max-width: 1120px;
-      max-height: 92vh;
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-      box-shadow: var(--shadow-lg);
+      background: #fff; border-radius: 14px; width: 100%; max-width: 1180px; max-height: 92vh;
+      display: flex; flex-direction: column; overflow: hidden; box-shadow: var(--shadow-lg);
     }
     .modal-head {
-      padding: 14px 18px;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      background: #f8fafc;
+      padding: 14px 18px; border-bottom: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; background: #f8fafc;
     }
-    .modal-body {
-      display: grid;
-      grid-template-columns: 1.45fr 1fr;
-      overflow: hidden;
-      flex: 1;
-      min-height: 460px;
-    }
-    @media (max-width: 860px) {
-      .modal-body { grid-template-columns: 1fr; overflow: auto; }
-    }
-    .pane-left {
-      background: #e2e8f0;
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-    }
+    .modal-body { display: grid; grid-template-columns: 1.35fr 1fr; overflow: hidden; flex: 1; min-height: 480px; }
+    @media (max-width: 860px) { .modal-body { grid-template-columns: 1fr; overflow: auto; } }
+    .pane-left { background: #e2e8f0; display: flex; flex-direction: column; overflow: hidden; }
     .viewer-toolbar {
-      padding: 8px 12px;
-      background: #cbd5e1;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
+      padding: 8px 12px; background: #cbd5e1;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
     }
-    .viewer-canvas {
-      flex: 1;
-      overflow: auto;
-      padding: 16px;
-      display: flex;
-      justify-content: center;
-      align-items: flex-start;
-    }
+    .viewer-canvas { flex: 1; overflow: auto; padding: 16px; display: flex; justify-content: center; align-items: flex-start; }
     .viewer-canvas img {
-      max-width: 100%;
-      height: auto;
-      background: #fff;
-      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.22);
-      border-radius: 4px;
-      transition: transform 0.2s ease, width 0.2s ease;
-      transform-origin: center top;
+      max-width: 100%; height: auto; background: #fff;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.22); border-radius: 4px;
+      transition: transform 0.2s ease, width 0.2s ease; transform-origin: center top;
     }
     .viewer-canvas img.zoomed { max-width: none; width: 155%; }
     .pane-right {
-      padding: 18px;
-      overflow-y: auto;
-      border-left: 1px solid var(--border);
-      background: #fff;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
+      padding: 16px 18px; overflow-y: auto; border-left: 1px solid var(--border);
+      background: #fff; display: flex; flex-direction: column; gap: 14px;
     }
     .score-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      padding: 9px 10px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      background: #f8fafc;
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px; background: #f8fafc;
     }
+    .omr-table th, .omr-table td { padding: 7px 6px; font-size: 12.5px; }
     .score-total-box {
-      padding: 12px 14px;
-      border-radius: 10px;
-      background: var(--primary-soft);
-      border: 1px solid #bfdbfe;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+      padding: 11px 14px; border-radius: 10px; background: var(--primary-soft); border: 1px solid #bfdbfe;
+      display: flex; justify-content: space-between; align-items: center;
     }
-    .score-total-box strong { font-size: 20px; color: var(--primary-dark); }
+    .score-total-box.err { background: var(--err-bg); border-color: #fecaca; }
+    .score-total-box strong { font-size: 19px; color: var(--primary-dark); }
+    .score-total-box.err strong { color: var(--err); }
+    .inline-err { font-size: 12.5px; color: var(--err); font-weight: 600; margin: 6px 0 0; }
     .hidden { display: none !important; }
     .muted-note { font-size: 12px; color: var(--muted); margin: 0; }
-    .footer {
-      text-align: center;
-      font-size: 12px;
-      color: var(--muted);
-      margin-top: 24px;
-    }
+    .footer { text-align: center; font-size: 12px; color: var(--muted); margin-top: 24px; }
   </style>
 </head>
 <body>
@@ -564,7 +393,7 @@
           <h1>OBİS Sınav Tarama &amp; Eşleştirme</h1>
           <div class="brand-meta">
             <span class="brand-sub">QR Kodlu Akıllı Evrak Tanımlama Kavram Kanıtı</span>
-            <span class="demo-pill">VERİTABANSIZ DEMO</span>
+            <span class="demo-pill">ON-PREMISE DEMO • PAKET 3</span>
           </div>
         </div>
       </div>
@@ -579,13 +408,27 @@
   </header>
 
   <main class="wrap">
-    <!-- Değer Önerisi -->
+    <!-- KVKK / On-Premise Durum Şeridi -->
+    <section class="kvkk-strip" aria-label="Gizlilik ve yerel çalışma bilgisi">
+      <div class="kvkk-left">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+        </svg>
+        <strong>KVKK / Yerel Barındırma (On-Premise):</strong>
+        <span>Öğrenci verileri dış buluta çıkmaz (dış ağ çağrısı: 0). Tüm kayıtlar demo oturumu boyunca yerel bellekte tutulur.</span>
+      </div>
+      <div class="kvkk-right">
+        <span id="diskUsageLabel">Geçici tarama: 0 WebP (0 KB)</span>
+        <button type="button" class="secondary sm" id="cleanupOrphansBtn">Artık Dosyaları Temizle</button>
+      </div>
+    </section>
+
     <section class="hero-strip">
       <div class="hero-text">
-        <h2>Tek tarama ile klasik ve test sınavlarını öğrencilere otomatik bağlayın</h2>
+        <h2>Tek tarama ile klasik, test (OMR) ve karma sınavları otomatik okuyun</h2>
         <p>
-          Bu prototip veritabanı kurmadan bellekte çalışır: imzalı QR kodlu örnek PDF üretir, yüklenen toplu taramayı
-          sayfalara ayırır, ters taramaları düzeltir ve sorunlu kağıtları ayrı bir havuzda izole eder.
+          QR kod eşleştirme, optik okuma, istatistik analizi, öğrenci itiraz önizlemesi ve OBİS aktarım sözleşmesini
+          tek bir veritabansız yerel prototipte deneyimleyin.
         </p>
       </div>
       <div class="metric-chip">
@@ -594,47 +437,38 @@
           <polyline points="12 7 12 12 15 15"></polyline>
         </svg>
         <div>
-          <strong>300 öğrenci × 20 soru</strong>
-          <span>6.000 manuel giriş yerine 1 PDF</span>
+          <strong>Klasik + OMR + Duplex</strong>
+          <span>Uçtan uca kavram kanıtı</span>
         </div>
       </div>
     </section>
 
-    <!-- Canlı Akış Stepper -->
     <section class="stepper" aria-label="Demo adımları">
-      <div class="step-item active" id="step1">
-        <span class="step-num">1</span><span>Örnek QR PDF İndir</span>
-      </div>
-      <div class="step-item" id="step2">
-        <span class="step-num">2</span><span>Tarama PDF'i Yükle</span>
-      </div>
-      <div class="step-item" id="step3">
-        <span class="step-num">3</span><span>Hataları Kontrol Et</span>
-      </div>
-      <div class="step-item" id="step4">
-        <span class="step-num">4</span><span>Bölünmüş İnceleme</span>
-      </div>
+      <div class="step-item active" id="step1"><span class="step-num">1</span><span>Örnek Demo veya PDF</span></div>
+      <div class="step-item" id="step2"><span class="step-num">2</span><span>QR, OMR &amp; Duplex</span></div>
+      <div class="step-item" id="step3"><span class="step-num">3</span><span>Hataları Kontrol Et</span></div>
+      <div class="step-item" id="step4"><span class="step-num">4</span><span>Analiz &amp; OBİS Önizleme</span></div>
     </section>
 
-    <!-- Yükleme ve Test Alanı -->
     <section class="card">
       <div class="action-grid">
         <div class="action-box">
           <div>
-            <h3>1. Örnek Sınav Paketi Oluştur</h3>
-            <p>
-              Kayıtlı demo öğrenciler için HMAC imzalı QR kodlu çok sayfalı PDF üretir.
-              Yedek kağıt senaryosunu göstermek için QR'sız 1 sayfa ekleyebilirsin.
-            </p>
+            <h3>1. Stres Testi Ayarları &amp; Hızlı Demo</h3>
+            <p>Örnek PDF seçeneklerini belirleyip tek tıkla bellekte çalıştırabilir veya indirip yükleyebilirsiniz.</p>
           </div>
           <div>
-            <label style="display:flex;align-items:center;gap:7px;font-size:12.5px;color:#334155;margin-bottom:10px;cursor:pointer;">
-              <input type="checkbox" id="includeBroken" checked />
-              Test için 1 adet QR'sız (yedek) sayfa ekle
-            </label>
+            <div class="chk-grid">
+              <label class="chk-label"><input type="checkbox" id="includeBroken" checked /> QR'sız yedek sayfa ekle</label>
+              <label class="chk-label"><input type="checkbox" id="simulateMarks" checked /> OMR örnek işaretleme yap</label>
+              <label class="chk-label"><input type="checkbox" id="includeBlank" checked /> Duplex boş arka sayfa ekle</label>
+              <label class="chk-label"><input type="checkbox" id="includeShadow" checked /> 180° ters &amp; gölgeli sayfa testi</label>
+            </div>
             <div class="row">
+              <button type="button" class="emerald" id="quickDemoBtn">Tek Tıkla Demo Çalıştır</button>
               <button type="button" id="downloadSampleBtn">Örnek PDF İndir</button>
-              <button type="button" class="outline" id="exportJsonBtn">JSON Raporu</button>
+              <button type="button" class="outline" id="exportCsvBtn">Excel (CSV)</button>
+              <button type="button" class="outline" id="exportJsonBtn">JSON</button>
             </div>
           </div>
         </div>
@@ -647,34 +481,30 @@
             <line x1="12" y1="3" x2="12" y2="15"></line>
           </svg>
           <strong>2. Taranmış PDF'i buraya sürükle veya tıkla</strong>
-          <span>Sayfalar gri tonlamalı WebP'ye dönüştürülür, ters/yan taramalar düzeltilir ve QR imzaları doğrulanır.</span>
+          <span>Fotokopi makinesi taraması veya gölgeli telefon PDF'leri otomatik işlenir.</span>
+          <label class="chk-label" style="margin-top:4px;" onclick="event.stopPropagation();">
+            <input type="checkbox" id="skipBlankUpload" checked />
+            Yüklemede boş arka sayfaları otomatik atla
+          </label>
         </label>
       </div>
 
       <div id="statusToast" class="toast" role="status" aria-live="polite"></div>
+      <div id="perfBar" class="perf-bar"></div>
     </section>
 
-    <!-- KPI Kartları -->
     <section class="stats">
       <div class="stat-card">
-        <div>
-          <div class="stat-label">Eşleşen Öğrenci</div>
-          <div class="stat-num" id="statPapers">0</div>
-        </div>
+        <div><div class="stat-label">Eşleşen Öğrenci</div><div class="stat-num" id="statPapers">0</div></div>
         <div class="stat-icon ic-blue">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
             <circle cx="9" cy="7" r="4"></circle>
-            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
-            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
           </svg>
         </div>
       </div>
       <div class="stat-card">
-        <div>
-          <div class="stat-label">Eksiksiz Kağıt</div>
-          <div class="stat-num" id="statComplete">0</div>
-        </div>
+        <div><div class="stat-label">Eksiksiz Kağıt</div><div class="stat-num" id="statComplete">0</div></div>
         <div class="stat-icon ic-green">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
@@ -683,10 +513,7 @@
         </div>
       </div>
       <div class="stat-card">
-        <div>
-          <div class="stat-label">Kontrol Bekleyen</div>
-          <div class="stat-num" id="statReview">0</div>
-        </div>
+        <div><div class="stat-label">Kontrol Bekleyen</div><div class="stat-num" id="statReview">0</div></div>
         <div class="stat-icon ic-red">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
@@ -696,35 +523,37 @@
         </div>
       </div>
       <div class="stat-card">
-        <div>
-          <div class="stat-label">Demo Puanlanan</div>
-          <div class="stat-num" id="statGraded">0</div>
-        </div>
+        <div><div class="stat-label">Puanlanan Kağıt</div><div class="stat-num" id="statGraded">0</div></div>
         <div class="stat-icon ic-amber">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
             <polyline points="14 2 14 8 20 8"></polyline>
-            <line x1="16" y1="13" x2="8" y2="13"></line>
-            <line x1="16" y1="17" x2="8" y2="17"></line>
           </svg>
         </div>
       </div>
     </section>
 
-    <!-- Sekmeler -->
     <nav class="tabs" aria-label="Bölümler">
       <button type="button" class="tab-btn active" data-tab="papers">Eşleşen Kağıtlar</button>
       <button type="button" class="tab-btn" data-tab="review">
         Kontrol Bekleyenler <span class="tab-badge zero" id="reviewTabBadge">0</span>
       </button>
-      <button type="button" class="tab-btn" data-tab="compare">Eski Sistem vs Öneri</button>
-      <button type="button" class="tab-btn" data-tab="setup">Sınav &amp; Öğrenci Ekle</button>
+      <button type="button" class="tab-btn" data-tab="analytics">İstatistikler</button>
+      <button type="button" class="tab-btn" data-tab="student">
+        Öğrenci Gözü <span class="tab-badge zero" id="objectionTabBadge">0</span>
+      </button>
+      <button type="button" class="tab-btn" data-tab="obis">OBİS Aktarım (Mock)</button>
+      <button type="button" class="tab-btn" data-tab="compare">Mimari &amp; KVKK</button>
+      <button type="button" class="tab-btn" data-tab="setup">Sınav, Ağırlık &amp; Sınıf</button>
     </nav>
 
-    <!-- Sekme 1: Eşleşen Kağıtlar -->
+    <!-- 1. Eşleşen Kağıtlar -->
     <section id="tab-papers" class="card">
       <div class="row" style="justify-content:space-between;margin-bottom:14px;">
-        <strong style="font-size:15px;">Otomatik Eşleşen Öğrenci Kağıtları</strong>
+        <div>
+          <strong style="font-size:15px;">Otomatik Eşleşen Öğrenci Kağıtları</strong>
+          <div class="muted-note" id="activeWeightsSummary"></div>
+        </div>
         <input type="search" id="searchPaperInput" placeholder="Numara veya ad soyad ara..." style="min-width:230px;" />
       </div>
       <div style="overflow-x:auto;">
@@ -735,7 +564,7 @@
               <th>Kitapçık</th>
               <th>Tamamlanma</th>
               <th>Durum</th>
-              <th>Demo Not</th>
+              <th>Puan Özeti</th>
               <th style="text-align:right;">İşlem</th>
             </tr>
           </thead>
@@ -744,87 +573,214 @@
       </div>
     </section>
 
-    <!-- Sekme 2: Kontrol Bekleyenler -->
+    <!-- 2. Kontrol Bekleyenler -->
     <section id="tab-review" class="card hidden">
       <div style="margin-bottom:12px;">
         <strong style="font-size:15px;">Sorunlu veya Yedek Kağıt Havuzu</strong>
         <p class="muted-note" style="margin-top:2px;">
-          QR kodu okunamayan, yırtık, imza doğrulamasından geçemeyen ya da çift sayfa şüphesi taşıyan evraklar burada toplanır.
+          QR kodu okunamayan, geçersiz imzalı ya da çift sayfa şüphesi taşıyan evraklar burada toplanır.
         </p>
       </div>
       <div id="reviewList"></div>
+
+      <details class="blank-panel" id="blankPanel">
+        <summary>Atlanan Boş Arka Sayfalar (Duplex): <span id="blankCountLabel">0</span></summary>
+        <p class="muted-note" style="margin:6px 0 10px;">
+          Düşük mürekkep yoğunluğu (&lt; %0,25) nedeniyle otomatik atlanan sayfalar burada tutulur; gerekirse incelemeye geri alınabilir.
+        </p>
+        <div id="blankList"></div>
+      </details>
     </section>
 
-    <!-- Sekme 3: Tanıtım / Kıyaslama -->
+    <!-- 3. Mini Sınıf / Soru İstatistiği -->
+    <section id="tab-analytics" class="card hidden">
+      <div class="row" style="justify-content:space-between;margin-bottom:14px;">
+        <div>
+          <strong style="font-size:15px;">Sınıf &amp; Soru Bazlı Başarı Analizi (Akreditasyon Önizlemesi)</strong>
+          <div class="muted-note">Harici grafik kütüphanesi kullanmadan saf SVG ve CSS ile anlık hesaplanır.</div>
+        </div>
+      </div>
+      <div id="analyticsContainer"></div>
+    </section>
+
+    <!-- 4. Öğrenci Gözüyle Gör & İtiraz Simülasyonu -->
+    <section id="tab-student" class="card hidden">
+      <div class="readonly-banner">
+        <div>
+          <strong>Salt-Okunur Öğrenci Ekranı Simülasyonu</strong>
+          <div class="muted-note" style="color:#1e40af;">Gerçek giriş/şifre sistemi yoktur; öğrencinin kendi kağıdını ve itiraz akışını nasıl göreceğini temsil eder.</div>
+        </div>
+        <select id="studentViewSelect" aria-label="Önizlenecek öğrenci kağıdı" style="min-width:260px;"></select>
+      </div>
+      <div id="studentViewContent"></div>
+
+      <div class="setup-box" style="margin-top:18px;margin-bottom:0;">
+        <h3>Akademisyen İtiraz Kutusu (Demo Çözümleme)</h3>
+        <p class="muted-note" style="margin-bottom:10px;">
+          Yukarıda oluşturulan itiraz talepleri burada görünür; kabul veya reddederek süreci uçtan uca test edebilirsiniz.
+        </p>
+        <div id="instructorObjectionsList"></div>
+      </div>
+    </section>
+
+    <!-- 5. OBİS Aktarım Önizlemesi (Mock Adaptör) -->
+    <section id="tab-obis" class="card hidden">
+      <div class="readonly-banner" style="background:#fefce8;border-color:#fde68a;color:#854d0e;">
+        <div>
+          <strong>Kurumsal Entegrasyon Önizlemesi (Mock Adaptör)</strong>
+          <div class="muted-note" style="color:#a16207;">Gerçek ADÜ OBİS sunucusuna veya SSO servisine bağlanılmaz; standart aktarım sözleşmesi yerelde simüle edilir.</div>
+        </div>
+        <div class="row">
+          <button type="button" class="emerald" id="runObisMockSyncBtn">OBİS'e Aktarımı Simüle Et</button>
+          <button type="button" class="outline" id="downloadObisJsonBtn">Mock JSON İndir</button>
+        </div>
+      </div>
+      <div id="obisContainer"></div>
+    </section>
+
+    <!-- 6. Mimari, Donanım & KVKK -->
     <section id="tab-compare" class="card hidden">
       <div class="compare-grid">
         <div class="compare-card old">
           <h3>Mevcut Manuel Veri Girişi</h3>
           <ul>
             <li>300 öğrenci × 20 soruluk testte <strong>6.000 ayrı şık girişi</strong> gerektirir.</li>
-            <li>Klasik sınavlar için doğrudan tarama ve soru bazlı arşivleme akışı yoktur.</li>
-            <li>Yüksek yorgunluk nedeniyle hatalı şık veya puan aktarım riski yüksektir.</li>
-            <li>Öğrenci kağıt görme ve itiraz süreçleri fiziki dilekçe ve ofis trafiği yaratır.</li>
+            <li>Klasik ve karma sınavlar tek bir tarama hattından geçemez.</li>
+            <li>Kağıt görme ve itiraz süreçleri fiziki dosya ve ofis trafiği yaratır.</li>
+            <li>Soru bazlı akreditasyon istatistiği çıkarmak ek Excel emeği ister.</li>
           </ul>
         </div>
         <div class="compare-card new">
-          <h3>Önerilen QR Kodlu Tarama Akışı</h3>
+          <h3>Önerilen QR + OMR + OBİS Akışı</h3>
           <ul>
-            <li>Toplu tarayıcıdan çıkan tek PDF, <strong>saniyeler içinde</strong> öğrencilere tanımlanır.</li>
-            <li>Hem <strong>test</strong> hem <strong>klasik</strong> sınavlar aynı altyapıyla dijital arşive alınır.</li>
-            <li>Hoca 300 kağıtla değil, yalnızca <strong>Kontrol Bekleyenler</strong> havuzundaki istisnalarla uğraşır.</li>
-            <li>Akreditasyon ve ders çıktısı raporları ek iş yükü olmadan üretilebilir.</li>
+            <li>Tek PDF ile <strong>klasik, test (OMR) ve karma</strong> sınavlar saniyeler içinde işlenir.</li>
+            <li>Anlık SVG istatistikleri ve <strong>Excel uyumlu CSV</strong> çıktısıyla doğrudan raporlanır.</li>
+            <li>Öğrenciler dijital itiraz oluşturabilir; tüm aksiyonlar izlenebilir kalır.</li>
+            <li>Yerel sunucuda (on-premise) çalışır; dış buluta öğrenci verisi aktarılmaz.</li>
           </ul>
         </div>
       </div>
 
-      <h3 style="margin:0 0 10px;font-size:15px;">Prototipin Teknik Akışı (Veritabansız Demo)</h3>
+      <h3 style="margin:0 0 10px;font-size:15px;">Donanım Esnekliği, KVKK ve Entegrasyon İlkeleri</h3>
       <div class="arch-grid">
         <div class="arch-card">
-          <strong>1. Güvenli QR İmzalama</strong>
-          <p>Her sayfanın sağ üst köşesine sınav kodu, öğrenci no, kitapçık, sayfa sırası ve kısa HMAC-SHA256 imzası basılır.</p>
+          <strong>Donanım Esnekliği</strong>
+          <p>Özel bir optik okuyucu şart değildir. Bölüm/fakültedeki çok işlevli fotokopi makinelerinin <em>PDF Tara</em> özelliği doğrudan kullanılabilir; telefon kamerasından gelen gölgeli/ters çekimler aydınlatma normalizasyonuyla kurtarılır.</p>
         </div>
         <div class="arch-card">
-          <strong>2. Otomatik Yön &amp; Sıkıştırma</strong>
-          <p>OpenCV dört açıyı (0°/90°/180°/270°) dener; sayfalar gri tonlamalı WebP formatında düşük boyutta saklanır.</p>
+          <strong>KVKK &amp; Yerel Barındırma (On-Premise)</strong>
+          <p>Sistem tamamen kurum içi sunucuda çalışacak şekilde kurgulanmıştır; üçüncü parti API veya bulut servisi kullanılmaz. Sınav itiraz süresi bitiminde geçici <code>.webp</code> görüntüleri üst şeritteki temizlik akışıyla veya saklama politikasıyla imha edilir.</p>
         </div>
         <div class="arch-card">
-          <strong>3. Şeffaf İnceleme Ekranı</strong>
-          <p>Hoca bölünmüş ekranda solda kağıdı inceler, sağda puanı girer; gerçek sürümde öğrenci aynı görüntüyü OBİS'te görür.</p>
+          <strong>Kurumsal Entegrasyon (OBİS Adaptörü)</strong>
+          <p>Gerçek canlıya geçişte yetki/API izniyle OBİS sınıf listesi CSV veya servis üzerinden içeri alınır, puanlar JSON/CSV adaptör sözleşmesiyle aktarılır ve SSO (kurumsal kimlik) arkasına konulur.</p>
+        </div>
+        <div class="arch-card">
+          <strong>Soru Bazlı Güvenlik &amp; Denetim</strong>
+          <p>Her sayfa HMAC-SHA256 imzalı QR kodla doğrulanır; elle eşleştirme veya OMR şık düzeltme yapılan kayıtlar dışa aktarım JSON yükünde <code>audit_flags</code> ile işaretlenir.</p>
         </div>
       </div>
     </section>
 
-    <!-- Sekme 4: Sınav ve Öğrenci Ekleme -->
+    <!-- 7. Sınav, Ağırlık & Sınıf -->
     <section id="tab-setup" class="card hidden">
-      <p class="muted-note" style="margin-bottom:16px;">
-        Bu ekrandan eklenen kayıtlar yalnızca demo oturumu boyunca RAM'de tutulur; sunucu yeniden başladığında veya
-        <strong>Demo'yu Sıfırla</strong> tıklandığında başlangıç verilerine döner.
+      <p class="muted-note" style="margin-bottom:14px;">
+        Bu ekrandan yapılan tüm değişiklikler demo oturumu boyunca bellekte tutulur. Eşleşmiş kağıdı olan öğrenciler dahil tüm satırları silebilirsiniz.
       </p>
 
-      <h3 style="margin:0 0 10px;font-size:15px;">Yeni Demo Öğrenci Ekle</h3>
-      <form id="studentForm" class="row" style="margin-bottom:24px;">
-        <input type="text" id="stuNo" placeholder="Öğrenci No (ör. 2026005)" required />
-        <input type="text" id="stuName" placeholder="Ad Soyad" required />
-        <input type="text" id="stuDept" value="Kurumsal Bilişim Uzmanlığı" required style="min-width:220px;" />
-        <button type="submit">Öğrenci Ekle</button>
-      </form>
+      <div class="setup-box hidden" id="answerKeyBox">
+        <h3>Test (OMR) Cevap Anahtarı (<span id="akExamIdLabel"></span>)</h3>
+        <p class="muted-note" style="margin-bottom:10px;">
+          Şıkları değiştirip kaydettiğinizde eşleşmiş tüm kağıtlar anında yeniden puanlanır.
+        </p>
+        <form id="answerKeyForm">
+          <div class="key-grid" id="answerKeyGrid"></div>
+          <button type="submit">Cevap Anahtarını Kaydet &amp; Yeniden Puanla</button>
+        </form>
+      </div>
 
-      <h3 style="margin:0 0 10px;font-size:15px;">Yeni Demo Sınav Oluştur</h3>
-      <form id="examForm" class="row">
-        <input type="text" id="exId" placeholder="Sınav Kodu (ör. 2026G-BIL102-V)" required />
-        <input type="text" id="exName" placeholder="Ders / Sınav Adı" required style="min-width:250px;" />
-        <select id="exType">
-          <option value="CLASSIC">Klasik</option>
-          <option value="TEST">Test</option>
-        </select>
-        <input type="number" id="exPages" min="1" max="20" value="2" style="width:90px;" required title="Sayfa sayısı" />
-        <button type="submit">Sınav Oluştur</button>
-      </form>
+      <div class="setup-box">
+        <h3>Aktif Sınav Soru Puan Ağırlıkları (<span id="activeExamIdLabel"></span>)</h3>
+        <p class="muted-note" style="margin-bottom:10px;">
+          Toplam tam <strong>100</strong> olmalıdır. Optik şablonlu (Test/Karma) sınavlarda soru sayısı sabit tutulur.
+        </p>
+        <form id="weightsUpdateForm" class="row">
+          <input type="text" id="updateWeightsInput" placeholder="25, 25, 25, 25" style="min-width:260px;" required />
+          <button type="button" class="secondary" id="evenActiveWeightsBtn">Eşit Dağıt</button>
+          <button type="submit">Ağırlıkları Güncelle</button>
+        </form>
+        <div class="muted-note" id="updateWeightsPreview" style="margin-top:6px;"></div>
+      </div>
+
+      <div class="setup-box">
+        <h3>Yeni Demo Sınav Oluştur</h3>
+        <form id="examForm">
+          <div class="row" style="margin-bottom:10px;">
+            <input type="text" id="exId" placeholder="Sınav Kodu (ör. 2026G-BIL104-K)" required />
+            <input type="text" id="exName" placeholder="Ders / Sınav Adı" required style="min-width:220px;" />
+            <select id="exType">
+              <option value="CLASSIC">Klasik</option>
+              <option value="TEST">Test (OMR)</option>
+              <option value="MIXED">Karma (Test + Klasik)</option>
+            </select>
+            <input type="number" id="exPages" min="1" max="20" value="2" style="width:76px;" required title="Toplam sayfa" />
+            <input type="number" id="exQCount" min="1" max="50" value="4" style="width:76px;" required title="Toplam soru" />
+          </div>
+          <div class="row hidden" id="mixedOptionsRow" style="margin-bottom:10px;">
+            <label class="chk-label" style="cursor:default;">
+              Test sayfa sayısı:
+              <input type="number" id="exTestPages" min="1" max="19" value="1" style="width:68px;" />
+            </label>
+            <label class="chk-label" style="cursor:default;">
+              Test soru sayısı:
+              <input type="number" id="exTestQCount" min="1" max="49" placeholder="Oto" style="width:76px;" />
+            </label>
+          </div>
+          <div class="row">
+            <input type="text" id="exWeights" placeholder="İsteğe bağlı ağırlıklar (ör. 10, 10, 10, 10, 10, 25, 25)" style="min-width:300px;" />
+            <button type="button" class="secondary" id="evenNewWeightsBtn">Soru Sayısına Göre Eşit Dağıt</button>
+            <button type="submit">Sınav Oluştur</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="setup-box">
+        <h3>Sınıf Listesi (CSV) İçe Aktar &amp; Öğrenci Yönetimi</h3>
+        <div class="row" style="margin-bottom:14px;">
+          <button type="button" class="outline" id="downloadTemplateBtn">Örnek CSV Şablonu İndir</button>
+          <input type="file" id="csvFileInput" accept=".csv,text/csv" />
+          <button type="button" id="importCsvBtn">CSV Listesini İçe Aktar</button>
+        </div>
+
+        <form id="studentForm" class="row" style="margin-bottom:14px;">
+          <input type="text" id="stuNo" placeholder="Öğrenci No (ör. 2026008)" required />
+          <input type="text" id="stuName" placeholder="Ad Soyad" required />
+          <input type="text" id="stuDept" value="Kurumsal Bilişim Uzmanlığı" required style="min-width:210px;" />
+          <button type="submit">Tekil Öğrenci Ekle</button>
+        </form>
+
+        <div class="muted-note" style="margin-bottom:8px;">
+          Kayıtlı Demo Öğrenciler: <strong id="studentCountLabel">0</strong> kişi
+        </div>
+        <div style="overflow-x:auto;background:#fff;border:1px solid var(--border);border-radius:8px;">
+          <table>
+            <thead>
+              <tr>
+                <th>Öğrenci No</th>
+                <th>Ad Soyad</th>
+                <th>Bölüm</th>
+                <th>Eşleşen Kağıt</th>
+                <th style="text-align:right;">İşlem</th>
+              </tr>
+            </thead>
+            <tbody id="studentsBody"></tbody>
+          </table>
+        </div>
+      </div>
     </section>
 
     <div class="footer">
-      Bu arayüz kavram kanıtı (PoC) ve tanıtım amacıyla hazırlanmıştır. Tüm öğrenci verileri sentetiktir ve veritabanı kullanılmaz.
+      Bu arayüz kavram kanıtı (PoC) ve tanıtım amacıyla hazırlanmıştır. Tüm öğrenci verileri sentetiktir, veritabanı kullanılmaz ve dış ağa veri gönderilmez.
     </div>
   </main>
 
@@ -836,15 +792,21 @@
           <strong id="modalHeading" style="font-size:15px;">Kağıt İnceleme</strong>
           <div class="muted-note" id="modalSub"></div>
         </div>
-        <button type="button" class="secondary" id="closeModalBtn">Kapat</button>
+        <div class="row">
+          <label class="chk-label hidden" id="blindModeWrap" style="font-weight:600;color:#1e3a8a;">
+            <input type="checkbox" id="blindModeToggle" />
+            Öğrenci Kimliğini Gizle (Kör Okuma)
+          </label>
+          <button type="button" class="secondary" id="closeModalBtn">Kapat</button>
+        </div>
       </div>
       <div class="modal-body">
         <div class="pane-left">
           <div class="viewer-toolbar">
             <div class="row" id="modalPageTabs"></div>
             <div class="row">
-              <button type="button" class="secondary" id="rotateImgBtn" style="padding:5px 9px;font-size:12px;">90° Döndür</button>
-              <button type="button" class="secondary" id="zoomImgBtn" style="padding:5px 9px;font-size:12px;">Yakınlaştır</button>
+              <button type="button" class="secondary sm" id="rotateImgBtn">90° Döndür</button>
+              <button type="button" class="secondary sm" id="zoomImgBtn">Yakınlaştır</button>
             </div>
           </div>
           <div class="viewer-canvas">
@@ -861,12 +823,29 @@
   </div>
 
   <script>
+    const ALL_TABS = ["papers", "review", "analytics", "student", "obis", "compare", "setup"];
+    const OMR_STATUS_LABEL = {
+      OK: { txt: "Doğru", cls: "b-ok" },
+      WRONG: { txt: "Yanlış", cls: "b-err" },
+      BLANK: { txt: "Boş", cls: "b-slate" },
+      MULTIPLE: { txt: "Çift İşaret!", cls: "b-warn" },
+      UNKEYED: { txt: "Anahtar Yok", cls: "b-blue" },
+    };
+    const OBJ_STATUS_LABEL = {
+      PENDING: { txt: "İnceleme Bekliyor", cls: "b-warn" },
+      APPROVED: { txt: "Kabul Edildi", cls: "b-ok" },
+      REJECTED: { txt: "Reddedildi", cls: "b-err" },
+    };
+
     let students = [];
     let currentExamId = null;
     let lastResults = null;
     let downloadedSample = false;
     let openedSplitView = false;
     let activeModalPaperId = null;
+    let studentViewPaperId = null;
+    let activeObjectionQ = null;
+    let blindMode = false;
     let imgRotation = 0;
 
     const esc = (s) => String(s ?? "")
@@ -876,62 +855,125 @@
       .replaceAll('"', "&quot;")
       .replaceAll("'", "&#39;");
 
+    const toCents = (val) => Math.round(Number(val) * 100);
+
+    function fmtNum(val) {
+      if (val === null || val === undefined || Number.isNaN(Number(val))) return "";
+      const fixed = (Math.round(Number(val) * 100) / 100).toFixed(2);
+      return fixed.replace(/\.?0+$/, "").replace(".", ",");
+    }
+
+    function buildEvenWeights(qCount) {
+      const n = Math.max(1, Math.min(50, Math.floor(Number(qCount) || 1)));
+      const base = Math.floor(100 / n);
+      const rem = 100 % n;
+      return Array.from({ length: n }, (_, i) => base + (i < rem ? 1 : 0));
+    }
+
+    function parseWeightsText(text) {
+      const raw = text.trim();
+      if (!raw) return null;
+      const useSemicolon = raw.includes(";");
+      const parts = raw.split(useSemicolon ? ";" : ",").map((s) => s.trim()).filter(Boolean);
+      const nums = [];
+      for (const p of parts) {
+        const normalized = useSemicolon ? p.replace(",", ".") : p;
+        const n = Number(normalized);
+        if (!Number.isFinite(n)) return { error: `Geçersiz ağırlık değeri: "${p}"` };
+        nums.push(Math.round(n * 100) / 100);
+      }
+      return { values: nums };
+    }
+
     function showToast(text, kind = "info", loading = false) {
       const el = document.getElementById("statusToast");
       el.className = `toast show ${kind}`;
       el.innerHTML = (loading ? '<span class="spinner"></span>' : "") + `<span>${esc(text)}</span>`;
     }
 
+    function renderSystemStrip(sys) {
+      if (!sys) return;
+      document.getElementById("diskUsageLabel").textContent =
+        `Geçici tarama: ${sys.webp_file_count} WebP (${fmtNum(sys.webp_total_kb)} KB${sys.orphan_count ? `, ${sys.orphan_count} artık` : ""})`;
+    }
+
+    function renderPerfBar(batch) {
+      const bar = document.getElementById("perfBar");
+      if (!batch) {
+        bar.classList.remove("show");
+        bar.innerHTML = "";
+        return;
+      }
+      const totalSec = (batch.total_ms / 1000).toFixed(2).replace(".", ",");
+      bar.innerHTML = `
+        <strong>Son Tarama (${esc(batch.filename)}):</strong>
+        <span>${batch.total_pages} sayfa • <strong>${totalSec} sn</strong> (ort. ${fmtNum(batch.avg_ms_per_page)} ms)</span>
+        <span class="badge b-ok">Köşe ROI: ${batch.roi_fast_hits ?? 0}</span>
+        ${batch.rotated_hits ? `<span class="badge b-blue">Ters düzeltme: ${batch.rotated_hits}</span>` : ""}
+        ${batch.enhanced_hits ? `<span class="badge b-blue">Gölge kurtarma: ${batch.enhanced_hits}</span>` : ""}
+        ${batch.omr_read_pages ? `<span class="badge b-ok">OMR okunan sayfa: ${batch.omr_read_pages}</span>` : ""}
+        ${batch.blank_skipped_hits ? `<span class="badge b-slate">Boş atlandı: ${batch.blank_skipped_hits}</span>` : ""}
+      `;
+      bar.classList.add("show");
+    }
+
     function updateStepper(data) {
       const hasPapers = data && (data.papers.length > 0 || data.needs_review.length > 0);
       const hasReview = data && data.needs_review.length > 0;
-
-      const s1 = document.getElementById("step1");
-      const s2 = document.getElementById("step2");
-      const s3 = document.getElementById("step3");
-      const s4 = document.getElementById("step4");
-
+      const [s1, s2, s3, s4] = ["step1", "step2", "step3", "step4"].map((id) => document.getElementById(id));
       [s1, s2, s3, s4].forEach((el) => { el.className = "step-item"; });
 
-      if (downloadedSample || hasPapers) s1.classList.add("done");
-      else s1.classList.add("active");
-
-      if (hasPapers) s2.classList.add("done");
-      else if (downloadedSample) s2.classList.add("active");
-
-      if (hasPapers && !hasReview) s3.classList.add("done");
-      else if (hasReview) s3.classList.add("active");
-
-      if (openedSplitView) s4.classList.add("done");
+      if (downloadedSample || hasPapers) s1.classList.add("done"); else s1.classList.add("active");
+      if (hasPapers) s2.classList.add("done"); else if (downloadedSample) s2.classList.add("active");
+      if (hasPapers && !hasReview) s3.classList.add("done"); else if (hasReview) s3.classList.add("active");
+      if (openedSplitView || (data && data.obis_preview && data.obis_preview.sync_logs.length > 0)) s4.classList.add("done");
       else if (hasPapers && !hasReview) s4.classList.add("active");
     }
 
     function switchTab(target) {
-      document.querySelectorAll(".tab-btn").forEach((b) => {
-        b.classList.toggle("active", b.dataset.tab === target);
-      });
-      ["papers", "review", "compare", "setup"].forEach((t) => {
+      document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === target));
+      ALL_TABS.forEach((t) => {
         document.getElementById("tab-" + t).classList.toggle("hidden", t !== target);
       });
     }
-
-    document.querySelectorAll(".tab-btn").forEach((btn) => {
-      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
-    });
+    document.querySelectorAll(".tab-btn").forEach((btn) => btn.addEventListener("click", () => switchTab(btn.dataset.tab)));
 
     async function loadStudents() {
       const res = await fetch("/api/students");
       students = await res.json();
+      renderStudentsTable();
+    }
+
+    function renderStudentsTable() {
+      document.getElementById("studentCountLabel").textContent = students.length;
+      const tbody = document.getElementById("studentsBody");
+      if (!students.length) {
+        tbody.innerHTML = `<tr><td colspan="5" class="muted-note" style="text-align:center;padding:16px;">Henüz öğrenci yok.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = students.map((s) => `
+        <tr>
+          <td><strong>${esc(s.student_no)}</strong></td>
+          <td>${esc(s.full_name)}</td>
+          <td>${esc(s.department)}</td>
+          <td>${s.paper_count ? `<span class="badge b-blue">${s.paper_count} sınav kağıdı</span>` : `<span class="muted-note">—</span>`}</td>
+          <td style="text-align:right;">
+            <button type="button" class="danger-soft btn-del-stu"
+                    data-stu-no="${esc(s.student_no)}"
+                    data-stu-name="${esc(s.full_name)}"
+                    data-paper-count="${s.paper_count || 0}">Sil</button>
+          </td>
+        </tr>`).join("");
     }
 
     async function loadExams(preferId = null) {
       const res = await fetch("/api/exams");
       const exams = await res.json();
       const sel = document.getElementById("examSelect");
+      const typeTag = { CLASSIC: "Klasik", TEST: "OMR Test", MIXED: "Karma" };
       sel.innerHTML = exams.map(
-        (e) => `<option value="${esc(e.exam_id)}">${esc(e.exam_id)} — ${esc(e.course_name)}</option>`
+        (e) => `<option value="${esc(e.exam_id)}">${esc(e.exam_id)} [${typeTag[e.exam_type] || e.exam_type}] — ${esc(e.course_name)}</option>`
       ).join("");
-
       if (!exams.length) return;
       currentExamId = preferId && exams.some((e) => e.exam_id === preferId)
         ? preferId
@@ -947,56 +989,382 @@
       renderResults();
     }
 
+    function renderAnswerKeyEditor(exam) {
+      const box = document.getElementById("answerKeyBox");
+      const testIndices = exam.question_types
+        .map((qt, i) => (qt === "TEST" ? i + 1 : null))
+        .filter((v) => v !== null);
+      if (!testIndices.length) { box.classList.add("hidden"); return; }
+      box.classList.remove("hidden");
+      document.getElementById("akExamIdLabel").textContent = exam.exam_id;
+      const opts = ["A", "B", "C", "D", "E"];
+      const ak = exam.answer_key || {};
+      document.getElementById("answerKeyGrid").innerHTML = testIndices.map((qNum) => `
+        <div class="key-chip">
+          <strong>S${qNum}:</strong>
+          <select class="ak-select" data-q="${qNum}">
+            ${opts.map((o) => `<option value="${o}" ${ak[String(qNum)] === o ? "selected" : ""}>${o}</option>`).join("")}
+          </select>
+        </div>`).join("");
+    }
+
     function renderPapersTable() {
       if (!lastResults) return;
       const q = document.getElementById("searchPaperInput").value.trim().toLowerCase();
       const totalPages = lastResults.exam.total_pages;
+      const pendingByPaper = {};
+      (lastResults.objections || []).forEach((o) => {
+        if (o.status === "PENDING") pendingByPaper[o.paper_id] = (pendingByPaper[o.paper_id] || 0) + 1;
+      });
       const rows = lastResults.papers.filter((p) =>
-        !q ||
-        p.student_no.toLowerCase().includes(q) ||
-        p.full_name.toLowerCase().includes(q)
+        !q || p.student_no.toLowerCase().includes(q) || p.full_name.toLowerCase().includes(q)
       );
 
       const tbody = document.getElementById("papersBody");
       if (!rows.length) {
         tbody.innerHTML = `
-          <tr>
-            <td colspan="6">
-              <div class="empty-state">
-                <strong>Henüz eşleşmiş kağıt yok</strong>
-                Yukarıdan örnek PDF indirip sürükle-bırak alanına yükleyerek akışı canlı görebilirsin.
-              </div>
-            </td>
-          </tr>`;
+          <tr><td colspan="6">
+            <div class="empty-state">
+              <strong>Henüz eşleşmiş kağıt yok</strong>
+              Yukarıdan <em>Tek Tıkla Demo Çalıştır</em> butonuna basarak veya PDF yükleyerek akışı görebilirsin.
+            </div>
+          </td></tr>`;
         return;
       }
 
       tbody.innerHTML = rows.map((p) => {
         const pct = Math.min(100, Math.round((p.pages.length / totalPages) * 100));
         const isDone = p.status === "COMPLETE";
-        const scoreText = p.total_score !== null && p.total_score !== undefined
-          ? `<span class="badge b-blue">${esc(p.total_score)} / 100</span>`
+        const scoreParts = [];
+        if (p.omr_score !== null && p.omr_score !== undefined) scoreParts.push(`OMR ${fmtNum(p.omr_score)}`);
+        if (p.classic_score !== null && p.classic_score !== undefined) scoreParts.push(`Klasik ${fmtNum(p.classic_score)}`);
+        const scoreHtml = p.total_score !== null && p.total_score !== undefined
+          ? `<span class="badge b-blue">${esc(fmtNum(p.total_score))} / 100</span>
+             ${scoreParts.length > 1 ? `<div class="muted-note" style="margin-top:2px;">${esc(scoreParts.join(" + "))}</div>` : ""}`
           : `<span class="muted-note">—</span>`;
+        const issueBadge = p.omr_issue_count
+          ? `<div style="margin-top:4px;"><span class="badge b-warn">${p.omr_issue_count} çift işaret</span></div>`
+          : "";
+        const objBadge = pendingByPaper[p.paper_id]
+          ? `<div style="margin-top:4px;"><span class="badge b-err">${pendingByPaper[p.paper_id]} açık itiraz</span></div>`
+          : "";
         return `
           <tr>
-            <td>
-              <strong>${esc(p.full_name)}</strong>
-              <div class="muted-note">${esc(p.student_no)}</div>
-            </td>
+            <td><strong>${esc(p.full_name)}</strong><div class="muted-note">${esc(p.student_no)}</div></td>
             <td><span class="badge b-blue">${esc(p.booklet)}</span></td>
             <td>
               <span style="font-size:12.5px;font-weight:600;">${p.pages.length} / ${totalPages} sayfa</span>
               <div class="mini-progress ${isDone ? "" : "incomplete"}"><div style="width:${pct}%"></div></div>
             </td>
-            <td><span class="badge ${isDone ? "b-ok" : "b-warn"}">${isDone ? "Tam" : "Eksik Sayfa"}</span></td>
-            <td>${scoreText}</td>
+            <td><span class="badge ${isDone ? "b-ok" : "b-warn"}">${isDone ? "Tam" : "Eksik Sayfa"}</span>${issueBadge}${objBadge}</td>
+            <td>${scoreHtml}</td>
             <td style="text-align:right;">
-              <button type="button" class="outline btn-inspect" data-paper-id="${p.paper_id}" style="padding:6px 11px;font-size:12.5px;">
-                Kağıdı İncele
-              </button>
+              <button type="button" class="outline btn-inspect sm" data-paper-id="${p.paper_id}">Kağıdı İncele</button>
             </td>
           </tr>`;
       }).join("");
+    }
+
+    function renderAnalytics(data) {
+      const container = document.getElementById("analyticsContainer");
+      const a = data.analytics;
+      if (!a || !a.total_papers) {
+        container.innerHTML = `<div class="empty-state"><strong>Henüz istatistik hesaplanamadı</strong>Önce <em>Tek Tıkla Demo Çalıştır</em> ile örnek bir sınav işleyin.</div>`;
+        return;
+      }
+      if (!a.graded_count) {
+        container.innerHTML = `<div class="empty-state"><strong>Kağıtlar eşleşti ancak henüz puan yok</strong><em>Eşleşen Kağıtlar</em> sekmesinden puan girdiğinizde grafikler anında oluşur.</div>`;
+        return;
+      }
+
+      const maxBucket = Math.max(1, ...a.distribution.map((d) => d.count));
+      const barColors = ["#ef4444", "#f97316", "#eab308", "#3b82f6", "#16a34a"];
+      const chartW = 540;
+      const chartH = 220;
+      const padL = 36;
+      const padB = 34;
+      const plotW = chartW - padL - 18;
+      const plotH = chartH - padB - 28;
+      const slotW = plotW / a.distribution.length;
+      const barW = Math.min(58, slotW * 0.56);
+
+      const barsSvg = a.distribution.map((b, i) => {
+        const bh = Math.max(b.count > 0 ? 6 : 0, Math.round((b.count / maxBucket) * plotH));
+        const x = padL + i * slotW + (slotW - barW) / 2;
+        const y = 24 + (plotH - bh);
+        const cx = x + barW / 2;
+        return `
+          <g>
+            <title>${esc(b.label)}: ${b.count} öğrenci (%${fmtNum(b.percent)})</title>
+            <rect x="${x}" y="${y}" width="${barW}" height="${bh}" rx="6" fill="${barColors[i]}" />
+            <text x="${cx}" y="${y - 6}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">${b.count} (%${fmtNum(b.percent)})</text>
+            <text x="${cx}" y="${chartH - 12}" text-anchor="middle" font-size="11.5" font-weight="600" fill="#475569">${esc(b.label)}</text>
+          </g>`;
+      }).join("");
+
+      const gridLines = [0, 0.5, 1].map((ratio) => {
+        const y = 24 + plotH * (1 - ratio);
+        const val = Math.round(maxBucket * ratio * 10) / 10;
+        return `
+          <line x1="${padL}" y1="${y}" x2="${chartW - 14}" y2="${y}" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="${ratio === 0 ? "0" : "3 3"}" />
+          <text x="${padL - 8}" y="${y + 4}" text-anchor="end" font-size="10.5" fill="#64748b">${fmtNum(val)}</text>`;
+      }).join("");
+
+      const qBarsHtml = a.questions.map((q) => {
+        const pct = q.success_pct ?? 0;
+        const color = q.success_pct === null ? "#cbd5e1" : (pct >= 70 ? "#16a34a" : (pct >= 45 ? "#f59e0b" : "#ef4444"));
+        let extraHtml = "";
+        if (q.q_type === "TEST") {
+          const pills = ["A", "B", "C", "D", "E"].map((opt) => {
+            const cnt = q.option_counts?.[opt] ?? 0;
+            const isC = q.correct_answer === opt;
+            return `<span class="opt-pill ${isC ? "correct" : ""}">${opt}: ${cnt}${isC ? " ✓" : ""}</span>`;
+          }).join("");
+          extraHtml = `
+            <div class="opt-pills">
+              ${pills}
+              <span class="opt-pill">Boş: ${q.blank_count ?? 0}</span>
+              ${q.multiple_count ? `<span class="opt-pill" style="background:#fef3c7;border-color:#fcd34d;color:#92400e;">Çift: ${q.multiple_count}</span>` : ""}
+            </div>`;
+        }
+        return `
+          <div class="q-bar-item">
+            <div class="q-bar-head">
+              <div>
+                <strong>Soru ${q.q_num}</strong>
+                <span class="badge ${q.q_type === "TEST" ? "b-blue" : "b-slate"}" style="margin-left:4px;">${q.q_type === "TEST" ? "OMR" : "Klasik"}</span>
+              </div>
+              <span>
+                ${q.avg_score !== null ? `Ort.: <strong>${fmtNum(q.avg_score)}</strong> / ${fmtNum(q.max_points)} (%${fmtNum(pct)})` : `<span class="muted-note">Puanlanmadı</span>`}
+              </span>
+            </div>
+            <div class="bar-track"><div class="bar-fill" style="width:${pct}%;background:${color};"></div></div>
+            ${extraHtml}
+          </div>`;
+      }).join("");
+
+      container.innerHTML = `
+        <div class="kpi-row">
+          <div class="kpi-box"><span>Puanlanan / Toplam</span><strong>${a.graded_count} / ${a.total_papers}</strong></div>
+          <div class="kpi-box"><span>Sınıf Ortalaması</span><strong>${fmtNum(a.avg_score)}</strong></div>
+          <div class="kpi-box"><span>Medyan</span><strong>${fmtNum(a.median_score)}</strong></div>
+          <div class="kpi-box"><span>Min / Maks</span><strong>${fmtNum(a.min_score)} – ${fmtNum(a.max_score)}</strong></div>
+          <div class="kpi-box"><span>Geçme Oranı (≥${fmtNum(a.pass_threshold)})</span><strong>%${fmtNum(a.pass_rate)}</strong></div>
+        </div>
+        <div class="analytics-grid">
+          <div class="panel-box">
+            <h3>Puan Dağılımı (Öğrenci Sayısı)</h3>
+            <svg viewBox="0 0 ${chartW} ${chartH}" width="100%" role="img" aria-label="Puan dağılım çubuk grafiği">
+              ${gridLines}
+              ${barsSvg}
+            </svg>
+            <p class="muted-note" style="margin-top:6px;">Çubukların üzerine gelerek aralık detayını görebilirsiniz. Demo geçme eşiği 50 puandır.</p>
+          </div>
+          <div class="panel-box">
+            <h3>Soru Bazlı Başarı &amp; Şık Dağılımı</h3>
+            ${qBarsHtml}
+          </div>
+        </div>`;
+    }
+
+    function renderStudentView(data) {
+      const sel = document.getElementById("studentViewSelect");
+      const content = document.getElementById("studentViewContent");
+      const papers = data.papers || [];
+
+      if (!papers.length) {
+        sel.innerHTML = `<option value="">Eşleşmiş kağıt yok</option>`;
+        sel.disabled = true;
+        content.innerHTML = `<div class="empty-state"><strong>Görüntülenecek öğrenci kağıdı yok</strong>Önce bir demo taraması çalıştırın.</div>`;
+        renderInstructorObjections(data);
+        return;
+      }
+
+      sel.disabled = false;
+      if (!papers.some((p) => p.paper_id === studentViewPaperId)) {
+        studentViewPaperId = papers[0].paper_id;
+        activeObjectionQ = null;
+      }
+      sel.innerHTML = papers.map((p) =>
+        `<option value="${p.paper_id}" ${p.paper_id === studentViewPaperId ? "selected" : ""}>${esc(p.student_no)} — ${esc(p.full_name)} (${p.total_score !== null ? fmtNum(p.total_score) + "p" : "Puan yok"})</option>`
+      ).join("");
+
+      const paper = papers.find((p) => p.paper_id === studentViewPaperId);
+      const exam = data.exam;
+      const weights = exam.question_weights || [];
+      const qTypes = exam.question_types || [];
+      const paperObjs = (data.objections || []).filter((o) => o.paper_id === paper.paper_id);
+
+      const thumbsHtml = paper.pages.map((pg) => `
+        <div class="thumb-card">
+          <img class="btn-zoom-raw" src="/scans/${esc(pg.image_filename)}"
+               data-img-url="/scans/${esc(pg.image_filename)}"
+               data-img-title="${esc(paper.full_name)} — Sayfa ${esc(pg.page_num ?? "?")}"
+               alt="Öğrenci sayfa önizlemesi" />
+          <span>Sayfa ${esc(pg.page_num ?? "?")} (${pg.page_type === "TEST" ? "OMR" : "Klasik"})</span>
+        </div>`).join("");
+
+      const rowsHtml = weights.map((w, idx) => {
+        const qNum = idx + 1;
+        const qKey = String(qNum);
+        const qt = qTypes[idx];
+        const val = paper.scores?.[qKey];
+        const rec = paper.omr_results?.[qKey];
+        const existingPending = paperObjs.find((o) => o.question_num === qNum && o.status === "PENDING");
+        const existingResolved = paperObjs.find((o) => o.question_num === qNum && o.status !== "PENDING");
+
+        let detailTxt = qt === "TEST"
+          ? (rec ? `İşaret: <strong>${esc(rec.marked || "Boş")}</strong> • Anahtar: ${esc(exam.answer_key?.[qKey] || "?")}` : "Taranmadı")
+          : "Klasik el yazısı değerlendirme";
+
+        let actionHtml = existingPending
+          ? `<span class="badge b-warn">Açık İtiraz Var</span>`
+          : `<button type="button" class="outline sm btn-open-obj" data-q="${qNum}">Bu Soruya İtiraz Et</button>`;
+
+        const formRow = activeObjectionQ === qNum && !existingPending ? `
+          <tr style="background:#eff6ff;">
+            <td colspan="5">
+              <form id="objectionForm" data-paper-id="${paper.paper_id}" data-q="${qNum}" class="row" style="width:100%;">
+                <strong style="font-size:12.5px;">Soru ${qNum} İtiraz Gerekçesi:</strong>
+                <input type="text" id="objectionMsgInput" placeholder="Örn: Silgi izi çift işaret sayılmış veya ara işlem puanı eksik..." style="flex:1;min-width:240px;" required />
+                <button type="submit" class="sm">İtiraz Talebi Gönder</button>
+                <button type="button" class="secondary sm btn-cancel-obj">Vazgeç</button>
+              </form>
+            </td>
+          </tr>` : "";
+
+        const statusNote = existingResolved
+          ? `<div class="muted-note" style="margin-top:3px;">Sonuç: <span class="badge ${OBJ_STATUS_LABEL[existingResolved.status].cls}">${OBJ_STATUS_LABEL[existingResolved.status].txt}</span> ${esc(existingResolved.resolution_note)}</div>`
+          : "";
+
+        return `
+          <tr>
+            <td><strong>Soru ${qNum}</strong> <span class="badge ${qt === "TEST" ? "b-blue" : "b-slate"}">${qt === "TEST" ? "OMR" : "Klasik"}</span></td>
+            <td>${detailTxt}${statusNote}</td>
+            <td><strong>${val !== undefined ? fmtNum(val) : "—"}</strong> / ${fmtNum(w)}</td>
+            <td>${qt === "TEST" && rec ? `<span class="badge ${(OMR_STATUS_LABEL[rec.status] || { cls: "b-slate" }).cls}">${(OMR_STATUS_LABEL[rec.status] || { txt: rec.status }).txt}</span>` : (val !== undefined ? `<span class="badge b-ok">Puanlandı</span>` : `<span class="badge b-slate">Bekliyor</span>`)}</td>
+            <td style="text-align:right;">${actionHtml}</td>
+          </tr>${formRow}`;
+      }).join("");
+
+      content.innerHTML = `
+        <div class="panel-box" style="background:#fff;margin-bottom:14px;">
+          <div class="row" style="justify-content:space-between;">
+            <div>
+              <h3 style="margin:0 0 2px;">${esc(paper.full_name)} <span class="muted-note">(${esc(paper.student_no)})</span></h3>
+              <span class="muted-note">${esc(exam.course_name)} • Kitapçık: ${esc(paper.booklet)} • ${paper.pages.length}/${exam.total_pages} sayfa</span>
+            </div>
+            <div style="text-align:right;">
+              <div class="muted-note">Toplam Puan</div>
+              <strong style="font-size:24px;color:var(--primary-dark);">${paper.total_score !== null ? fmtNum(paper.total_score) : "—"} <span style="font-size:14px;color:var(--muted);">/ 100</span></strong>
+            </div>
+          </div>
+          <div class="thumb-strip">${thumbsHtml}</div>
+          <div style="overflow-x:auto;">
+            <table>
+              <thead><tr><th>Soru</th><th>Değerlendirme Detayı</th><th>Puan</th><th>Durum</th><th style="text-align:right;">İşlem</th></tr></thead>
+              <tbody>${rowsHtml}</tbody>
+            </table>
+          </div>
+        </div>`;
+
+      renderInstructorObjections(data);
+    }
+
+    function renderInstructorObjections(data) {
+      const div = document.getElementById("instructorObjectionsList");
+      const objs = data.objections || [];
+      if (!objs.length) {
+        div.innerHTML = `<p class="muted-note">Bu sınavda henüz iletilmiş itiraz talebi yok.</p>`;
+        return;
+      }
+      div.innerHTML = objs.map((o) => {
+        const st = OBJ_STATUS_LABEL[o.status] || { txt: o.status, cls: "b-slate" };
+        const actionArea = o.status === "PENDING" ? `
+          <div class="row" style="margin-top:8px;">
+            <input type="text" id="obj-note-${o.objection_id}" placeholder="İsteğe bağlı akademisyen açıklaması..." style="flex:1;min-width:220px;" />
+            <button type="button" class="emerald sm btn-resolve-obj" data-obj-id="${o.objection_id}" data-decision="APPROVED">Kabul Et</button>
+            <button type="button" class="danger-soft btn-resolve-obj" data-obj-id="${o.objection_id}" data-decision="REJECTED" style="padding:5.5px 11px;">Reddet</button>
+          </div>` : `
+          <div class="muted-note" style="margin-top:6px;">Karar notu: <strong>${esc(o.resolution_note || "—")}</strong> (${esc((o.resolved_at || "").replace("T", " "))})</div>`;
+        return `
+          <div class="obj-card">
+            <div class="row" style="justify-content:space-between;">
+              <strong>#${o.objection_id} • ${esc(o.full_name)} (${esc(o.student_no)}) — Soru ${o.question_num}</strong>
+              <span class="badge ${st.cls}">${st.txt}</span>
+            </div>
+            <p style="font-size:13px;margin:6px 0 0;color:#334155;">${esc(o.message)}</p>
+            ${actionArea}
+          </div>`;
+      }).join("");
+    }
+
+    function renderObisView(data) {
+      const container = document.getElementById("obisContainer");
+      const ob = data.obis_preview;
+      const syncBtn = document.getElementById("runObisMockSyncBtn");
+      syncBtn.disabled = !ob || ob.payload.record_count === 0;
+
+      const checksHtml = ob.checks.map((c) => {
+        const badgeCls = c.status === "ok" ? "b-ok" : (c.status === "blocker" ? "b-err" : "b-warn");
+        const badgeTxt = c.status === "ok" ? "Hazır" : (c.status === "blocker" ? "Engel" : "Uyarı");
+        return `
+          <div class="check-card ${c.status}">
+            <div>
+              <strong style="font-size:13px;display:block;">${esc(c.label)}</strong>
+              <span class="muted-note">${esc(c.detail)}</span>
+            </div>
+            <span class="badge ${badgeCls}">${badgeTxt}</span>
+          </div>`;
+      }).join("");
+
+      const logsHtml = ob.sync_logs.length ? `
+        <div style="overflow-x:auto;background:#fff;border:1px solid var(--border);border-radius:8px;margin-top:10px;">
+          <table>
+            <thead><tr><th>İşlem Kodu</th><th>Tarih</th><th>Kayıt</th><th>Uyarı</th><th>Doğrulama Özeti</th><th>Durum</th></tr></thead>
+            <tbody>
+              ${ob.sync_logs.map((l) => `
+                <tr>
+                  <td><strong>${esc(l.sync_id)}</strong></td>
+                  <td>${esc(l.created_at.replace("T", " "))}</td>
+                  <td>${l.record_count} öğrenci</td>
+                  <td>${l.warning_count}</td>
+                  <td><code>${esc(l.payload_sha256_short)}</code></td>
+                  <td><span class="badge b-ok">HTTP ${l.http_status} (Simüle)</span></td>
+                </tr>`).join("")}
+            </tbody>
+          </table>
+        </div>` : `<p class="muted-note" style="margin-top:8px;">Henüz simüle edilmiş bir aktarım çalıştırılmadı.</p>`;
+
+      container.innerHTML = `
+        <h3 style="margin:0 0 10px;font-size:14.5px;">Aktarım Öncesi Kontrol Listesi</h3>
+        <div class="check-grid">${checksHtml}</div>
+
+        <div class="panel-box" style="margin-bottom:16px;">
+          <div class="row" style="justify-content:space-between;margin-bottom:10px;">
+            <div>
+              <h3 style="margin:0;">Örnek OBİS JSON Aktarım Yükü (Sözleşme Önizlemesi)</h3>
+              <span class="muted-note">Hedef: <code>${esc(ob.payload.target_endpoint)}</code></span>
+            </div>
+            <button type="button" class="secondary sm" id="copyObisJsonBtn">JSON Kopyala</button>
+          </div>
+          <pre class="json-view" id="obisJsonPre">${esc(JSON.stringify(ob.payload, null, 2))}</pre>
+        </div>
+
+        <div class="panel-box">
+          <h3 style="margin:0;">Mock Aktarım Makbuz Geçmişi</h3>
+          ${logsHtml}
+        </div>`;
+    }
+
+    function updateWeightsPreviewText(inputId, outId) {
+      const parsed = parseWeightsText(document.getElementById(inputId).value);
+      const out = document.getElementById(outId);
+      if (!parsed) { out.textContent = ""; return; }
+      if (parsed.error) { out.textContent = parsed.error; out.style.color = "var(--err)"; return; }
+      const sumCents = parsed.values.reduce((acc, n) => acc + toCents(n), 0);
+      out.textContent = `${parsed.values.length} soru • Toplam: ${fmtNum(sumCents / 100)} / 100`;
+      out.style.color = sumCents === 10000 ? "var(--ok)" : "var(--err)";
     }
 
     function renderResults() {
@@ -1008,52 +1376,163 @@
       document.getElementById("statReview").textContent = data.needs_review.length;
       document.getElementById("statGraded").textContent = data.papers.filter((p) => p.total_score !== null).length;
 
-      const badge = document.getElementById("reviewTabBadge");
-      badge.textContent = data.needs_review.length;
-      badge.className = "tab-badge" + (data.needs_review.length ? "" : " zero");
+      const weights = data.exam.question_weights || [];
+      const qTypes = data.exam.question_types || [];
+      const weightLabel = weights.map((w, i) => `S${i + 1}${qTypes[i] === "TEST" ? "[T]" : "[K]"}:${fmtNum(w)}`).join(" • ");
+      document.getElementById("activeWeightsSummary").textContent = `${weights.length} soru (${weightLabel})`;
+      document.getElementById("activeExamIdLabel").textContent = data.exam.exam_id;
+      document.getElementById("updateWeightsInput").value = weights.map((w) => String(w)).join(", ");
+      updateWeightsPreviewText("updateWeightsInput", "updateWeightsPreview");
+      renderAnswerKeyEditor(data.exam);
 
+      const revBadge = document.getElementById("reviewTabBadge");
+      revBadge.textContent = data.needs_review.length;
+      revBadge.className = "tab-badge" + (data.needs_review.length ? "" : " zero");
+
+      const pendingObjCount = (data.objections || []).filter((o) => o.status === "PENDING").length;
+      const objBadge = document.getElementById("objectionTabBadge");
+      objBadge.textContent = pendingObjCount;
+      objBadge.className = "tab-badge" + (pendingObjCount ? "" : " zero");
+
+      renderSystemStrip(data.system_status);
+      renderPerfBar(data.batches[0] || null);
       renderPapersTable();
+      renderAnalytics(data);
+      renderStudentView(data);
+      renderObisView(data);
 
       const revDiv = document.getElementById("reviewList");
       if (!data.needs_review.length) {
-        revDiv.innerHTML = `
-          <div class="empty-state">
-            <strong>Kontrol bekleyen sorunlu sayfa yok</strong>
-            QR'sız yedek sayfa veya geçersiz imzalı bir evrak yüklendiğinde burada listelenir.
-          </div>`;
+        revDiv.innerHTML = `<div class="empty-state"><strong>Kontrol bekleyen sorunlu sayfa yok</strong>QR'sız veya geçersiz imzalı evraklar burada listelenir.</div>`;
       } else {
-        const stuOpts = students.map(
-          (s) => `<option value="${esc(s.student_no)}">${esc(s.student_no)} — ${esc(s.full_name)}</option>`
-        ).join("");
         const defaultBooklet = data.exam.exam_type === "CLASSIC" ? "K" : "A";
-        revDiv.innerHTML = data.needs_review.map((r) => `
-          <div class="review-item">
-            <img class="thumb btn-zoom-raw" src="/scans/${esc(r.image_filename)}"
-                 data-img-url="/scans/${esc(r.image_filename)}"
-                 data-img-title="Paket #${r.batch_id} / PDF Sayfa ${r.batch_page}"
-                 alt="Sorunlu sayfa küçük resmi" />
+        const bookletChoices = ["K", "A", "B", "C", "D"];
+        revDiv.innerHTML = data.needs_review.map((r) => {
+          const stuOpts = students.map(
+            (s) => `<option value="${esc(s.student_no)}" ${r.hint_student_no === s.student_no ? "selected" : ""}>${esc(s.student_no)} — ${esc(s.full_name)}</option>`
+          ).join("");
+          return `
+            <div class="review-item">
+              <img class="thumb btn-zoom-raw" src="/scans/${esc(r.image_filename)}"
+                   data-img-url="/scans/${esc(r.image_filename)}"
+                   data-img-title="Paket #${r.batch_id} / PDF Sayfa ${r.batch_page}"
+                   alt="Sorunlu sayfa küçük resmi" />
+              <div>
+                <div class="row" style="margin-bottom:8px;">
+                  <span class="badge b-err">Kontrol Bekliyor</span>
+                  <strong>Paket #${r.batch_id}, PDF Sayfa ${r.batch_page}</strong>
+                  ${r.hint_text ? `<span class="badge b-blue">${esc(r.hint_text)}</span>` : ""}
+                </div>
+                <p style="font-size:13.5px;color:#334155;margin:0 0 14px;"><strong>Neden ayrıldı?</strong> ${esc(r.reason)}</p>
+                <div class="row">
+                  <select id="assign-stu-${r.page_id}">${stuOpts}</select>
+                  <select id="assign-book-${r.page_id}" title="Kitapçık türü">
+                    ${bookletChoices.map((b) => `<option value="${b}" ${b === defaultBooklet ? "selected" : ""}>${b}</option>`).join("")}
+                  </select>
+                  <input id="assign-pnum-${r.page_id}" type="number" min="1" max="${data.exam.total_pages}" value="1" style="width:76px;" title="Sayfa numarası" />
+                  <button type="button" class="btn-assign" data-page-id="${r.page_id}">Öğrenciye Bağla</button>
+                </div>
+              </div>
+            </div>`;
+        }).join("");
+      }
+
+      const blanks = data.blank_skipped || [];
+      document.getElementById("blankCountLabel").textContent = blanks.length;
+      const blankList = document.getElementById("blankList");
+      if (!blanks.length) {
+        blankList.innerHTML = `<p class="muted-note">Bu sınavda otomatik atlanan boş arka sayfa yok.</p>`;
+      } else {
+        blankList.innerHTML = blanks.map((b) => `
+          <div class="row" style="justify-content:space-between;padding:8px 10px;border:1px solid var(--border);border-radius:8px;background:#fff;margin-bottom:8px;">
             <div>
-              <div class="row" style="margin-bottom:8px;">
-                <span class="badge b-err">Kontrol Bekliyor</span>
-                <strong>Paket #${r.batch_id}, PDF Sayfa ${r.batch_page}</strong>
-              </div>
-              <p style="font-size:13.5px;color:#334155;margin:0 0 14px;">
-                <strong>Neden ayrıldı?</strong> ${esc(r.reason)}
-              </p>
-              <div class="row">
-                <select id="assign-stu-${r.page_id}">${stuOpts}</select>
-                <select id="assign-book-${r.page_id}">
-                  <option value="${defaultBooklet}">${defaultBooklet}</option>
-                  <option value="B">B</option>
-                </select>
-                <input id="assign-pnum-${r.page_id}" type="number" min="1" max="${data.exam.total_pages}" value="1" style="width:76px;" title="Sayfa numarası" />
-                <button type="button" class="btn-assign" data-page-id="${r.page_id}">Öğrenciye Bağla</button>
-              </div>
+              <strong>Paket #${b.batch_id}, PDF Sayfa ${b.batch_page}</strong>
+              <div class="muted-note">Mürekkep: %${fmtNum(b.ink_percent)}${b.hint_text ? ` • ${esc(b.hint_text)}` : ""}</div>
+            </div>
+            <div class="row">
+              <button type="button" class="secondary sm btn-zoom-raw"
+                      data-img-url="/scans/${esc(b.image_filename)}"
+                      data-img-title="Atlanan Boş Sayfa (Paket #${b.batch_id} / Sayfa ${b.batch_page})">Görüntüle</button>
+              <button type="button" class="outline sm btn-restore-blank" data-page-id="${b.page_id}">İncelemeye Al</button>
             </div>
           </div>`).join("");
       }
 
       updateStepper(data);
+    }
+
+    function applyModalIdentity(paper) {
+      const heading = document.getElementById("modalHeading");
+      const sub = document.getElementById("modalSub");
+      const metaBox = document.getElementById("modalMetaBox");
+      if (!paper || !lastResults) return;
+
+      const manualCount = paper.pages.filter((pg) => pg.status === "MANUAL_MATCHED").length;
+      const rotCount = paper.pages.filter((pg) => pg.rotation_deg && pg.rotation_deg !== 0).length;
+      const enhCount = paper.pages.filter((pg) => pg.enhanced_used).length;
+
+      if (blindMode) {
+        heading.textContent = `Anonim Kağıt #${paper.paper_id}`;
+        sub.textContent = `${lastResults.exam.exam_id} • Kör okuma aktif (arayüzde kimlik gizlendi)`;
+      } else {
+        heading.textContent = `${paper.full_name} (${paper.student_no})`;
+        sub.textContent = `${lastResults.exam.exam_id} • Kitapçık: ${paper.booklet}`;
+      }
+
+      metaBox.innerHTML = `
+        <div style="padding:11px 12px;border-radius:10px;background:#f8fafc;border:1px solid var(--border);">
+          <div class="row" style="justify-content:space-between;">
+            <strong style="font-size:13.5px;">Evrak Doğrulama</strong>
+            <span class="badge ${manualCount ? "b-warn" : "b-ok"}">${manualCount ? "Kısmen Elle Eşleşti" : "HMAC İmzalı QR"}</span>
+          </div>
+          <p class="muted-note" style="margin-top:6px;">
+            ${blindMode ? "Bölüm ve numara kör okuma nedeniyle gizlendi." : `Bölüm: ${esc(paper.department)}`} • Sayfa: ${paper.pages.length} / ${lastResults.exam.total_pages}
+            ${rotCount ? `<br/>Otomatik yön düzeltme: <strong>${rotCount} sayfa</strong>` : ""}
+            ${enhCount ? `<br/>Telefon/gölge kurtarma: <strong>${enhCount} sayfa</strong>` : ""}
+          </p>
+        </div>`;
+    }
+
+    function recalcModalScores(weights, omrSumCents, classicIndices) {
+      let classicCents = 0;
+      let errMsg = "";
+      classicIndices.forEach((idx) => {
+        const el = document.querySelector(`.demo-score-input[data-q="${idx + 1}"]`);
+        if (!el) return;
+        const maxCents = toCents(weights[idx]);
+        const raw = el.value.trim();
+        el.classList.remove("invalid");
+        if (raw === "") return;
+        const num = Number(raw);
+        if (!Number.isFinite(num)) { el.classList.add("invalid"); errMsg = `Soru ${idx + 1}: Geçersiz sayı.`; return; }
+        const valCents = toCents(num);
+        if (valCents < 0 || valCents > maxCents) {
+          el.classList.add("invalid");
+          errMsg = `Soru ${idx + 1} puanı 0 ile ${fmtNum(maxCents / 100)} arasında olmalıdır.`;
+          return;
+        }
+        classicCents += valCents;
+      });
+
+      const totalCents = omrSumCents + classicCents;
+      if (!errMsg && totalCents > 10000) errMsg = `Toplam puan 100 sınırını aşamaz (girilen: ${fmtNum(totalCents / 100)}).`;
+
+      const totalBox = document.getElementById("scoreTotalBox");
+      const totalEl = document.getElementById("liveTotalScore");
+      const warnEl = document.getElementById("scoreInlineErr");
+      const saveBtn = document.getElementById("saveScoresBtn");
+      if (!totalEl || !totalBox) return;
+
+      totalEl.textContent = `${fmtNum(totalCents / 100)} / 100`;
+      if (errMsg) {
+        totalBox.classList.add("err");
+        if (warnEl) { warnEl.textContent = errMsg; warnEl.classList.remove("hidden"); }
+        if (saveBtn) saveBtn.disabled = true;
+      } else {
+        totalBox.classList.remove("err");
+        if (warnEl) { warnEl.textContent = ""; warnEl.classList.add("hidden"); }
+        if (saveBtn) saveBtn.disabled = false;
+      }
     }
 
     function openSplitModalForPaper(paperId) {
@@ -1069,86 +1548,105 @@
       img.classList.remove("zoomed");
       img.style.transform = "rotate(0deg)";
       document.getElementById("zoomImgBtn").textContent = "Yakınlaştır";
+      document.getElementById("blindModeWrap").classList.remove("hidden");
+      document.getElementById("blindModeToggle").checked = blindMode;
 
-      document.getElementById("modalHeading").textContent = `${paper.full_name} (${paper.student_no})`;
-      document.getElementById("modalSub").textContent = `${lastResults.exam.exam_id} • Kitapçık: ${paper.booklet}`;
+      applyModalIdentity(paper);
 
-      const tabs = document.getElementById("modalPageTabs");
-      tabs.innerHTML = paper.pages.map((pg, idx) => `
-        <button type="button" class="${idx === 0 ? "" : "secondary"} modal-pg-btn"
-                data-img="/scans/${esc(pg.image_filename)}"
-                data-status="${esc(pg.status)}"
-                style="padding:5px 10px;font-size:12px;">
-          Sayfa ${esc(pg.page_num ?? "?")}${pg.status === "MANUAL_MATCHED" ? " (Elle)" : ""}
+      document.getElementById("modalPageTabs").innerHTML = paper.pages.map((pg, idx) => `
+        <button type="button" class="${idx === 0 ? "" : "secondary"} sm modal-pg-btn"
+                data-img="/scans/${esc(pg.image_filename)}">
+          S${esc(pg.page_num ?? "?")} ${pg.page_type === "TEST" ? "[OMR]" : "[Klasik]"}${pg.status === "MANUAL_MATCHED" ? " (Elle)" : ""}
         </button>`).join("");
+      img.src = `/scans/${paper.pages[0].image_filename}`;
 
-      const firstPg = paper.pages[0];
-      img.src = `/scans/${firstPg.image_filename}`;
+      const exam = lastResults.exam;
+      const weights = exam.question_weights || [];
+      const qTypes = exam.question_types || [];
+      const testIndices = qTypes.map((qt, i) => (qt === "TEST" ? i : null)).filter((v) => v !== null);
+      const classicIndices = qTypes.map((qt, i) => (qt === "CLASSIC" ? i : null)).filter((v) => v !== null);
+      const omrResults = paper.omr_results || {};
+      const manualScores = paper.manual_scores || {};
 
-      const manualCount = paper.pages.filter((pg) => pg.status === "MANUAL_MATCHED").length;
-      document.getElementById("modalMetaBox").innerHTML = `
-        <div style="padding:12px;border-radius:10px;background:#f8fafc;border:1px solid var(--border);">
-          <div class="row" style="justify-content:space-between;">
-            <strong style="font-size:13.5px;">Evrak Doğrulama</strong>
-            <span class="badge ${manualCount ? "b-warn" : "b-ok"}">
-              ${manualCount ? "Kısmen Elle Eşleşti" : "HMAC İmzalı QR Doğrulandı"}
-            </span>
-          </div>
-          <p class="muted-note" style="margin-top:6px;">
-            Bölüm: ${esc(paper.department)}<br/>
-            Yüklenen sayfa: ${paper.pages.length} / ${lastResults.exam.total_pages}
-          </p>
-        </div>`;
+      let html = "";
+      let omrSumCents = 0;
 
-      const scoringArea = document.getElementById("modalScoringArea");
-      if (lastResults.exam.exam_type === "CLASSIC") {
-        const qCount = lastResults.exam.total_pages * 2;
-        const maxPerQ = Math.round((100 / qCount) * 100) / 100;
-        const existing = paper.scores || {};
-        const rowsHtml = Array.from({ length: qCount }, (_, i) => {
-          const qNum = String(i + 1);
-          const val = existing[qNum] !== undefined ? existing[qNum] : "";
+      if (testIndices.length) {
+        const omrRows = testIndices.map((idx) => {
+          const qKey = String(idx + 1);
+          const rec = omrResults[qKey];
+          if (rec && rec.earned !== null && rec.earned !== undefined) omrSumCents += toCents(rec.earned);
+          const stInfo = rec ? (OMR_STATUS_LABEL[rec.status] || { txt: rec.status, cls: "b-slate" }) : { txt: "Taranmadı", cls: "b-slate" };
+          const curChoice = rec && rec.marked && ["A", "B", "C", "D", "E"].includes(rec.marked) ? rec.marked : "BLANK";
+          return `
+            <tr>
+              <td><strong>S${qKey}</strong><div class="muted-note">${fmtNum(weights[idx])}p</div></td>
+              <td>${rec && rec.marked ? `<strong>${esc(rec.marked)}</strong>` : "—"}<div class="muted-note">Anahtar: ${esc(exam.answer_key?.[qKey] || "?")}</div></td>
+              <td><span class="badge ${stInfo.cls}">${stInfo.txt}</span></td>
+              <td><strong>${rec && rec.earned !== null && rec.earned !== undefined ? fmtNum(rec.earned) : "—"}</strong></td>
+              <td style="text-align:right;">
+                <select class="omr-override-sel" data-q="${qKey}" style="padding:4px 6px;font-size:12px;">
+                  ${["BLANK", "A", "B", "C", "D", "E"].map((opt) =>
+                    `<option value="${opt}" ${curChoice === opt ? "selected" : ""}>${opt === "BLANK" ? "Boş" : opt}</option>`
+                  ).join("")}
+                </select>
+              </td>
+            </tr>`;
+        }).join("");
+
+        html += `
+          <div>
+            <div class="row" style="justify-content:space-between;margin-bottom:6px;">
+              <strong style="font-size:13.8px;">OMR Otomatik Okuma</strong>
+              <span class="badge b-blue">OMR: ${fmtNum(omrSumCents / 100)}p</span>
+            </div>
+            <div style="overflow-x:auto;border:1px solid var(--border);border-radius:8px;">
+              <table class="omr-table">
+                <thead><tr><th>Soru</th><th>Şık</th><th>Durum</th><th>Puan</th><th style="text-align:right;">Düzelt</th></tr></thead>
+                <tbody>${omrRows}</tbody>
+              </table>
+            </div>
+          </div>`;
+      }
+
+      if (classicIndices.length) {
+        const classicRows = classicIndices.map((idx) => {
+          const qNum = String(idx + 1);
+          const maxW = weights[idx];
+          const val = manualScores[qNum] !== undefined ? manualScores[qNum] : "";
           return `
             <div class="score-row">
-              <span style="font-size:13.5px;font-weight:600;">Soru ${qNum} <span class="muted-note">(maks. ${maxPerQ}p)</span></span>
-              <input type="number" class="demo-score-input" data-q="${qNum}" min="0" max="${maxPerQ}" step="0.5"
-                     value="${esc(val)}" placeholder="0" style="width:82px;text-align:right;" />
+              <span style="font-size:13px;font-weight:600;">Soru ${qNum} <span class="muted-note">(maks. ${fmtNum(maxW)}p)</span></span>
+              <input type="number" class="demo-score-input" data-q="${qNum}" min="0" max="${maxW}" step="0.25"
+                     value="${esc(val)}" placeholder="0" style="width:84px;text-align:right;" />
             </div>`;
         }).join("");
 
-        scoringArea.innerHTML = `
+        html += `
           <div>
-            <strong style="font-size:14px;display:block;margin-bottom:4px;">Bölünmüş Ekran Puanlama (Demo)</strong>
-            <p class="muted-note" style="margin-bottom:10px;">Soldaki kağıda bakarak soru puanlarını girebilirsin. Veriler yalnızca RAM'de tutulur.</p>
-            <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:12px;">${rowsHtml}</div>
-            <div class="score-total-box">
-              <span style="font-size:13px;font-weight:600;color:#1e3a8a;">Hesaplanan Toplam</span>
-              <strong id="liveTotalScore">${paper.total_score ?? 0} / 100</strong>
+            <strong style="font-size:13.8px;display:block;margin-bottom:6px;">Klasik Bölüm Puanlama</strong>
+            <div style="display:flex;flex-direction:column;gap:7px;margin-bottom:10px;">${classicRows}</div>
+            <div class="score-total-box" id="scoreTotalBox">
+              <span style="font-size:13px;font-weight:600;color:#1e3a8a;">Genel Toplam</span>
+              <strong id="liveTotalScore">${fmtNum(paper.total_score ?? (omrSumCents / 100))} / 100</strong>
             </div>
-            <button type="button" id="saveScoresBtn" style="width:100%;justify-content:center;margin-top:10px;">
-              Demo Puanı Kaydet
-            </button>
+            <p id="scoreInlineErr" class="inline-err hidden"></p>
+            <button type="button" id="saveScoresBtn" style="width:100%;justify-content:center;margin-top:10px;">Klasik Puanları Kaydet</button>
           </div>`;
-
-        document.querySelectorAll(".demo-score-input").forEach((inp) => {
-          inp.addEventListener("input", () => {
-            let sum = 0;
-            document.querySelectorAll(".demo-score-input").forEach((el) => {
-              const n = parseFloat(el.value);
-              if (!Number.isNaN(n)) sum += n;
-            });
-            document.getElementById("liveTotalScore").textContent = `${Math.round(sum * 100) / 100} / 100`;
-          });
-        });
       } else {
-        scoringArea.innerHTML = `
-          <div style="padding:14px;border-radius:10px;background:#eff6ff;border:1px solid #bfdbfe;">
-            <strong style="font-size:14px;color:#1e3a8a;">Test (OMR) Önizleme Notu</strong>
-            <p class="muted-note" style="margin-top:6px;">
-              Bu kavram kanıtı sürümünde QR eşleştirme ve sayfa doğrulama aktiftir.
-              Gerçek sistemde bu panel, optik kutucuk okumadan gelen şık karşılaştırmasını gösterir.
-            </p>
+        html += `
+          <div class="score-total-box" id="scoreTotalBox">
+            <span style="font-size:13px;font-weight:600;color:#1e3a8a;">OMR Toplam Puan</span>
+            <strong id="liveTotalScore">${fmtNum(paper.total_score ?? (omrSumCents / 100))} / 100</strong>
           </div>`;
+      }
+
+      document.getElementById("modalScoringArea").innerHTML = html;
+      if (classicIndices.length) {
+        document.querySelectorAll(".demo-score-input").forEach((inp) => {
+          inp.addEventListener("input", () => recalcModalScores(weights, omrSumCents, classicIndices));
+        });
+        recalcModalScores(weights, omrSumCents, classicIndices);
       }
 
       document.getElementById("splitModal").classList.remove("hidden");
@@ -1156,69 +1654,75 @@
     }
 
     function openRawImageModal(url, title) {
+      activeModalPaperId = null;
       imgRotation = 0;
       const img = document.getElementById("modalPreviewImg");
       img.classList.remove("zoomed");
       img.style.transform = "rotate(0deg)";
       img.src = url;
       document.getElementById("zoomImgBtn").textContent = "Yakınlaştır";
+      document.getElementById("blindModeWrap").classList.add("hidden");
       document.getElementById("modalHeading").textContent = title;
-      document.getElementById("modalSub").textContent = "Eşleştirme bekleyen ham tarama görüntüsü";
+      document.getElementById("modalSub").textContent = "Salt-okunur tarama önizlemesi";
       document.getElementById("modalPageTabs").innerHTML = "";
       document.getElementById("modalMetaBox").innerHTML = `
-        <div style="padding:12px;border-radius:10px;background:#fef2f2;border:1px solid #fecaca;">
-          <span class="badge b-err">Kontrol Bekliyor</span>
-          <p class="muted-note" style="margin-top:8px;">Bu pencereyi kapatıp ilgili öğrencinin seçili olduğu karttan sayfayı tek tıkla eşleştirebilirsin.</p>
+        <div style="padding:12px;border-radius:10px;background:#f8fafc;border:1px solid var(--border);">
+          <p class="muted-note">Bu görüntü yalnızca önizleme amaçlıdır. Kapatıp işleminize devam edebilirsiniz.</p>
         </div>`;
       document.getElementById("modalScoringArea").innerHTML = "";
       document.getElementById("splitModal").classList.remove("hidden");
     }
 
+    function getDemoQueryString() {
+      return new URLSearchParams({
+        include_broken: document.getElementById("includeBroken").checked ? "true" : "false",
+        simulate_marks: document.getElementById("simulateMarks").checked ? "true" : "false",
+        include_blank: document.getElementById("includeBlank").checked ? "true" : "false",
+        include_shadow: document.getElementById("includeShadow").checked ? "true" : "false",
+        skip_blank: document.getElementById("skipBlankUpload").checked ? "true" : "false",
+      }).toString();
+    }
+
+    function formatBatchMessage(body) {
+      const sec = (body.total_ms / 1000).toFixed(2).replace(".", ",");
+      const extras = [];
+      if (body.omr_read_pages) extras.push(`${body.omr_read_pages} OMR sayfa okundu`);
+      if (body.blank_count) extras.push(`${body.blank_count} boş sayfa atlandı`);
+      if (body.enhanced_hits) extras.push(`${body.enhanced_hits} gölgeli sayfa kurtarıldı`);
+      return `${body.total_pages} sayfa ${sec} sn'de işlendi — ${body.matched_count} eşleşti, ${body.review_count} kontrol bekliyor${extras.length ? ` • ${extras.join(", ")}` : ""}.`;
+    }
+
     async function handlePdfUpload(file) {
       if (!file) return;
       if (!file.name.toLowerCase().endsWith(".pdf") && file.type !== "application/pdf") {
-        showToast("Lütfen yalnızca PDF dosyası yükleyin.", "err");
-        return;
+        return showToast("Lütfen yalnızca PDF dosyası yükleyin.", "err");
       }
       const fd = new FormData();
       fd.append("file", file);
-      showToast("PDF sayfalara ayrılıyor, WebP'ye dönüştürülüyor ve QR kodlar taranıyor...", "info", true);
-
+      const skipBlank = document.getElementById("skipBlankUpload").checked ? "true" : "false";
+      showToast("PDF işleniyor (QR, yön düzeltme, gölge normalizasyonu ve OMR)...", "info", true);
       try {
-        const res = await fetch(`/api/exams/${encodeURIComponent(currentExamId)}/upload-scan`, {
-          method: "POST",
-          body: fd,
+        const res = await fetch(`/api/exams/${encodeURIComponent(currentExamId)}/upload-scan?skip_blank=${skipBlank}`, {
+          method: "POST", body: fd,
         });
         const body = await res.json();
-        if (!res.ok) {
-          showToast(body.detail || "Yükleme başarısız.", "err");
-          return;
-        }
-        showToast(
-          `Tamamlandı: ${body.total_pages} sayfa işlendi — ${body.matched_count} eşleşti, ${body.review_count} kontrol bekliyor.`,
-          body.review_count > 0 ? "info" : "ok"
-        );
+        if (!res.ok) return showToast(body.detail || "Yükleme başarısız.", "err");
+        showToast(formatBatchMessage(body), body.review_count > 0 ? "info" : "ok");
+        await loadStudents();
         await loadResults();
       } catch {
-        showToast("Sunucuya bağlanılamadı. Uvicorn penceresinin açık olduğundan emin ol.", "err");
+        showToast("Sunucuya bağlanılamadı.", "err");
       } finally {
         document.getElementById("pdfFile").value = "";
       }
     }
 
-    // Event Delegation
     document.addEventListener("click", async (e) => {
       const inspectBtn = e.target.closest(".btn-inspect");
-      if (inspectBtn) {
-        openSplitModalForPaper(Number(inspectBtn.dataset.paperId));
-        return;
-      }
+      if (inspectBtn) return openSplitModalForPaper(Number(inspectBtn.dataset.paperId));
 
       const zoomRaw = e.target.closest(".btn-zoom-raw");
-      if (zoomRaw) {
-        openRawImageModal(zoomRaw.dataset.imgUrl, zoomRaw.dataset.imgTitle);
-        return;
-      }
+      if (zoomRaw) return openRawImageModal(zoomRaw.dataset.imgUrl, zoomRaw.dataset.imgTitle);
 
       const assignBtn = e.target.closest(".btn-assign");
       if (assignBtn) {
@@ -1226,19 +1730,98 @@
         const student_no = document.getElementById(`assign-stu-${pageId}`).value;
         const booklet = document.getElementById(`assign-book-${pageId}`).value;
         const page_num = parseInt(document.getElementById(`assign-pnum-${pageId}`).value, 10);
-
         const res = await fetch(`/api/review/${pageId}/assign`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ student_no, booklet, page_num }),
         });
         const body = await res.json();
-        if (!res.ok) {
-          showToast(body.detail || "Eşleştirme yapılamadı.", "err");
-          return;
-        }
-        showToast(`Sayfa ${student_no} numaralı öğrenciye elle bağlandı.`, "ok");
+        if (!res.ok) return showToast(body.detail || "Eşleştirme yapılamadı.", "err");
+        showToast(`Sayfa ${student_no} (${booklet}) numaralı öğrenciye bağlandı.`, "ok");
+        await loadStudents();
         await loadResults();
+        return;
+      }
+
+      const restoreBtn = e.target.closest(".btn-restore-blank");
+      if (restoreBtn) {
+        const res = await fetch(`/api/blank/${Number(restoreBtn.dataset.pageId)}/restore`, { method: "POST" });
+        if (!res.ok) return showToast("Sayfa geri alınamadı.", "err");
+        showToast("Atlanan boş sayfa Kontrol Bekleyenler havuzuna taşındı.", "info");
+        await loadResults();
+        return;
+      }
+
+      const openObjBtn = e.target.closest(".btn-open-obj");
+      if (openObjBtn) {
+        activeObjectionQ = Number(openObjBtn.dataset.q);
+        renderStudentView(lastResults);
+        document.getElementById("objectionMsgInput")?.focus();
+        return;
+      }
+
+      if (e.target.closest(".btn-cancel-obj")) {
+        activeObjectionQ = null;
+        renderStudentView(lastResults);
+        return;
+      }
+
+      const resolveBtn = e.target.closest(".btn-resolve-obj");
+      if (resolveBtn) {
+        const objId = Number(resolveBtn.dataset.objId);
+        const decision = resolveBtn.dataset.decision;
+        const noteEl = document.getElementById(`obj-note-${objId}`);
+        const res = await fetch(`/api/objections/${objId}/resolve`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ decision, resolution_note: noteEl ? noteEl.value : "" }),
+        });
+        const body = await res.json();
+        if (!res.ok) return showToast(body.detail || "İtiraz sonuçlandırılamadı.", "err");
+        showToast(`İtiraz #${objId} ${decision === "APPROVED" ? "kabul edildi" : "reddedildi"}.`, "ok");
+        await loadResults();
+        return;
+      }
+
+      if (e.target.id === "copyObisJsonBtn" && lastResults) {
+        const text = JSON.stringify(lastResults.obis_preview.payload, null, 2);
+        try {
+          await navigator.clipboard.writeText(text);
+          showToast("OBİS mock JSON yükü panoya kopyalandı.", "ok");
+        } catch {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          ta.remove();
+          showToast("OBİS mock JSON yükü panoya kopyalandı.", "ok");
+        }
+        return;
+      }
+
+      const delStuBtn = e.target.closest(".btn-del-stu");
+      if (delStuBtn) {
+        const sNo = delStuBtn.dataset.stuNo;
+        const sName = delStuBtn.dataset.stuName;
+        const pCount = Number(delStuBtn.dataset.paperCount || 0);
+        if (pCount > 0) {
+          const ok = window.confirm(
+            `${sName} (${sNo}) öğrencisine ait ${pCount} eşleşmiş sınav kağıdı var.\nÖğrenciyi ve bağlı kağıtlarını silmek istiyor musunuz?`
+          );
+          if (!ok) return;
+        }
+        const res = await fetch(`/api/students/${encodeURIComponent(sNo)}?force=true`, { method: "DELETE" });
+        const body = await res.json();
+        if (!res.ok) return showToast(body.detail || "Öğrenci silinemedi.", "err");
+        if (activeModalPaperId !== null) {
+          document.getElementById("splitModal").classList.add("hidden");
+          activeModalPaperId = null;
+        }
+        await loadStudents();
+        await loadResults();
+        const extra = body.deleted_papers ? ` (${body.deleted_papers} bağlı kağıt ve ${body.deleted_pages} sayfa da temizlendi)` : "";
+        showToast(`${sNo} listeden silindi${extra}.`, "ok");
         return;
       }
 
@@ -1253,7 +1836,7 @@
       if (e.target.id === "saveScoresBtn" && activeModalPaperId !== null) {
         const scores = {};
         document.querySelectorAll(".demo-score-input").forEach((el) => {
-          if (el.value !== "") scores[el.dataset.q] = parseFloat(el.value);
+          if (el.value.trim() !== "") scores[el.dataset.q] = parseFloat(el.value);
         });
         const res = await fetch(`/api/papers/${activeModalPaperId}/scores`, {
           method: "POST",
@@ -1261,16 +1844,60 @@
           body: JSON.stringify({ scores }),
         });
         const body = await res.json();
-        if (!res.ok) {
-          showToast(body.detail || "Puan kaydedilemedi.", "err");
-          return;
-        }
-        showToast(`Demo puan belleğe kaydedildi: ${body.total_score ?? 0} / 100`, "ok");
+        if (!res.ok) return showToast(body.detail || "Puan kaydedilemedi.", "err");
+        showToast(`Puan kaydedildi — Genel toplam: ${fmtNum(body.total_score ?? 0)} / 100`, "ok");
         await loadResults();
       }
     });
 
-    // Modal Kontrolleri
+    document.addEventListener("submit", async (e) => {
+      if (e.target.id === "objectionForm") {
+        e.preventDefault();
+        const paperId = Number(e.target.dataset.paperId);
+        const qNum = Number(e.target.dataset.q);
+        const msg = document.getElementById("objectionMsgInput").value.trim();
+        const res = await fetch(`/api/papers/${paperId}/objections`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ question_num: qNum, message: msg }),
+        });
+        const body = await res.json();
+        if (!res.ok) return showToast(body.detail || "İtiraz oluşturulamadı.", "err");
+        activeObjectionQ = null;
+        showToast(`Soru ${qNum} için itiraz talebi oluşturuldu (#${body.objection.objection_id}).`, "ok");
+        await loadResults();
+      }
+    });
+
+    document.addEventListener("change", async (e) => {
+      if (e.target.id === "studentViewSelect") {
+        studentViewPaperId = Number(e.target.value) || null;
+        activeObjectionQ = null;
+        renderStudentView(lastResults);
+        return;
+      }
+      if (e.target.id === "blindModeToggle" && activeModalPaperId !== null && lastResults) {
+        blindMode = e.target.checked;
+        const paper = lastResults.papers.find((p) => p.paper_id === activeModalPaperId);
+        if (paper) applyModalIdentity(paper);
+        return;
+      }
+      if (e.target.classList.contains("omr-override-sel") && activeModalPaperId !== null) {
+        const qNum = Number(e.target.dataset.q);
+        const choice = e.target.value;
+        const res = await fetch(`/api/papers/${activeModalPaperId}/omr-override`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ question_num: qNum, choice }),
+        });
+        const body = await res.json();
+        if (!res.ok) return showToast(body.detail || "OMR düzeltmesi kaydedilemedi.", "err");
+        await loadResults();
+        openSplitModalForPaper(activeModalPaperId);
+        showToast(`Soru ${qNum} elle "${choice === "BLANK" ? "Boş" : choice}" olarak güncellendi.`, "ok");
+      }
+    });
+
     document.getElementById("closeModalBtn").addEventListener("click", () => {
       document.getElementById("splitModal").classList.add("hidden");
     });
@@ -1287,27 +1914,105 @@
       document.getElementById("modalPreviewImg").style.transform = `rotate(${imgRotation}deg)`;
     });
 
-    // Arama
     document.getElementById("searchPaperInput").addEventListener("input", renderPapersTable);
+    document.getElementById("updateWeightsInput").addEventListener("input", () => {
+      updateWeightsPreviewText("updateWeightsInput", "updateWeightsPreview");
+    });
+    document.getElementById("exType").addEventListener("change", (e) => {
+      document.getElementById("mixedOptionsRow").classList.toggle("hidden", e.target.value !== "MIXED");
+    });
 
-    // Sınav Seçimi & Butonlar
     document.getElementById("examSelect").addEventListener("change", async (e) => {
       currentExamId = e.target.value;
+      studentViewPaperId = null;
+      activeObjectionQ = null;
       await loadResults();
+    });
+
+    document.getElementById("quickDemoBtn").addEventListener("click", async () => {
+      if (!currentExamId) return;
+      const btn = document.getElementById("quickDemoBtn");
+      btn.disabled = true;
+      downloadedSample = true;
+      showToast("Bellekte stres testi PDF'i üretiliyor, QR + OMR + duplex hattı çalıştırılıyor...", "info", true);
+      try {
+        const res = await fetch(
+          `/api/exams/${encodeURIComponent(currentExamId)}/run-quick-demo?${getDemoQueryString()}`,
+          { method: "POST" }
+        );
+        const body = await res.json();
+        if (!res.ok) return showToast(body.detail || "Hızlı demo çalıştırılamadı.", "err");
+        showToast(formatBatchMessage(body), body.review_count > 0 ? "info" : "ok");
+        switchTab("papers");
+        await loadStudents();
+        await loadResults();
+      } catch {
+        showToast("Sunucuya bağlanılamadı.", "err");
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    document.getElementById("cleanupOrphansBtn").addEventListener("click", async () => {
+      const res = await fetch("/api/system/cleanup-orphans", { method: "POST" });
+      const body = await res.json();
+      if (!res.ok) return showToast("Temizlik işlemi başarısız.", "err");
+      renderSystemStrip(body.system_status);
+      showToast(
+        body.deleted_count
+          ? `${body.deleted_count} artık .webp dosyası temizlendi (${fmtNum(body.freed_kb)} KB boşaltıldı).`
+          : "Temizlenecek artık tarama dosyası bulunmuyor; tüm dosyalar aktif kayıtlara bağlı.",
+        "ok"
+      );
+    });
+
+    document.getElementById("runObisMockSyncBtn").addEventListener("click", async () => {
+      if (!currentExamId) return;
+      const res = await fetch(`/api/exams/${encodeURIComponent(currentExamId)}/obis-mock-sync`, { method: "POST" });
+      const body = await res.json();
+      if (!res.ok) return showToast(body.detail || "Simülasyon başlatılamadı.", "err");
+      const r = body.receipt;
+      showToast(`Simülasyon tamamlandı: ${r.sync_id} — ${r.record_count} kayıt doğrulandı (gerçek ağ çağrısı yapılmadı).`, "ok");
+      await loadResults();
+    });
+
+    document.getElementById("downloadObisJsonBtn").addEventListener("click", () => {
+      if (!currentExamId) return;
+      window.location.href = `/api/exams/${encodeURIComponent(currentExamId)}/obis-export`;
     });
 
     document.getElementById("downloadSampleBtn").addEventListener("click", () => {
       if (!currentExamId) return;
       downloadedSample = true;
-      const broken = document.getElementById("includeBroken").checked ? "true" : "false";
-      window.location.href = `/api/exams/${encodeURIComponent(currentExamId)}/sample-pdf?include_broken=${broken}`;
-      showToast("Örnek QR'lı sınav PDF'i indiriliyor. Şimdi sağdaki alana sürükleyip yükleyebilirsin.", "ok");
+      window.location.href = `/api/exams/${encodeURIComponent(currentExamId)}/sample-pdf?${getDemoQueryString()}`;
+      showToast("Örnek PDF indiriliyor. Sağdaki alana sürükleyip yükleyebilirsin.", "ok");
       updateStepper(lastResults);
     });
 
+    document.getElementById("exportCsvBtn").addEventListener("click", () => {
+      if (!currentExamId) return;
+      window.location.href = `/api/exams/${encodeURIComponent(currentExamId)}/export-csv`;
+    });
     document.getElementById("exportJsonBtn").addEventListener("click", () => {
       if (!currentExamId) return;
       window.location.href = `/api/exams/${encodeURIComponent(currentExamId)}/export-json`;
+    });
+    document.getElementById("downloadTemplateBtn").addEventListener("click", () => {
+      window.location.href = "/api/students/template-csv";
+    });
+
+    document.getElementById("importCsvBtn").addEventListener("click", async () => {
+      const inp = document.getElementById("csvFileInput");
+      if (!inp.files.length) return showToast("Önce bir CSV sınıf listesi seçin.", "err");
+      const fd = new FormData();
+      fd.append("file", inp.files[0]);
+      const res = await fetch("/api/students/import-csv", { method: "POST", body: fd });
+      const body = await res.json();
+      if (!res.ok) return showToast(body.detail || "CSV içe aktarılamadı.", "err");
+      inp.value = "";
+      await loadStudents();
+      const errSuffix = body.errors && body.errors.length ? ` (${body.errors.length} hatalı satır atlandı)` : "";
+      showToast(`CSV aktarıldı: ${body.added_count} yeni öğrenci eklendi, ${body.skipped_count} mevcut atlandı${errSuffix}.`, "ok");
     });
 
     document.getElementById("resetDemoBtn").addEventListener("click", async () => {
@@ -1316,33 +2021,71 @@
       downloadedSample = false;
       openedSplitView = false;
       currentExamId = null;
+      activeModalPaperId = null;
+      studentViewPaperId = null;
+      activeObjectionQ = null;
+      blindMode = false;
       await loadStudents();
       await loadExams();
       switchTab("papers");
-      showToast("Demo verileri ve geçici taramalar sıfırlandı.", "info");
+      showToast("Demo verileri, itirazlar, makbuzlar ve geçici taramalar sıfırlandı.", "info");
     });
 
-    // Sürükle-Bırak ve Dosya Seçimi
+    document.getElementById("answerKeyForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const answer_key = {};
+      document.querySelectorAll(".ak-select").forEach((sel) => { answer_key[sel.dataset.q] = sel.value; });
+      const res = await fetch(`/api/exams/${encodeURIComponent(currentExamId)}/answer-key`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ answer_key }),
+      });
+      const body = await res.json();
+      if (!res.ok) return showToast(body.detail || "Cevap anahtarı kaydedilemedi.", "err");
+      await loadResults();
+      showToast(`Cevap anahtarı kaydedildi; ${body.regraded_papers} kağıt yeniden puanlandı.`, "ok");
+    });
+
+    document.getElementById("evenActiveWeightsBtn").addEventListener("click", () => {
+      const cur = parseWeightsText(document.getElementById("updateWeightsInput").value);
+      const count = (cur && cur.values && cur.values.length) || (lastResults?.exam.question_weights.length ?? 4);
+      document.getElementById("updateWeightsInput").value = buildEvenWeights(count).join(", ");
+      updateWeightsPreviewText("updateWeightsInput", "updateWeightsPreview");
+    });
+
+    document.getElementById("evenNewWeightsBtn").addEventListener("click", () => {
+      const count = parseInt(document.getElementById("exQCount").value, 10) || 4;
+      document.getElementById("exWeights").value = buildEvenWeights(count).join(", ");
+    });
+
+    document.getElementById("weightsUpdateForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const parsed = parseWeightsText(document.getElementById("updateWeightsInput").value);
+      if (!parsed || parsed.error) return showToast(parsed ? parsed.error : "Geçerli ağırlık girin.", "err");
+      const res = await fetch(`/api/exams/${encodeURIComponent(currentExamId)}/weights`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ question_weights: parsed.values }),
+      });
+      const body = await res.json();
+      if (!res.ok) return showToast(body.detail || "Ağırlıklar güncellenemedi.", "err");
+      await loadResults();
+      showToast("Soru puan ağırlıkları güncellendi ve mevcut kağıtlar yeniden hesaplandı.", "ok");
+    });
+
     const dropzone = document.getElementById("dropzone");
     const pdfInput = document.getElementById("pdfFile");
     pdfInput.addEventListener("change", () => handlePdfUpload(pdfInput.files[0]));
     ["dragenter", "dragover"].forEach((ev) => {
-      dropzone.addEventListener(ev, (e) => {
-        e.preventDefault();
-        dropzone.classList.add("dragover");
-      });
+      dropzone.addEventListener(ev, (e) => { e.preventDefault(); dropzone.classList.add("dragover"); });
     });
     ["dragleave", "drop"].forEach((ev) => {
-      dropzone.addEventListener(ev, (e) => {
-        e.preventDefault();
-        dropzone.classList.remove("dragover");
-      });
+      dropzone.addEventListener(ev, (e) => { e.preventDefault(); dropzone.classList.remove("dragover"); });
     });
     dropzone.addEventListener("drop", (e) => {
       if (e.dataTransfer.files.length) handlePdfUpload(e.dataTransfer.files[0]);
     });
 
-    // Öğrenci & Sınav Formları
     document.getElementById("studentForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       const res = await fetch("/api/students", {
@@ -1359,26 +2102,43 @@
       e.target.reset();
       document.getElementById("stuDept").value = "Kurumsal Bilişim Uzmanlığı";
       await loadStudents();
-      await loadResults();
       showToast("Yeni demo öğrenci eklendi.", "ok");
     });
 
     document.getElementById("examForm").addEventListener("submit", async (e) => {
       e.preventDefault();
+      const exType = document.getElementById("exType").value;
+      const qCount = parseInt(document.getElementById("exQCount").value, 10);
+      const rawWeights = document.getElementById("exWeights").value.trim();
+      let weightsPayload = null;
+      if (rawWeights) {
+        const parsed = parseWeightsText(rawWeights);
+        if (parsed.error) return showToast(parsed.error, "err");
+        weightsPayload = parsed.values;
+      }
+      const rawTestQ = document.getElementById("exTestQCount").value.trim();
+
       const res = await fetch("/api/exams", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           exam_id: document.getElementById("exId").value,
           course_name: document.getElementById("exName").value,
-          exam_type: document.getElementById("exType").value,
+          exam_type: exType,
           total_pages: parseInt(document.getElementById("exPages").value, 10),
+          question_count: qCount,
+          test_page_count: exType === "MIXED" ? parseInt(document.getElementById("exTestPages").value, 10) : 1,
+          test_question_count: exType === "MIXED" && rawTestQ ? parseInt(rawTestQ, 10) : null,
+          question_weights: weightsPayload,
         }),
       });
       const body = await res.json();
       if (!res.ok) return showToast(body.detail || "Sınav oluşturulamadı.", "err");
       e.target.reset();
       document.getElementById("exPages").value = 2;
+      document.getElementById("exQCount").value = 4;
+      document.getElementById("exTestPages").value = 1;
+      document.getElementById("mixedOptionsRow").classList.add("hidden");
       await loadExams(body.exam_id);
       switchTab("papers");
       showToast("Yeni demo sınav oluşturuldu ve seçildi.", "ok");

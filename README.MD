@@ -1,175 +1,134 @@
-# OBİS Sınav Tarama & Otomatik Eşleştirme (PoC)
+# OBİS Sınav Tarama & Eşleştirme (QR + OMR Prototipi)
 
-![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)
-![FastAPI](https://img.shields.io/badge/FastAPI-Backend-009688?logo=fastapi&logoColor=white)
-![OpenCV](https://img.shields.io/badge/OpenCV-QR%20%26%20G%C3%B6r%C3%BCnt%C3%BC%20%C4%B0%C5%9Fleme-5C3EE8?logo=opencv&logoColor=white)
-![PyMuPDF](https://img.shields.io/badge/PyMuPDF-PDF%20Motoru-E11D48)
-![Durum](https://img.shields.io/badge/Durum-Veritabans%C4%B1z%20Demo%20(PoC)-0EA5E9)
+Klasik, optik test (OMR) ve karma sınav kağıtlarını **tek bir PDF taramasıyla** öğrenciye eşleştiren, optik şıkları otomatik okuyan, sınıf/soru istatistiklerini üreten ve öğrenci itiraz ile OBİS aktarım sözleşmesini simüle eden **yerel (on-premise) ve veritabansız kavram kanıtı (PoC)**.
 
-Aydın Adnan Menderes Üniversitesi (ADÜ) OBİS'teki soru bazlı sınav giriş yükünü azaltmak amacıyla hazırlanmış, **veritabansız kavram kanıtı (PoC)** prototipi.
-
-Amaç, tüm sınav kâğıtlarını tarayıcıdan toplu olarak yükleyip tek hamlede doğru öğrencilere tanımlamak ve hem **test** hem **klasik** sınavları dijital arşive dahil etmektir.
+> **Not:** Bu proje Aydın Adnan Menderes Üniversitesi Söke Meslek Yüksekokulu *Kurumsal Bilişim Uzmanlığı* kapsamında geliştirilen bağımsız bir prototiptir. **Resmi ADÜ OBİS servislerine bağlanmaz**; tüm öğrenci verileri sentetiktir ve oturum boyunca yalnızca yerel bellekte (RAM) tutulur.
 
 ---
 
-## Bu Proje Neden Çıktı?
+## Öne Çıkan Özellikler
 
-Üniversitede sınav notları için konuşulan yeni soru bazlı veri giriş sisteminde pratik açıdan ciddi bir iş yükü sorunu görünüyor:
+### Tarama, QR Doğrulama ve OMR Motoru
+* **3 sınav tipi:** Klasik (`CLASSIC`), Optik Test (`TEST`) ve Karma (`MIXED` — aynı PDF içinde test + klasik sayfalar).
+* **İmzalı QR kod eşleştirme:** Her sayfada sınav kodu, öğrenci no, kitapçık, sayfa numarası, sayfa tipi ve **HMAC-SHA256 imza** (`e`, `s`, `b`, `p`, `h`, `t`) doğrulanır; farklı sınav, bozuk imza ve çift sayfa şüphesi otomatik ayrılır.
+* **Zorlu çekim dayanıklılığı:** Köşe ROI hızlı okuma, 180° ters sayfa düzeltme, gölgeli telefon çekimleri için aydınlatma/kontrast kurtarma ve **duplex boş arka sayfa otomatik atlama** (`< %0,25` mürekkep yoğunluğu, gerekirse incelemeye geri alınabilir).
+* **OMR otomatik okuma:** Test sorularında `A/B/C/D/E` işaretlemelerini okur, çift işaretlemeleri uyarıyla ayırır; cevap anahtarı değiştirildiğinde tüm kağıtları anında yeniden puanlar.
+* **Kontrol Bekleyenler havuzu:** QR'sız veya sorunlu sayfaları ön yüz ipucuyla elle doğru öğrenciye bağlama.
 
-* Örneğin **300 öğrencinin** girdiği **20 soruluk bir test sınavında**, öğretim elemanının her öğrenci için işaretlenen şıkkı ve doğru şıkkı tek tek sisteme girmesi **6.000 ayrı veri girişi** anlamına geliyor.
-* Bu yaklaşım hocalar için açık bir zaman kaybı ve hata kaynağı oluşturuyor.
-* Üstelik **klasik (açık uçlu) sınav** yapan hocalar için benzer bir dijital iş akışı düşünülmüş görünmüyor.
-
-**İlk çözüm fikrim:** Klasik ve test kâğıtlarının tamamını tarayıcı aracılığıyla sisteme yüklemek; her sınav kâğıdının köşesinde yazılı olan öğrenci numarasını tarayıp inceleyen bir araç sayesinde tüm kâğıtları tek seferde öğrencilere tanımlamak.
-
----
-
-## Fikir Nasıl Gelişti? (İlk Fikir → Geliştirilen Sistem)
-
-Başlangıç fikrini gerçek üniversite koşullarında daha hatasız ve güvenli çalışacak şekilde birlikte genişlettik:
-
-| Konu | İlk Fikir / Eski Yaklaşım | Bu Prototipte Geliştirilen Çözüm |
-| :--- | :--- | :--- |
-| **Kâğıt tanıma** | Köşedeki öğrenci numarasını metin (OCR) olarak okumak | Zımba, kıvrılma, leke ve ters taramaya dayanıklı, **HMAC-SHA256 imzalı QR kod** (`ERROR_CORRECT_H`) |
-| **Yön ve okunabilirlik** | Kâğıdın düz taranmasını beklemek | OpenCV ile **0° / 90° / 180° / 270°** otomatik döndürme ve düşük kontrast için **Otsu eşikleme** |
-| **Sınav türleri** | Test için soru bazlı tek tek manuel şık girişi | **Klasik ve test** kâğıtlarını aynı tarama hattına alma; klasikte bölünmüş ekranla soru bazlı puanlama demosu |
-| **Sorunlu / yedek kâğıtlar** | Hatalı okuma tüm süreci bozabilir | QR'sız, bozuk imzalı veya çift sayfa şüphesi taşıyan evrakları **Kontrol Bekleyenler** havuzunda izole etme |
-| **Sahtecilik / karışıklık** | Sadece numara kontrolü | QR içine `sınav_kodu`, `öğrenci_no`, `kitapçık`, `sayfa_no` ve 6 karakterlik sunucu imzası gömme |
-| **Depolama boyutu** | Büyük renkli tarama dosyaları | 180 DPI **gri tonlamalı WebP** sıkıştırma (`quality=75`) |
-| **Kurulum ve sunum** | Veritabanı gerektiren yapı | Tanıtım için SQLite/MySQL gerektirmeyen, **bellekte (RAM) çalışan** ve tek tıkla sıfırlanabilen demo |
+### Paket 3 — Sunum, Analiz ve Entegrasyon Katmanları
+* **Bölünmüş ekran inceleme & Kör Okuma:** Sol tarafta döndürme/yakınlaştırmalı tarama görüntüsü, sağ tarafta OMR düzeltme ve klasik puanlama; tek tıkla **Öğrenci Kimliğini Gizle (Kör Okuma)** anahtarı.
+* **Sınıf & soru istatistiği (saf SVG/CSS):** Ortalama, medyan, min/maks, geçme oranı (≥50), puan dağılım çubuk grafiği ve test sorularında `A/B/C/D/E` şık/çeldirici dağılımı.
+* **Öğrenci Gözü & itiraz akışı:** Salt-okunur öğrenci ekranı simülasyonu, soru bazlı *"Bu Soruya İtiraz Et"* formu ve hemen altında akademisyen **Kabul Et / Reddet** çözümleme paneli.
+* **OBİS Aktarım Önizlemesi (Mock Adaptör):** Aktarım öncesi 6 doğrulama kontrolü, denetim bayraklı (`audit_flags`) JSON yük önizlemesi/kopyalama/indirme ve SHA-256 özetli simüle işlem makbuzu (`OBIS-MOCK-...`).
+* **KVKK / On-Premise şeridi & temizlik:** Dış ağ çağrısı: `0`, gerçek `.webp` dosya sayısı/boyutu ölçümü ve artık dosyaları tek tıkla temizleme.
+* **Dışa aktarım & sınıf listesi:** Excel uyumlu CSV (`;` ayraçlı, `utf-8-sig`, formül enjeksiyon korumalı), tam rapor JSON ve UTF-8 / Windows-1254 (cp1254) CSV sınıf listesi içe aktarma.
 
 ---
 
-## Mevcut Sistem vs. Önerilen Sistem
-
-| Kriter | Mevcut Manuel Yaklaşım | Önerilen QR Tarama Akışı |
-| :--- | :--- | :--- |
-| **300 öğrenci × 20 soru iş yükü** | 6.000 ayrı manuel giriş | Tek toplu PDF yükleme |
-| **Klasik sınav desteği** | Doğrudan tarama/eşleştirme akışı yok | Kâğıt öğrenciye bağlanır, bölünmüş ekranda puanlanır |
-| **Hata ve yedek kâğıt yönetimi** | Toplu kontrol zor | Yalnızca sorunlu 3–5 kâğıt ayrı sekmeden elle atanır |
-| **İtiraz ve kâğıt görme** | Fiziki dilekçe ve ofis trafiği | Taranmış kâğıt dijitalde saklanır (öğrenci ekranı yol haritasında) |
-| **Akreditasyon / soru analizi** | Yoğun manuel veri girişine bağlı | Eşleşme sonrası otomatik raporlanabilir altyapı |
-
----
-
-## Ne İşe Yarar?
-
-Bu prototip, fikrin teknik olarak gerçekten çalışabildiğini uçtan uca gösterir:
-
-### Şu An Çalışan Özellikler (PoC)
-* **İmzalı QR kodlu PDF üretimi:** Demo öğrenciler için Türkçe karakter destekli, çok sayfalı klasik veya test sınav PDF'i oluşturur; istenirse test amaçlı 1 adet QR'sız yedek sayfa ekler.
-* **Toplu PDF parçalama ve eşleştirme:** Yüklenen PDF'i sayfalara ayırır, ters/yan sayfaları düzeltir, WebP olarak kaydeder ve HMAC imzasını doğrulayarak öğrenciye bağlar.
-* **Hata izolasyonu:** QR kodu okunamayan, başka sınava ait olan, imzası geçersiz olan veya aynı öğrenciye ikinci kez düşen sayfaları otomatik olarak **Kontrol Bekleyenler** sekmesine ayırır.
-* **Elle eşleştirme:** Sorunlu kâğıtları açılır listeden öğrenci, kitapçık ve sayfa numarası seçerek tek tıkla ilgili öğrenciye bağlar.
-* **Bölünmüş ekran inceleme:** Solda yakınlaştırmalı ve 90° döndürmeli taranmış kâğıt, sağda doğrulama bilgisi ve klasik sınavlar için canlı toplam not hesaplayan demo puanlama paneli sunar.
-* **Rapor ve sıfırlama:** Eşleşme sonuçlarını **JSON** olarak indirir; **Demo'yu Sıfırla** butonuyla tüm oturumu başlangıç haline döndürür.
-* **İnternetsiz (offline) arayüz:** Harici CDN veya font çekmez; sunum ortamında internet olmadan da aynı görünümle açılır.
-
-### Kapsam Dışı / Gelecek Sürümde Olması Gerekenler
-Bu depo bir **ürün değil, fikir tanıtım prototipidir**. Gerçek üniversite sistemine dönüşürse şu katmanlar eklenmelidir:
-* Test sınavları için otomatik optik kutucuk okuma (OMR) ve cevap anahtarı karşılaştırması.
-* Öğrenci tarafında kâğıt görüntüleme ve dijital itiraz ekranı.
-* Kalıcı veritabanı, kurumsal kimlik doğrulama (SSO) ve gerçek OBİS entegrasyonu.
-
----
-
-## Kimin İşine Yarar?
-
-* **Öğretim Elemanları (Hocalar):** Yüzlerce öğrenci için tek tek şık veya not girmekten kurtulur; yalnızca okunamayan birkaç istisna kâğıtla ilgilenir. Klasik sınavları da ekranı ikiye bölerek hızlıca puanlayıp arşivler.
-* **Öğrenciler:** Gelecekteki öğrenci ekranıyla kendi taranmış sınav kâğıdını şeffaf biçimde görebilir, puanlama hatalarına gereksiz ofis ve dilekçe trafiği olmadan itiraz edebilir.
-* **Bölüm ve Üniversite Yönetimi (Akreditasyon Kurulları):** Soru bazlı başarı istatistiklerini ve ders öğrenme çıktısı (akreditasyon) verilerini hocalara ekstra angarya çıkarmadan üretebilir; sınav evraklarını düşük boyutlu dijital arşivde saklar.
-
----
-
-## QR Kod Yapısı
-
-Her sayfanın sağ üst köşesine, zımba ve kıvrılma payından uzak olacak şekilde yüksek hata düzeltmeli bir QR kod basılır:
-
-```json
-{
-  "e": "2026G-KBU101-V",
-  "s": "2026001",
-  "b": "K",
-  "p": "1/2",
-  "h": "8f3a1c"
-}
-```
-
-* **`e`** — Sınav kodu (dönem, ders, tür)
-* **`s`** — Öğrenci numarası
-* **`b`** — Kitapçık türü (`A`, `B` veya klasik için `K`)
-* **`p`** — Sayfa sırası / toplam sayfa
-* **`h`** — Gizli anahtarla üretilen **HMAC-SHA256** imzasının ilk 6 karakteri (sahte veya bozuk QR üretimini engellemek için)
-
----
-
-## Klasör Yapısı
+## Proje Yapısı
 
 ```text
-obis-sinav-tarayici/
-├── .gitignore
-├── README.md
-├── requirements.txt
-├── core.py          # HMAC-SHA256 QR üretme, PDF oluşturma, OpenCV tarama ve WebP dönüştürme
-├── main.py          # FastAPI sunucusu ve veritabansız (RAM içi) REST API
-├── baslat.bat       # Windows için tek tıkla başlatma kısayolu (isteğe bağlı)
-└── static/
-    └── index.html   # Harici bağımlılıksız, tek dosya yönetim ve sunum arayüzü
+.
+├── core.py               # PDF üretimi, QR/HMAC doğrulama, OMR, boş sayfa & gölge kurtarma motoru
+├── main.py               # FastAPI arka ucu, bellek içi demo durumu, analiz & OBİS mock adaptörü
+├── static/
+│   └── index.html        # Tek dosyalık arayüz (saf HTML/CSS/JS + SVG grafikler)
+├── benchmark.py          # 100 ve 300 sayfalık sentetik PDF hız ve WebP boyut testi betiği
+├── BENCHMARK.md          # Yerel bilgisayarda üretilen gerçek benchmark çıktısı
+├── DEMO_REHBERI.md       # 5 dakikalık canlı sunum akışı ve SSS rehberi
+├── requirements.txt      # Python bağımlılıkları
+├── baslat.bat            # Windows tek tıkla başlatma betiği
+└── storage/scans/        # Geçici WebP tarama çıktıları (.gitignore ile hariç tutulur)
 ```
 
 ---
 
 ## Kurulum ve Çalıştırma
 
-### 1) Depoyu indir
+### Windows (Hızlı Başlat)
+Proje klasöründeki `baslat.bat` dosyasını çift tıklayarak çalıştırabilirsin.
+
+### Manuel Kurulum
 ```bash
-git clone [https://github.com/atakhanndev/obis-sinav-tarayici.git](https://github.com/atakhanndev/obis-sinav-tarayici.git)
-cd obis-sinav-tarayici
+python -m venv venv
+
+# Windows
+venv\Scripts\activate
+
+# macOS / Linux
+source venv/bin/activate
+
+pip install -r requirements.txt
+uvicorn main:app --reload
 ```
 
-### 2) Gerekli paketleri kur
+Tarayıcıda **`http://127.0.0.1:8000`** adresini aç.
+
+---
+
+## Hazır Demo Verileri ve İlk Test
+
+Uygulama açıldığında bellekte **4 sentetik öğrenci** (`2026001` – `2026004`) ve **3 örnek sınav** hazır gelir:
+
+| Sınav Kodu | Ders / Tür | Yapı |
+|---|---|---|
+| `2026G-KBU101-V` | Bilgi Teknolojileri Temelleri — Klasik Vize | 2 sayfa, 4 klasik soru × 25p |
+| `2026G-KBU102-K` | Algoritma ve Programlama — Karma Sınav | 2 sayfa: S1 (5 OMR × 10p) + S2 (2 klasik × 25p) |
+| `2026G-KBU103-T` | Ağ Temelleri — Optik Test (OMR) | 1 sayfa, 5 OMR soru × 20p |
+
+1. Sağ üstten **`2026G-KBU102-K [Karma]`** sınavını seç.
+2. Stres testi kutucukları açıkken **Tek Tıkla Demo Çalıştır** butonuna bas.
+3. Sırasıyla **Kontrol Bekleyenler**, **Kağıdı İncele** (Kör Okuma), **İstatistikler**, **Öğrenci Gözü** ve **OBİS Aktarım (Mock)** sekmelerini incele.
+4. İşin bittiğinde sağ üstteki **Demo'yu Sıfırla** butonuyla bellek içi verileri ve geçici `.webp` dosyalarını temizle.
+
+---
+
+## Performans ve WebP Boyut Testi
+
+Kendi donanımında sentetik 100 ve 300 sayfalık test çalıştırmak için:
+
 ```bash
-python -m pip install -r requirements.txt
-```
-*(Windows'ta `python` komutu bulunamazsa başına `py` koyarak `py -m pip install -r requirements.txt` yazabilirsiniz.)*
+# Varsayılan: 100 ve 300 sayfa Karma sınav ölçümü
+python benchmark.py --save-md BENCHMARK.md
 
-### 3) Sunucuyu başlat
-```bash
-python -m uvicorn main:app --reload
+# Stres sayfaları dahil Optik Test (OMR) ölçümü
+python benchmark.py --exam-type TEST --stress --pages 100 300
 ```
 
-Tarayıcıda **`http://127.0.0.1:8000`** adresini açın. (Otomatik API dokümantasyonu: `http://127.0.0.1:8000/docs`)
+Güncel yerel ölçüm tablosu için **[`BENCHMARK.md`](BENCHMARK.md)** dosyasına bakabilirsin.
+
+> *Ölçümler düz beyaz arka planlı sentetik PDF'ler üzerinden alınmıştır. Gerçek fotokopi veya telefon taramalarında arka plan gürültüsü nedeniyle WebP boyutu ve ortalama sayfa süresi daha yüksek çıkabilir.*
 
 ---
 
-## 1 Dakikalık Demo Akışı
+## Temel API Uç Noktaları
 
-1. **Örnek PDF İndir** butonuna tıklayarak 4 sentetik öğrenci × 2 sayfa + 1 QR'sız yedek sayfadan oluşan **9 sayfalık** test PDF'ini indirin.
-2. İndirdiğiniz PDF'i sürükle-bırak yükleme alanına bırakın.
-3. **Eşleşen Kağıtlar** sekmesinden bir öğrencide **Kağıdı İncele** diyerek bölünmüş ekranı, döndürme/yakınlaştırma araçlarını ve canlı puan toplamını deneyin.
-4. **Kontrol Bekleyenler** sekmesine geçip QR'sız yedek sayfayı bir öğrenciye elle bağlayın (aynı sayfa numarası seçildiğinde çift sayfa uyarısı da test edilebilir).
-5. İsterseniz **Eski Sistem vs Öneri** sekmesini sunum özeti olarak kullanın ve **JSON Raporu** ile çıktıyı indirin.
-
----
-
-## Veri ve Demo Notu
-
-* Proje **veritabansız** çalışır; öğrenci, sınav ve demo puan kayıtları yalnızca RAM'de tutulur.
-* İşlenen sayfa görselleri önizleme için geçici olarak `storage/scans/` klasörüne `WebP` olarak yazılır; **Demo'yu Sıfırla** tıklandığında veya sunucu yeniden başladığında otomatik temizlenir.
-* İçerideki tüm öğrenci kayıtları (`2026001`–`2026004`) **tamamen sentetiktir**, gerçek öğrenci verisi içermez.
-* `core.py` içindeki varsayılan `OBIS_QR_SECRET` değeri yalnızca demo amaçlıdır; gerçek kullanımda ortam değişkeni üzerinden güçlü bir anahtarla değiştirilmelidir.
+| Grup | Uç Nokta | Açıklama |
+|---|---|---|
+| Sistem | `GET /api/system/status`, `POST /api/system/cleanup-orphans`, `POST /api/reset` | Yerel disk/WebP durumu, artık dosya temizliği, demo sıfırlama |
+| Öğrenci | `GET/POST /api/students`, `DELETE /api/students/{student_no}`, `POST /api/students/import-csv` | Sınıf listesi CRUD ve CSV içe aktarma (`template-csv` dahil) |
+| Sınav | `GET/POST /api/exams`, `PUT /api/exams/{exam_id}/weights`, `PUT /api/exams/{exam_id}/answer-key` | Sınav tanımı, ağırlık (toplam = 100) ve cevap anahtarı |
+| Tarama | `GET /api/exams/{exam_id}/sample-pdf`, `POST .../run-quick-demo`, `POST .../upload-scan` | Örnek PDF üretimi, tek tık demo ve PDF tarama hattı |
+| İnceleme | `POST /api/review/{page_id}/assign`, `POST /api/blank/{page_id}/restore` | Elle sayfa eşleştirme ve atlanan boş sayfayı geri alma |
+| Puanlama | `POST /api/papers/{paper_id}/scores`, `POST /api/papers/{paper_id}/omr-override` | Klasik puan kaydı ve OMR şık düzeltme |
+| İtiraz | `POST /api/papers/{paper_id}/objections`, `POST /api/objections/{objection_id}/resolve` | Öğrenci itirazı oluşturma ve akademisyen çözümleme |
+| Çıktı & Mock | `GET .../results`, `GET .../export-csv`, `GET .../export-json`, `GET .../obis-export`, `POST .../obis-mock-sync` | Sonuçlar, CSV/JSON rapor ve simüle OBİS aktarımı |
 
 ---
 
-## Kim Tarafından Yapıldı?
+## KVKK, Güvenlik ve Üretim (v1) Yol Haritası
 
-* **Atakhan Özfidan** ([@atakhanndev](https://github.com/atakhanndev)) — Aydın Adnan Menderes Üniversitesi, Söke Meslek Yüksekokulu, Kurumsal Bilişim Uzmanlığı.  
-  *Fikir sahibi, problem tespiti, çözüm kurgusu, test ve proje yayını.*
-* **Yapay Zekâ Desteği — Gemini (Google)**  
-  *Teknik mimari önerileri (QR/HMAC doğrulama, hata havuzu ve işlem hattı), Python/FastAPI/OpenCV prototip kodlarının hazırlanması, arayüz geliştirme ve dokümantasyon desteği.*
+* **Yerel barındırma:** Üçüncü parti bulut API'si kullanılmaz; görüntü işleme ve raporlama tamamen yerel sunucuda gerçekleşir.
+* **Denetim izi:** Elle eşleştirilen sayfalar ve manuel OMR düzeltmeleri OBİS mock JSON yükünde `audit_flags` alanında işaretlenir.
+* **İleri aşama (canlıya geçiş):**
+  1. Bellek içi yapı yerine SQLite / PostgreSQL kalıcı katmanı.
+  2. HMAC gizli anahtarının ortam değişkeninden (`.env`) okunması.
+  3. Kurumsal SSO ve rol bazlı yetkilendirme (öğrenci / akademisyen).
+  4. Yetki ve API şeması kapsamında gerçek OBİS entegrasyon adaptörü.
+  5. `pytest` ile otomatik duman/birim testleri (ağırlık toplamı = 100, HMAC doğrulama, çift sayfa engeli, OMR puan hesabı).
 
 ---
 
-## Sorumluluk Reddi
+## Geliştirici
 
-Bu çalışma Aydın Adnan Menderes Üniversitesi'nin veya OBİS'in **resmi bir projesi/ürünü değildir**. Öğrenci gözünden geliştirilmiş, tanıtım ve fikir doğrulama amaçlı bağımsız bir kavram kanıtı (PoC) çalışmasıdır.
+**Atakhan Özfidan** — GitHub: [@atakhanndev](https://github.com/atakhanndev)
