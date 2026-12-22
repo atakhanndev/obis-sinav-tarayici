@@ -22,7 +22,7 @@
 <p>
   <a href="#kurulum-ve-hizli-baslatma">Kurulum</a> •
   <a href="#sistem-akisi">Mimari Akış</a> •
-  <a href="#performans-ve-depolama-olcumu">Benchmark</a> •
+  <a href="#performans-ve-depolama-olcumu">Benchmark v2.0</a> •
   <a href="#ur-ge-vizyonu-hocalar-qr-kodunu-nasil-uretecek">Ür-Ge Vizyonu</a> •
   <a href="DEMO_REHBERI.md">Demo Rehberi</a>
 </p>
@@ -89,7 +89,7 @@ flowchart TD
 ## Öne Çıkan Özellikler
 
 * **3 sınav tipi:** `CLASSIC` (Klasik), `TEST` (Optik OMR) ve `MIXED` (aynı PDF içinde hem test hem klasik sayfalar).
-* **İmzalı QR kod güvenliği:** Her sayfada sınav kodu, öğrenci no, kitapçık, sayfa no, sayfa tipi ve **HMAC-SHA256 imza** doğrulanır; başka sınavın kağıdı, bozuk imza ve çift sayfa şüphesi otomatik ayrılır.
+* **İmzalı QR kod güvenliği:** Her sayfada sınav kodu, öğrenci no, kitapçık, sayfa no, sayfa tipi ve **HMAC-SHA256 imza** doğrulanır; başka sınavın kağıdı, bozuk imza ve çift sayfa şüphesi otomatik ayrılır (`FAR: %0.00`).
 * **Zorlu çekim dayanıklılığı:** Köşe ROI hızlı tarama, 180° ters sayfa düzeltme, gölgeli telefon çekimleri için aydınlatma/kontrast kurtarma ve **duplex boş arka sayfa atlama**.
 * **OMR okuma & canlı yeniden puanlama:** `A/B/C/D/E` işaretlemelerini okur, çift işaretlemeleri uyarıyla ayırır; cevap anahtarı veya soru ağırlıkları değiştiğinde tüm kağıtlar anında güncellenir.
 * **Bölünmüş ekran & Kör Okuma:** Sol tarafta döndürme/yakınlaştırmalı tarama görüntüsü, sağ tarafta OMR düzeltme ve klasik puanlama; tek tıkla **Öğrenci Kimliğini Gizle (Kör Okuma)** anahtarı.
@@ -103,30 +103,86 @@ flowchart TD
 
 ## Performans ve Depolama Ölçümü
 
-Ölçümler [`benchmark.py`](benchmark.py) ile yerel makinede gerçek `extract_pages_from_pdf`, `verify_hash` ve `read_omr_page` hattı üzerinden alınmıştır. (Ayrıntılı rapor: [`BENCHMARK.md`](BENCHMARK.md))
+Ölçümler [`benchmark_v2.py`](benchmark_v2.py) (Benchmark Suite v2.0) ile yerel makinede çalıştırılmış ve sonuçlar otomatik olarak `.json`, `.md` ve grafikli `.html` raporlarına kaydedilmiştir.
 
-**Test Ortamı:** `Windows-11-10.0.26300-SP0` | `Python 3.14.7` | `12 mantıksal çekirdek` | Sınav: `MIXED` | Çözünürlük: `180 DPI` | Stres modu: `Kapalı`
+**Test Ortamı:** `Windows 11` | `Python 3.14.7` | `12 çekirdek` | `OpenCV 5.1.0` | `PyMuPDF: Var` | `qrcode: Var` | `psutil: Var` | `Seed: 2026`
 
-| Sayfa | PDF Üretim | İşleme (QR+OMR+WebP) | Ort. / Sayfa | Hız | PDF Boyutu | WebP Toplam | Ort. WebP / Sayfa | Eşleşen / OMR / Boş / İnceleme |
+### 1. Ölçekleme & Darboğaz (50 / 100 / 300 sayfa, 180 DPI)
+
+| Sayfa | Toplam | Ort. / Sayfa | p95 | QR | WebP Ort. | RAM Tepe | Aşama (`r / b / q / e / w` ms) | v0.3 Fark |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| **100** | 5,48 sn | **35,27 sn** | 352,7 ms | 2,8 sayfa/sn | 3,80 MB | **5,19 MB** (100 dosya) | 53,2 KB (min 47,5 / maks 58,7) | **100 / 50 / 0 / 0** |
-| **300** | 31,95 sn | **114,56 sn** | 381,9 ms | 2,6 sayfa/sn | 11,40 MB | **15,59 MB** (300 dosya) | 53,2 KB (min 47,5 / maks 58,7) | **300 / 150 / 0 / 0** |
+| **50** | 19,06 sn | 381,0 ms | 544,7 ms | %98,0 | 77,4 KB/s | 17,8 MB | `25,96 / 3,54 / 34,25 / 10,13 / 307,1` | — |
+| **100** | 36,02 sn | 360,1 ms | 423,2 ms | %99,0 | 77,4 KB/s | 15,2 MB | `25,18 / 3,19 / 23,81 / 9,40 / 298,5` | +2,1% |
+| **300** | **95,76 sn** | **319,1 ms** | 401,4 ms | **%99,3** | 77,4 KB/s | **15,2 MB** | `22,79 / 2,88 / 20,67 / 8,12 / 264,6` | **-16,4%** |
 
-**Öne çıkan sonuçlar:**
-* **%100 eşleşme doğruluğu:** Hem 100 hem 300 sayfalık karma sınav setinde sıfır kayıp ve sıfır hatalı ayırma (`0` inceleme).
-* **2 dakikanın altında 300 sayfa:** Tek iş parçacıklı akışta 300 sayfalık bir sınav (150 OMR sayfası dahil) **1 dk 55 sn** içinde işleniyor.
-* **Hafif yerel depolama:** Sayfa başına ortalama **53,2 KB** WebP ile 300 sayfalık tüm sınav arşivi yalnızca **15,59 MB** yer kaplıyor.
+*(Aşamalar: `r` = render, `b` = boş sayfa, `q` = QR, `e` = iyileştirme, `w` = WebP kodlama. Toplam sürenin büyük kısmı WebP kodlamasına gitmektedir.)*
 
-> **Not:** Ölçümler temiz sentetik PDF'ler üzerinden yerel tek çekirdek/iş parçacığı akışıyla alınmıştır. Gerçek fotokopi makinesi veya gölgeli telefon taramalarında arka plan gürültüsü nedeniyle WebP boyutu ve ortalama işlem süresi daha yüksek çıkabilir.
+### 2. Gerçek Dünya Bozulma Matrisi (9 profil × 16 sayfa, 180 DPI)
 
-Kendi bilgisayarında tekrar ölçmek için:
+| Profil | QR Başarısı | Ort. (ms) | p95 (ms) | WebP Ort. | Ek Not |
+| :--- |---:|---:|---:|---:| :--- |
+| `clean` | %100,0 | 300,7 | 322,2 | 76,8 KB | Temiz referans |
+| `rot_180` | %100,0 | 332,3 | 342,5 | 78,8 KB | 180° düzeltme: **%100,0** |
+| `skew_6deg` | %100,0 | 321,0 | 327,4 | 89,7 KB | Eğik tarama |
+| `phone_perspective` | %100,0 | 323,5 | 330,3 | 64,3 KB | Perspektif bozulması |
+| `shadow_heavy` | %100,0 | 321,5 | 330,1 | 78,8 KB | Ağır gölge |
+| `noise_lowlight` | %100,0 | 599,6 | 616,1 | 475,3 KB | Boyut şişme: **6,19×** |
+| `phone_jpeg_blur` | %100,0 | 300,4 | 311,2 | 60,8 KB | JPEG + bulanıklık |
+| `duplex_blank` | %100,0 | 278,6 | 370,9 | 146,9 KB | Boş sayfa: `TP:4 FP:0 FN:0` |
+| `combo_hard` | %100,0 | 441,6 | 474,4 | 140,8 KB | 180° düzeltme: **%100,0** |
+
+### 3. DPI Pareto Taraması (`combo_hard`, 12 sayfa)
+
+| DPI | QR (%) | Ort. (ms) | WebP Ort. | Hız |
+|---:|---:|---:|---:|---:|
+| 120 | %91,7 | 209,7 | 70,4 KB/s | 4,77 sayfa/sn |
+| **150 (Önerilen)** | **%100,0** | **304,4** | **117,3 KB/s** | **3,28 sayfa/sn** |
+| 180 | %100,0 | 437,1 | 152,8 KB/s | 2,29 sayfa/sn |
+| 220 | %100,0 | 724,9 | 248,2 KB/s | 1,38 sayfa/sn |
+| 250 | %100,0 | 876,9 | 320,5 KB/s | 1,14 sayfa/sn |
+
+### 4. OMR Optik Okuma Stres Testi (50 sınav × 20 soru = 1.000 soru)
+
+* **Toplam doğruluk:** **%98,7** • **Çift işaretleme Precision / Recall:** `%89,3 / %100,0` • **Ort. süre:** `0,71 ms/kağıt`
+
+| Kategori | Doğru / Toplam | Doğruluk |
+| :--- |---:|---:|
+| `solid_dark` | 393 / 393 | **%100,0** |
+| `faint_pencil` | 146 / 146 | **%100,0** |
+| `partial_mark` | 110 / 110 | **%100,0** |
+| `erased_smudge` | 83 / 96 | %86,5 |
+| `double_mark` | 108 / 108 | **%100,0** |
+| `blank_q` | 147 / 147 | **%100,0** |
+
+### 5. Güvenlik, Sahtecilik & Audit Log Zinciri (12/12 PASS)
+
+* **False Accept Rate (FAR):** **`%0,0`** • **HMAC hız:** **`268.183 imza/sn`** • **Audit hız:** **`256.753 kayıt/sn`**
+
+| Test | Sonuç | Durum |
+| :--- |---:| :---: |
+| `valid_signed_accept` | 1000 / 1000 | PASS |
+| `sig_tamper_1char_reject` | 250 / 250 | PASS |
+| `payload_tamper_reject` | 250 / 250 | PASS |
+| `cross_exam_replay_reject` | 200 / 200 | PASS |
+| `malformed_reject` | 210 / 210 | PASS |
+| `duplicate_page_detect` | 100 / 100 | PASS |
+| `missing_page_detect` | 100 / 100 | PASS |
+| `double_bind_same_pkt_reject` | 1 / 1 | PASS |
+| `double_bind_same_stu_reject` | 1 / 1 | PASS |
+| `audit_chain_intact` | 1 / 1 | PASS |
+| `audit_chain_tamper_detect` | 1 / 1 | PASS |
+| `blind_read_no_pii_leak` | 1 / 1 | PASS |
+
+*(Canlı HTTP/HTTPS yük testi `Suite 6/6`, çalıştırma sırasında `127.0.0.1:8000` kapalı olduğu için otomatik atlanmıştır.)*
+
+Kendi bilgisayarında tekrar ölçmek ve raporları (`json`, `md`, `html`) üretmek için:
 
 ```bash
-# Varsayılan: 100 ve 300 sayfa Karma sınav ölçümü
-python benchmark.py --save-md BENCHMARK.md
+# Tüm suite'leri çalıştır ve raporlar/ klasörüne kaydet
+python benchmark_v2.py --suite all --out-dir raporlar
 
-# Stres sayfaları dahil Optik Test (OMR) ölçümü
-python benchmark.py --exam-type TEST --stress --pages 100 300
+# Hızlı kontrol modu
+python benchmark_v2.py --suite all --out-dir raporlar --quick
 ```
 
 ---
@@ -138,7 +194,7 @@ Depoyu indirip proje klasöründeki **`baslat.bat`** dosyasına çift tıkla.
 
 ### Manuel Kurulum
 ```bash
-git clone [https://github.com/atakhanndev/obis-sinav-tarayici.git](https://github.com/atakhanndev/obis-sinav-tarayici.git)
+git clone https://github.com/atakhanndev/obis-sinav-tarayici.git
 cd obis-sinav-tarayici
 
 python -m venv .venv
@@ -175,7 +231,9 @@ obis-sinav-tarayici/
 ├── main.py               # FastAPI arka ucu, bellek içi demo durumu, analiz & OBİS mock adaptörü
 ├── static/
 │   └── index.html        # Tek dosyalık arayüz (saf HTML/CSS/JS + SVG grafikler)
-├── benchmark.py          # 100 ve 300 sayfalık sentetik PDF hız ve WebP boyut testi betiği
+├── benchmark.py          # v1 hız ve WebP boyut testi betiği
+├── benchmark_v2.py       # Benchmark Suite v2.0 (ölçekleme, bozulma, DPI, OMR, güvenlik, HTTP)
+├── raporlar/             # Üretilen JSON / MD / HTML benchmark raporları (.gitignore ile hariç tutulur)
 ├── BENCHMARK.md          # Yerel bilgisayarda üretilen ham benchmark raporu
 ├── DEMO_REHBERI.md       # 5 dakikalık canlı sunum akışı ve SSS rehberi
 ├── requirements.txt      # Python bağımlılıkları
@@ -230,11 +288,10 @@ Gerçek saha kullanımında hiçbir akademisyenin Word'e tek tek QR yapıştırm
 
 ## Lisans
 
-Bu proje [MIT Lisansı](LICENSE) ile lisanslanmıştır.
+Bu proje [MIT Lisansı](LICENSE) ile lisanslanmıştır. *(Depoya `LICENSE` dosyasını eklediğinde bu bağlantı otomatik aktif olur.)*
 
 ---
 
 <div align="center">
-  Geliştirici: <strong>Atakhan Özfidan</strong> • <a href="https://github.com/atakhanndev">github.com/atakhanndev</a> & <strong>Gemini</strong> • <a href="https://gemini.google.com/">gemini.google.com/</a>
-  
+  Geliştirici: <strong>Atakhan Özfidan</strong> • <a href="https://github.com/atakhanndev">github.com/atakhanndev</a>
 </div>

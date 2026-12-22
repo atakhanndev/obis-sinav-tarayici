@@ -23,6 +23,9 @@ from core import (
     verify_hash,
 )
 
+from main_anon import anon_router
+
+
 BASE_DIR = Path(__file__).resolve().parent
 SCANS_DIR = BASE_DIR / "storage" / "scans"
 STATIC_DIR = BASE_DIR / "static"
@@ -190,12 +193,102 @@ def default_answer_key(q_types: list[str]) -> dict[str, str]:
     return key
 
 
+def shift_answer_key(base_key: dict[str, str], shift: int) -> dict[str, str]:
+    shifted: dict[str, str] = {}
+    for q_key, opt in base_key.items():
+        if opt in OMR_OPTIONS:
+            idx = OMR_OPTIONS.index(opt)
+            shifted[q_key] = OMR_OPTIONS[(idx + shift) % len(OMR_OPTIONS)]
+        else:
+            shifted[q_key] = opt
+    return shifted
+
+
+def default_booklet_answer_keys(base_key: dict[str, str]) -> dict[str, dict[str, str]]:
+    if not base_key:
+        return {}
+    return {
+        "A": dict(base_key),
+        "B": shift_answer_key(base_key, 1),
+        "C": shift_answer_key(base_key, 2),
+        "D": shift_answer_key(base_key, 3),
+    }
+
+
+def get_exam_answer_key(exam: dict, booklet: str | None = None) -> dict[str, str]:
+    b_keys = exam.get("booklet_answer_keys") or {}
+    if booklet and booklet in b_keys and b_keys[booklet]:
+        return b_keys[booklet]
+    if "A" in b_keys and b_keys["A"]:
+        return b_keys["A"]
+    return exam.get("answer_key", {})
+
+
+def exam_has_distinct_booklet_keys(exam: dict) -> bool:
+    b_keys = exam.get("booklet_answer_keys") or {}
+    if len(b_keys) < 2:
+        return False
+    first = None
+    for b in ("A", "B", "C", "D"):
+        if b in b_keys and b_keys[b]:
+            if first is None:
+                first = b_keys[b]
+            elif b_keys[b] != first:
+                return True
+    return False
+
+
+def _pearson_r(xs: list[float], ys: list[float]) -> float | None:
+    n = len(xs)
+    if n < 3 or n != len(ys):
+        return None
+    mx = sum(xs) / n
+    my = sum(ys) / n
+    dx = [x - mx for x in xs]
+    dy = [y - my for y in ys]
+    vx = sum(a * a for a in dx)
+    vy = sum(b * b for b in dy)
+    if vx <= 1e-12 or vy <= 1e-12:
+        return None
+    r = sum(a * b for a, b in zip(dx, dy)) / math.sqrt(vx * vy)
+    return round(max(-1.0, min(1.0, r)), 2)
+
+
+def _difficulty_label(p: float | None) -> str:
+    if p is None:
+        return "Hesaplanamadı"
+    if p >= 0.80:
+        return "Çok Kolay"
+    if p >= 0.60:
+        return "Kolay"
+    if p >= 0.40:
+        return "Orta (İdeal)"
+    if p >= 0.20:
+        return "Zor"
+    return "Çok Zor"
+
+
+def _discrimination_label(r: float | None) -> str:
+    if r is None:
+        return "Yetersiz veri"
+    if r >= 0.40:
+        return "Çok İyi"
+    if r >= 0.30:
+        return "İyi"
+    if r >= 0.20:
+        return "Geliştir"
+    if r >= 0.00:
+        return "Zayıf"
+    return "Ters (İncele)"
+
+
 def recompute_paper_scores(paper: dict, exam: dict) -> None:
     weights = exam["question_weights"]
     q_types = exam["question_types"]
-    answer_key = exam.get("answer_key", {})
+    answer_key = get_exam_answer_key(exam, paper.get("booklet"))
     omr_results = paper.setdefault("omr_results", {})
     manual_scores = paper.setdefault("manual_scores", {})
+    paper.setdefault("manual_notes", {})
 
     combined: dict[str, float] = {}
     omr_total = Decimal("0.00")
@@ -216,6 +309,7 @@ def recompute_paper_scores(paper: dict, exam: dict) -> None:
             rec["max"] = float(max_dec)
             correct = answer_key.get(q_key)
             rec["correct_answer"] = correct
+            rec["booklet"] = paper.get("booklet")
 
             if rec.get("raw_status") == "MULTIPLE" and not rec.get("manual_override"):
                 rec["status"] = "MULTIPLE"
@@ -301,6 +395,7 @@ def seed_demo_data() -> None:
         "question_pages": [1, 1, 2, 2],
         "question_types": ["CLASSIC", "CLASSIC", "CLASSIC", "CLASSIC"],
         "answer_key": {},
+        "booklet_answer_keys": {},
         "created_at": now,
     }
 
@@ -315,6 +410,9 @@ def seed_demo_data() -> None:
         "question_pages": [1, 1, 1, 1, 1, 2, 2],
         "question_types": ["TEST", "TEST", "TEST", "TEST", "TEST", "CLASSIC", "CLASSIC"],
         "answer_key": {"1": "A", "2": "C", "3": "E", "4": "B", "5": "D"},
+        "booklet_answer_keys": default_booklet_answer_keys(
+            {"1": "A", "2": "C", "3": "E", "4": "B", "5": "D"}
+        ),
         "created_at": now,
     }
 
@@ -329,6 +427,9 @@ def seed_demo_data() -> None:
         "question_pages": [1, 1, 1, 1, 1],
         "question_types": ["TEST", "TEST", "TEST", "TEST", "TEST"],
         "answer_key": {"1": "B", "2": "D", "3": "A", "4": "C", "5": "E"},
+        "booklet_answer_keys": default_booklet_answer_keys(
+            {"1": "B", "2": "D", "3": "A", "4": "C", "5": "E"}
+        ),
         "created_at": now,
     }
 
@@ -347,6 +448,7 @@ def get_or_create_paper(exam_id: str, student_no: str, booklet: str) -> dict:
         "status": "INCOMPLETE",
         "scores": {},
         "manual_scores": {},
+        "manual_notes": {},
         "omr_results": {},
         "omr_score": None,
         "classic_score": None,
@@ -416,19 +518,54 @@ def build_analytics(exam: dict, papers: list[dict]) -> dict:
     if n == 0:
         avg_score = None
         median_score = None
+        std_dev = None
         min_score = None
         max_score = None
         pass_rate = None
+        relative_bands = {
+            "available": False,
+            "low_cut": None,
+            "high_cut": None,
+            "below_count": 0,
+            "middle_count": 0,
+            "above_count": 0,
+        }
     else:
-        avg_score = round(sum(scores) / n, 2)
+        raw_mean = sum(scores) / n
+        avg_score = round(raw_mean, 2)
         if n % 2 == 1:
             median_score = round(scores[n // 2], 2)
         else:
             median_score = round((scores[n // 2 - 1] + scores[n // 2]) / 2.0, 2)
+        if n >= 2:
+            sample_var = sum((s - raw_mean) ** 2 for s in scores) / (n - 1)
+            std_dev = round(math.sqrt(sample_var), 2)
+        else:
+            std_dev = 0.0
         min_score = round(scores[0], 2)
         max_score = round(scores[-1], 2)
         pass_count = sum(1 for s in scores if s >= DEMO_PASS_THRESHOLD)
         pass_rate = round((pass_count / n) * 100.0, 1)
+        if n >= 2 and std_dev > 0:
+            low_cut = round(max(0.0, raw_mean - std_dev), 2)
+            high_cut = round(min(100.0, raw_mean + std_dev), 2)
+            relative_bands = {
+                "available": True,
+                "low_cut": low_cut,
+                "high_cut": high_cut,
+                "below_count": sum(1 for s in scores if s < low_cut),
+                "middle_count": sum(1 for s in scores if low_cut <= s <= high_cut),
+                "above_count": sum(1 for s in scores if s > high_cut),
+            }
+        else:
+            relative_bands = {
+                "available": False,
+                "low_cut": None,
+                "high_cut": None,
+                "below_count": 0,
+                "middle_count": 0,
+                "above_count": 0,
+            }
 
     bucket_defs = [
         ("0–24", lambda s: s < 25),
@@ -449,8 +586,21 @@ def build_analytics(exam: dict, papers: list[dict]) -> dict:
         q_key = str(q_num)
         q_vals = [float(p["scores"][q_key]) for p in papers if q_key in p["scores"]]
         q_graded = len(q_vals)
-        q_avg = round(sum(q_vals) / q_graded, 2) if q_graded else None
-        q_pct = round((q_avg / float(max_w)) * 100.0, 1) if (q_avg is not None and max_w > 0) else None
+        raw_q_avg = (sum(q_vals) / q_graded) if q_graded else None
+        q_avg = round(raw_q_avg, 2) if raw_q_avg is not None else None
+        q_pct = round((raw_q_avg / float(max_w)) * 100.0, 1) if (raw_q_avg is not None and max_w > 0) else None
+        difficulty_p = round(raw_q_avg / float(max_w), 2) if (raw_q_avg is not None and max_w > 0) else None
+
+        # Düzeltilmiş madde-toplam korelasyonu (soru puanı vs diğer soruların toplamı)
+        item_xs: list[float] = []
+        rest_ys: list[float] = []
+        for p in papers:
+            if q_key in p["scores"] and p["total_score"] is not None:
+                iv = float(p["scores"][q_key])
+                rv = float(p["total_score"]) - iv
+                item_xs.append(iv)
+                rest_ys.append(rv)
+        disc_r = _pearson_r(item_xs, rest_ys)
 
         item = {
             "q_num": q_num,
@@ -459,6 +609,10 @@ def build_analytics(exam: dict, papers: list[dict]) -> dict:
             "graded_count": q_graded,
             "avg_score": q_avg,
             "success_pct": q_pct,
+            "difficulty_p": difficulty_p,
+            "difficulty_label": _difficulty_label(difficulty_p),
+            "discrimination_r": disc_r,
+            "discrimination_label": _discrimination_label(disc_r),
         }
 
         if qt == "TEST":
@@ -483,9 +637,20 @@ def build_analytics(exam: dict, papers: list[dict]) -> dict:
                         correct_count += 1
                     elif rec.get("status") == "WRONG":
                         wrong_count += 1
+            b_keys = exam.get("booklet_answer_keys") or {}
+            per_booklet = {
+                b: b_keys[b].get(q_key)
+                for b in ("A", "B", "C", "D")
+                if b in b_keys and b_keys[b].get(q_key)
+            }
+            if not per_booklet and exam.get("answer_key", {}).get(q_key):
+                per_booklet = {"A": exam["answer_key"][q_key]}
+            distinct_vals = set(per_booklet.values())
             item.update(
                 {
-                    "correct_answer": exam.get("answer_key", {}).get(q_key),
+                    "correct_answer": per_booklet.get("A") or exam.get("answer_key", {}).get(q_key),
+                    "booklet_keys": per_booklet,
+                    "keys_differ_by_booklet": len(distinct_vals) > 1,
                     "correct_count": correct_count,
                     "wrong_count": wrong_count,
                     "blank_count": blank_count,
@@ -495,15 +660,26 @@ def build_analytics(exam: dict, papers: list[dict]) -> dict:
             )
         q_stats.append(item)
 
+    low_sample_warning = bool(0 < n < 10)
     return {
         "total_papers": len(papers),
         "graded_count": n,
         "pass_threshold": DEMO_PASS_THRESHOLD,
         "avg_score": avg_score,
         "median_score": median_score,
+        "std_dev": std_dev,
+        "std_dev_label": "Örneklem (n-1)" if n >= 2 else ("Tek kayıt" if n == 1 else "—"),
         "min_score": min_score,
         "max_score": max_score,
         "pass_rate": pass_rate,
+        "low_sample_warning": low_sample_warning,
+        "low_sample_note": (
+            f"Düşük örneklem (n={n} < 10): standart sapma ve ayırt edicilik (r) yalnızca ön fikir verir."
+            if low_sample_warning
+            else None
+        ),
+        "relative_bands": relative_bands,
+        "distinct_booklet_keys": exam_has_distinct_booklet_keys(exam),
         "distribution": distribution,
         "questions": q_stats,
     }
@@ -577,16 +753,19 @@ def build_obis_preview(exam: dict, papers: list[dict], needs_review: list[dict],
                 "classic_score": p["classic_score"],
                 "total_score": p["total_score"],
                 "question_scores": p["scores"],
+                "question_notes": p.get("manual_notes", {}),
                 "audit_flags": {
                     "manual_match_used": manual_match_used,
                     "omr_override_used": omr_override_used,
+                    "has_manual_notes": bool(p.get("manual_notes")),
                     "has_pending_objection": p["paper_id"] in pending_obj_by_paper,
                 },
             }
         )
 
     payload = {
-        "schema_version": "obis-adapter-mock-v1",
+        "schema_version": "obis-adapter-mock-v1.1",
+        "distinct_booklet_keys": exam_has_distinct_booklet_keys(exam),
         "simulated": True,
         "target_endpoint": "POST https://obis.kurum.edu.tr/api/v2/exams/grades/batch [MOCK]",
         "on_premise_source": "local-scan-node-01",
@@ -754,7 +933,8 @@ async def lifespan(_: FastAPI):
     yield
 
 
-app = FastAPI(title="OBİS Sınav Tarama — Veritabansız Prototip", lifespan=lifespan)
+app = FastAPI(title="OBİS Sınav Tarama — v0.4.0 Akademik Prototip", lifespan=lifespan)
+app.include_router(anon_router)
 app.mount("/scans", StaticFiles(directory=SCANS_DIR), name="scans")
 
 
@@ -781,6 +961,7 @@ class WeightsUpdateRequest(BaseModel):
 
 class AnswerKeyUpdateRequest(BaseModel):
     answer_key: dict[str, ChoiceType]
+    booklet: Literal["A", "B", "C", "D"] | None = None
 
 
 class ManualAssignRequest(BaseModel):
@@ -791,6 +972,7 @@ class ManualAssignRequest(BaseModel):
 
 class DemoScoresRequest(BaseModel):
     scores: dict[str, float]
+    notes: dict[str, str] | None = None
 
 
 class OmrOverrideRequest(BaseModel):
@@ -1032,6 +1214,7 @@ def create_exam(payload: ExamCreate):
     )
     weights = validate_weights(payload.question_weights, payload.question_count)
 
+    base_key = default_answer_key(q_types)
     exam = {
         "exam_id": exam_id,
         "course_name": payload.course_name.strip(),
@@ -1041,7 +1224,8 @@ def create_exam(payload: ExamCreate):
         "question_weights": weights,
         "question_pages": q_pages,
         "question_types": q_types,
-        "answer_key": default_answer_key(q_types),
+        "answer_key": base_key,
+        "booklet_answer_keys": default_booklet_answer_keys(base_key),
         "created_at": datetime.now().isoformat(timespec="seconds"),
     }
     EXAMS[exam_id] = exam
@@ -1085,6 +1269,11 @@ def update_exam_weights(exam_id: str, payload: WeightsUpdateRequest):
         _, q_pages, q_types = build_exam_plan("CLASSIC", exam["total_pages"], q_count)
         exam["question_pages"] = q_pages
         exam["question_types"] = q_types
+        for p in PAPERS.values():
+            if p["exam_id"] == exam_id and p.get("manual_notes"):
+                p["manual_notes"] = {
+                    k: v for k, v in p["manual_notes"].items() if k.isdigit() and 1 <= int(k) <= q_count
+                }
 
     for p in PAPERS.values():
         if p["exam_id"] == exam_id:
@@ -1102,19 +1291,30 @@ def update_answer_key(exam_id: str, payload: AnswerKeyUpdateRequest):
     if not test_qs:
         raise HTTPException(status_code=400, detail="Bu sınavda test (OMR) sorusu bulunmuyor.")
 
-    new_key = dict(exam.get("answer_key", {}))
+    target_booklet = payload.booklet or "A"
+    b_keys = exam.setdefault("booklet_answer_keys", default_booklet_answer_keys(exam.get("answer_key", {})))
+    base_for_booklet = dict(b_keys.get(target_booklet) or exam.get("answer_key", {}))
     for k, v in payload.answer_key.items():
         if str(k) not in test_qs:
             raise HTTPException(status_code=400, detail=f"Soru {k} bir test sorusu değil.")
-        new_key[str(k)] = v
+        base_for_booklet[str(k)] = v
 
-    exam["answer_key"] = new_key
+    b_keys[target_booklet] = base_for_booklet
+    if target_booklet == "A":
+        exam["answer_key"] = dict(base_for_booklet)
+
     regraded = 0
     for p in PAPERS.values():
         if p["exam_id"] == exam_id and p["omr_results"]:
             recompute_paper_scores(p, exam)
             regraded += 1
-    return {"ok": True, "answer_key": new_key, "regraded_papers": regraded}
+    return {
+        "ok": True,
+        "booklet": target_booklet,
+        "answer_key": exam["answer_key"],
+        "booklet_answer_keys": b_keys,
+        "regraded_papers": regraded,
+    }
 
 
 @app.get("/api/exams/{exam_id}/sample-pdf")
@@ -1322,7 +1522,7 @@ def export_exam_csv(exam_id: str):
     for i, (w, qt) in enumerate(zip(weights, q_types), start=1):
         tag = "OMR" if qt == "TEST" else "Klasik"
         headers.append(f"Soru {i} [{tag}] (maks {format_tr_decimal(w)})")
-    headers.extend(["OMR Toplam", "Klasik Toplam", "Genel Toplam (100)"])
+    headers.extend(["OMR Toplam", "Klasik Toplam", "Genel Toplam (100)", "Klasik Gerekçe Notları"])
     writer.writerow(headers)
 
     for p in data["papers"]:
@@ -1351,6 +1551,13 @@ def export_exam_csv(exam_id: str):
         row.append(format_tr_decimal(p["omr_score"]) if p["omr_score"] is not None else "")
         row.append(format_tr_decimal(p["classic_score"]) if p["classic_score"] is not None else "")
         row.append(format_tr_decimal(p["total_score"]) if p["total_score"] is not None else "")
+        notes_map = p.get("manual_notes") or {}
+        note_parts = [
+            f"S{i}: {notes_map[str(i)]}"
+            for i, qt in enumerate(q_types, start=1)
+            if qt == "CLASSIC" and notes_map.get(str(i))
+        ]
+        row.append(csv_safe(" | ".join(note_parts)))
         writer.writerow(row)
 
     safe_name = "".join(c if c.isalnum() or c in "-_" else "_" for c in exam_id)
@@ -1450,6 +1657,32 @@ def save_demo_scores(paper_id: int, payload: DemoScoresRequest):
             )
         clean_manual[str(qi)] = float(score_dec)
 
+    if payload.notes is not None:
+        clean_notes: dict[str, str] = {}
+        for k, raw_note in payload.notes.items():
+            if not str(k).isdigit():
+                raise HTTPException(status_code=400, detail=f"Geçersiz not soru anahtarı: {k}")
+            qi = int(k)
+            if not (1 <= qi <= len(weights)):
+                raise HTTPException(
+                    status_code=400,
+                    detail=f"Soru {qi} bu sınavda tanımlı değil (1–{len(weights)}).",
+                )
+            if q_types[qi - 1] != "CLASSIC":
+                continue
+            note_txt = str(raw_note or "").strip()
+            if not note_txt:
+                continue
+            if len(note_txt) > 400:
+                raise HTTPException(
+                    status_code=400,
+                    detail=f"Soru {qi} gerekçe notu en fazla 400 karakter olabilir.",
+                )
+            clean_notes[str(qi)] = note_txt
+        paper["manual_notes"] = clean_notes
+    else:
+        paper.setdefault("manual_notes", {})
+
     paper["manual_scores"] = clean_manual
     recompute_paper_scores(paper, exam)
     return {
@@ -1458,6 +1691,7 @@ def save_demo_scores(paper_id: int, payload: DemoScoresRequest):
         "omr_score": paper["omr_score"],
         "classic_score": paper["classic_score"],
         "total_score": paper["total_score"],
+        "notes": paper["manual_notes"],
     }
 
 
@@ -1546,3 +1780,46 @@ def resolve_objection(objection_id: int, payload: ObjectionResolveRequest):
     )
     target["resolved_at"] = datetime.now().isoformat(timespec="seconds")
     return {"ok": True, "objection": target}
+
+from pathlib import Path
+from fastapi.responses import FileResponse, RedirectResponse
+
+_BASE_DIR = Path(__file__).resolve().parent
+
+def _find_html(filename: str) -> Path:
+    for p in (_BASE_DIR / "static" / filename, _BASE_DIR / filename):
+        if p.exists():
+            return p
+    return _BASE_DIR / filename
+
+try:
+    import main_anon
+
+    if __name__ == "__main__":
+        print("")
+    elif hasattr(main_anon, "app"):
+        _skip = {
+            "/", "/anon", "/klasik", "/static",
+            "/openapi.json", "/docs", "/docs/oauth2-redirect", "/redoc",
+        }
+        _existing = {
+            (getattr(r, "path", None), tuple(sorted(getattr(r, "methods", None) or [])))
+            for r in app.router.routes
+        }
+        for _r in main_anon.app.router.routes:
+            _path = getattr(_r, "path", None)
+            _methods = tuple(sorted(getattr(_r, "methods", None) or []))
+            if _path in _skip or (_path, _methods) in _existing:
+                continue
+            app.router.routes.append(_r)
+        app.openapi_schema = None
+except Exception as _exc:
+    print(f"[UYARI] main_anon.py baglanamadi: {_exc}")
+
+@app.get("/anon", include_in_schema=False)
+def _page_anon():
+    return FileResponse(_find_html("anon.html"))
+
+@app.get("/klasik", include_in_schema=False)
+def _page_klasik():
+    return RedirectResponse(url="/")

@@ -136,6 +136,14 @@ def compute_omr_layout(page_q_nums: list[int]) -> dict:
     return {"card": card, "col_headers": col_headers, "rows": rows}
 
 
+def resolve_booklet_answer_key(exam: dict, booklet: str) -> dict[str, str]:
+    """Kitapçığa özel cevap anahtarını döndürür; yoksa ana answer_key'e düşer."""
+    booklet_keys = exam.get("booklet_answer_keys") or {}
+    if booklet in booklet_keys and booklet_keys[booklet]:
+        return booklet_keys[booklet]
+    return exam.get("answer_key") or {}
+
+
 def _demo_student_marks(
     student_idx: int, page_q_nums: list[int], answer_key: dict[str, str]
 ) -> dict[int, list[str]]:
@@ -362,7 +370,8 @@ def generate_exam_pdf(
                 page_q_nums = [i + 1 for i, qp in enumerate(q_pages) if qp == p_num]
 
                 if p_type == "TEST" and page_q_nums:
-                    marks = _demo_student_marks(idx, page_q_nums, answer_key) if simulate_marks else None
+                    active_key = resolve_booklet_answer_key(exam, booklet)
+                    marks = _demo_student_marks(idx, page_q_nums, active_key) if simulate_marks else None
                     _draw_omr_page(page, page_q_nums, weights, css, marks=marks)
                 elif page_q_nums:
                     area_h = max(48, int((520 - len(page_q_nums) * 28) / len(page_q_nums)))

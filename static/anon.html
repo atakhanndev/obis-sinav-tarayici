@@ -1,0 +1,1358 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OBİS Anonim Paket QR</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#134e78">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<style>
+  :root {
+  /* OBİS v4 Aydınlık Tokenlar */
+  --bg-page: #f4f7fa;
+  --bg-sidebar: #f8fafc;
+  --bg-topbar: #ffffff;
+  --bg-card: #ffffff;
+  --bg-subtle: #f1f5f9;
+  --bg-active-nav: #dcecf8;
+
+  --text-main: #1e293b;
+  --text-muted: #5b6b7f;
+  --border-color: #dce4ee;
+  --border-strong: #c5d2e2;
+
+  --brand: #134e78;
+  --brand-hover: #0e3d5f;
+  --brand-soft: #e7f1f8;
+  --brand-fg: #ffffff;
+
+  --ok-text: #156d3f;
+  --ok-bg: #eefaf3;
+  --ok-border: #86d3ab;
+
+  --warn-text: #8a5a00;
+  --warn-bg: #fff9e6;
+  --warn-border: #f2cf66;
+
+  --err-text: #a61e2a;
+  --err-bg: #fef0f1;
+  --err-border: #ea99a0;
+
+  --btn-ok-bg: #156d3f;
+  --btn-ok-fg: #ffffff;
+  --btn-err-bg: #a61e2a;
+  --btn-err-fg: #ffffff;
+
+  --radius-card: 10px;
+  --radius-sm: 6px;
+  --font-sans: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+
+  /* Eski değişken uyumluluğu (inline style'lar için) */
+  --bg: var(--bg-page);
+  --panel: var(--bg-card);
+  --panel2: var(--bg-subtle);
+  --text: var(--text-main);
+  --muted: var(--text-muted);
+  --border: var(--border-color);
+  --accent: var(--brand);
+  --ok: var(--ok-text);
+  --warn: var(--warn-text);
+  --err: var(--err-text);
+  --radius: var(--radius-card);
+}
+
+[data-theme="dark"] {
+  --bg-page: #0e1520;
+  --bg-sidebar: #111a27;
+  --bg-topbar: #141f2e;
+  --bg-card: #162232;
+  --bg-subtle: #1d2c40;
+  --bg-active-nav: #1d3c5a;
+
+  --text-main: #e6edf5;
+  --text-muted: #94a6bc;
+  --border-color: #26374d;
+  --border-strong: #354b66;
+
+  --brand: #5ca9e0;
+  --brand-hover: #7bbbe8;
+  --brand-soft: #1a344d;
+  --brand-fg: #081523;
+
+  --ok-text: #6ee7a8;
+  --ok-bg: #102a1e;
+  --ok-border: #256c47;
+
+  --warn-text: #fbd36b;
+  --warn-bg: #2c230e;
+  --warn-border: #7a5c14;
+
+  --err-text: #f7929a;
+  --err-bg: #2e1518;
+  --err-border: #7d2c33;
+
+  --btn-ok-bg: #15803d;
+  --btn-ok-fg: #ffffff;
+  --btn-err-bg: #b91c1c;
+  --btn-err-fg: #ffffff;
+}
+
+@media print {
+  :root, [data-theme="dark"] {
+    --bg-page: #ffffff;
+    --bg-card: #ffffff;
+    --text-main: #000000;
+    --text-muted: #333333;
+    --border-color: #999999;
+  }
+  header, nav, .toast, .no-print { display: none !important; }
+  .card { box-shadow: none !important; border: 1px solid #999 !important; break-inside: avoid; }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background: var(--bg-page);
+  color: var(--text-main);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 20px;
+  border-bottom: 1px solid var(--border-color);
+  background: var(--bg-topbar);
+  color: var(--text-main);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+header h1 {
+  font-size: 16px;
+  margin: 0;
+  color: var(--brand);
+  letter-spacing: -0.01em;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 600;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-strong);
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+.badge.ok { color: var(--ok-text); border-color: var(--ok-border); background: var(--ok-bg); }
+.badge.warn { color: var(--warn-text); border-color: var(--warn-border); background: var(--warn-bg); }
+.badge.err { color: var(--err-text); border-color: var(--err-border); background: var(--err-bg); }
+
+.toolbar {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+nav {
+  display: flex;
+  gap: 6px;
+  padding: 8px 20px;
+  overflow-x: auto;
+  border-bottom: 1px solid var(--border-color);
+  background: var(--bg-sidebar);
+}
+
+nav button {
+  background: transparent;
+  color: var(--text-muted);
+  border: 1px solid transparent;
+  padding: 7px 12px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+nav button:hover {
+  background: var(--bg-subtle);
+  color: var(--text-main);
+}
+nav button.active {
+  background: var(--bg-active-nav);
+  color: var(--brand);
+  border-color: var(--border-strong);
+}
+
+main {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 18px 20px 60px;
+}
+
+.tab { display: none; }
+.tab.active { display: block; }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 14px;
+}
+
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-card);
+  padding: 16px 18px;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+.card h2 {
+  font-size: 14.5px;
+  font-weight: 700;
+  margin: 0 0 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border-color);
+  color: var(--text-main);
+}
+
+label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin: 8px 0 4px;
+}
+
+input, select, textarea {
+  width: 100%;
+  background: var(--bg-card);
+  color: var(--text-main);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  padding: 8px 10px;
+  font: inherit;
+  font-size: 13.5px;
+}
+
+input[type="checkbox"], input[type="radio"] {
+  width: auto;
+  margin: 0;
+  accent-color: var(--brand);
+  vertical-align: middle;
+}
+
+input[type="file"] {
+  padding: 6px 8px;
+  background: var(--bg-subtle);
+  font-size: 12.5px;
+}
+input[type="file"]::file-selector-button {
+  background: var(--bg-card);
+  color: var(--brand);
+  border: 1px solid var(--border-strong);
+  border-radius: 5px;
+  padding: 4px 10px;
+  margin-right: 10px;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--brand);
+  box-shadow: 0 0 0 3px var(--brand-soft);
+}
+
+textarea {
+  min-height: 110px;
+  resize: vertical;
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 12px;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: var(--brand);
+  color: var(--brand-fg);
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  padding: 8px 13px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: background 0.15s ease;
+}
+.btn:hover { background: var(--brand-hover); }
+.btn.sec {
+  background: var(--bg-card);
+  color: var(--text-main);
+  border-color: var(--border-strong);
+}
+.btn.sec:hover { background: var(--bg-subtle); }
+.btn.ok { background: var(--btn-ok-bg); color: var(--btn-ok-fg); }
+.btn.ok:hover { filter: brightness(0.92); }
+.btn.err { background: var(--btn-err-bg); color: var(--btn-err-fg); }
+.btn.err:hover { filter: brightness(0.92); }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.kpi {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 10px 12px;
+}
+.kpi .v { font-size: 20px; font-weight: 800; color: var(--brand); }
+.kpi .k { font-size: 11.5px; color: var(--text-muted); margin-top: 2px; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.8px;
+  margin-top: 8px;
+}
+th, td {
+  border-bottom: 1px solid var(--border-color);
+  padding: 8px 9px;
+  text-align: left;
+  vertical-align: top;
+}
+th {
+  color: var(--text-muted);
+  font-weight: 700;
+  font-size: 11.8px;
+  background: var(--bg-subtle);
+  border-bottom: 1px solid var(--border-strong);
+}
+tbody tr:hover { background: var(--bg-subtle); }
+
+.split {
+  display: grid;
+  grid-template-columns: minmax(320px, 1.35fr) minmax(290px, 1fr);
+  gap: 14px;
+}
+@media (max-width: 860px) {
+  .split { grid-template-columns: 1fr; }
+  .row { grid-template-columns: 1fr; }
+}
+
+.viewer {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  min-height: 460px;
+  max-height: 70vh;
+  overflow: auto;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 12px;
+}
+.viewer img {
+  max-width: 100%;
+  transform-origin: top center;
+  transition: transform 0.15s;
+  background: #fff;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.12);
+}
+
+.toast {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  max-width: 420px;
+  background: var(--bg-card);
+  color: var(--text-main);
+  border: 1px solid var(--border-strong);
+  border-left: 4px solid var(--brand);
+  padding: 12px 14px;
+  border-radius: 8px;
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.16);
+  z-index: 99;
+  display: none;
+  white-space: pre-wrap;
+}
+.toast.ok { border-left-color: var(--ok-text); }
+.toast.err { border-left-color: var(--err-text); }
+
+video {
+  width: 100%;
+  max-height: 220px;
+  background: #000;
+  border-radius: 8px;
+  display: none;
+  margin-top: 8px;
+}
+
+.muted { color: var(--text-muted); font-size: 12px; }
+.mono { font-family: ui-monospace, Consolas, monospace; font-size: 12px; }
+
+/* ===== Mobil Uyumluluk (anon.html) ===== */
+html, body { overflow-x: clip; }
+
+@media (max-width: 768px) {
+  header {
+    position: static;
+    padding: 10px 12px;
+    gap: 8px;
+  }
+  header h1 { font-size: 15px; }
+  .toolbar {
+    width: 100%;
+    gap: 6px;
+  }
+  .toolbar select {
+    width: 100%;
+    max-width: none;
+  }
+  nav {
+    padding: 8px 12px;
+    gap: 6px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  nav::-webkit-scrollbar { display: none; }
+  nav button {
+    padding: 8px 12px;
+    font-size: 13px;
+    flex-shrink: 0;
+    min-height: 38px;
+  }
+  main { padding: 12px 12px calc(48px + env(safe-area-inset-bottom)); }
+  .grid { grid-template-columns: 1fr; }
+  .card { padding: 13px; }
+  .row { grid-template-columns: 1fr; }
+  .split { grid-template-columns: 1fr; }
+
+  /* iOS Safari'nin odaklanmada otomatik yakınlaştırmasını önler */
+  input:not([type="checkbox"]):not([type="radio"]),
+  select,
+  textarea {
+    font-size: 16px;
+    min-height: 42px;
+  }
+  .btn {
+    min-height: 42px;
+    padding: 9px 14px;
+    width: 100%;
+  }
+  .toolbar .btn { width: auto; min-height: 38px; }
+
+  .kpis { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .kpi .v { font-size: 18px; }
+
+  table {
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    font-size: 12.5px;
+  }
+  th { white-space: nowrap; }
+
+  .viewer {
+    min-height: 260px;
+    max-height: 55vh;
+    padding: 8px;
+  }
+  .toast {
+    left: 12px;
+    right: 12px;
+    bottom: max(12px, env(safe-area-inset-bottom));
+    max-width: none;
+  }
+}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>OBİS Anonim Paket QR <span class="badge">v1.0.0 Yerel</span></h1>
+    <div class="muted">HMAC-SHA256 imzalı • Çift kasa kör okuma • ADÜ / Söke MYO prototipi (simülasyon)</div>
+  </div>
+  <div class="toolbar">
+    <select id="activeExam" style="min-width:210px;" onchange="onExamChange()"><option value="">Sınav seçin...</option></select>
+    <span id="lockBadge" class="badge">Kilit: —</span>
+    <span id="auditBadge" class="badge">Audit: —</span>
+    <button class="btn sec" style="margin:0;" onclick="refreshAll()">Yenile</button>
+    <a href="/klasik" class="btn sec" style="margin-top:0;text-decoration:none;">← Klasik Mod</a>
+  </div>
+</header>
+
+<nav id="tabs">
+  <button class="active" data-tab="setup">1. Sınav & Paket Üret</button>
+  <button data-tab="bind">2. Liste & Eşleştir</button>
+  <button data-tab="scan">3. PDF Tara & Ayır</button>
+  <button data-tab="grade">4. Kör Okuma</button>
+  <button data-tab="review">5. Kontrol & Mutabakat</button>
+  <button data-tab="export">6. Kilit Aç & Çıktı</button>
+</nav>
+
+<main>
+  <!-- 1. SINAV & PAKET -->
+  <section id="tab-setup" class="tab active">
+    <div class="grid">
+      <div class="card">
+        <h2>Yeni Sınav ve İsimsiz Paket Havuzu</h2>
+        <div class="row">
+          <div><label>Sınav Kodu</label><input id="exCode" value="2026G-KBU102-K"></div>
+          <div><label>Dönem</label><input id="exTerm" value="2026G"></div>
+        </div>
+        <label>Ders Adı</label><input id="exName" value="Kurumsal Bilişim Uygulamaları">
+        <div class="row">
+          <div><label>Asıl Paket Sayısı</label><input id="exBase" type="number" min="1" max="1000" value="30"></div>
+          <div><label>Yedek Paket Sayısı</label><input id="exRes" type="number" min="0" max="300" value="10"></div>
+        </div>
+        <div class="row">
+          <div><label>Paket Başı Sayfa</label><input id="exPages" type="number" min="1" max="20" value="2"></div>
+          <div><label>Öğrenci No Hane Sayısı</label><input id="exDigits" type="number" min="5" max="12" value="9"></div>
+        </div>
+        <label>Kitapçıklar (virgülle)</label><input id="exBooklets" value="A,B,C,D">
+        <button class="btn" onclick="createExam()">Sınav ve Paket Havuzunu Oluştur</button>
+      </div>
+
+      <div class="card">
+        <h2>Baskı & PDF Çıktıları (Seçili Sınav)</h2>
+        <label style="display:flex;align-items:center;gap:8px;color:var(--text);">
+          <input id="optOmr" type="checkbox" checked style="width:auto;"> 1. sayfada Öğrenci No Optik Kodlama Izgarası olsun
+        </label>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn" onclick="dlPacketsPdf()">Baskıya Hazır Paket PDF İndir</button>
+          <button class="btn sec" onclick="dlAttendancePdf()">24'lü Yoklama QR Etiket PDF</button>
+        </div>
+        <hr style="border:0;border-top:1px solid var(--border);margin:14px 0;">
+        <h2>Mevcut Sınav PDF’ine Paket QR Bindir</h2>
+        <div class="muted">Sayfa sayısı sınav tanımıyla aynı olmalıdır. 1. sayfaya kimlik şeridi + QR, diğerlerine sadece sağ üst QR basılır.</div>
+        <input id="overlayFile" type="file" accept="application/pdf" style="margin-top:8px;">
+        <button class="btn sec" onclick="uploadOverlayPdf()">QR Bindirilmiş PDF Oluştur</button>
+        <hr style="border:0;border-top:1px solid var(--border);margin:14px 0;">
+        <h2>Ek Yedek Paket Ekle</h2>
+        <div class="row">
+          <input id="addResCount" type="number" min="1" max="200" value="5">
+          <button class="btn sec" style="margin:0;" onclick="addReserve()">Yedek Ekle</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. LISTE & ESLESTIR -->
+  <section id="tab-bind" class="tab">
+    <div class="grid">
+      <div class="card">
+        <h2>Hızlı Tekil Eşleştirme (Yoklama QR / El Okuyucu)</h2>
+        <label>Paket Kodu veya Tam QR Metni</label>
+        <input id="bindPkt" placeholder="PKT-0001 veya APQR|v1|..." autocomplete="off">
+        <label>Öğrenci Numarası</label>
+        <input id="bindStu" placeholder="267225016" autocomplete="off" onkeydown="if(event.key==='Enter') bindSingle()">
+        <label style="display:flex;align-items:center;gap:8px;color:var(--text);">
+          <input id="bindReassign" type="checkbox" style="width:auto;"> Çakışma varsa üzerine yaz (audit log'lu devir)
+        </label>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn ok" onclick="bindSingle()">Eşleştir</button>
+          <button type="button" class="btn sec" id="qrBtn" onclick="startQrScan(onQrResult)">QR Tara</button>
+        </div>
+        <input type="file" id="qrFile" accept="image/*" capture="environment" hidden>
+        <video id="qrVideo" playsinline autoplay muted></video>
+        <div id="qrStatus" class="muted"></div>  
+        <div id="camStatus" class="muted" style="margin-top:6px;"></div>
+      </div>
+
+      <div class="card">
+        <h2>Toplu Eşleştirme (CSV Yapıştır / Dosya)</h2>
+        <div class="muted">Format: <span class="mono">PKT-0001;267225016</span> (satır başına 1 eşleşme, noktalı virgül veya virgül).</div>
+        <textarea id="bulkBindText" placeholder="paket_kodu;ogrenci_no&#10;PKT-0001;267225016"></textarea>
+        <button class="btn" onclick="bindBulkText()">Metinden Toplu Eşleştir</button>
+        <input id="bulkBindFile" type="file" accept=".csv,.txt" style="margin-top:10px;">
+        <button class="btn sec" onclick="bindBulkFile()">CSV Dosyasından Eşleştir</button>
+      </div>
+
+      <div class="card">
+        <h2>Sınıf Listesi (Roster — Ayrı Kasa)</h2>
+        <div class="muted">Format: <span class="mono">ogrenci_no;ad_soyad;sube</span> (UTF-8 / Windows Türkçe CP1254 destekli).</div>
+        <textarea id="rosterText" placeholder="267225016;Atakhan Özfidan;A&#10;267225017;Elif Şahin;A"></textarea>
+        <button class="btn" onclick="importRosterText()">Listeyi Yükle</button>
+        <div id="rosterSummary" class="muted" style="margin-top:8px;"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. PDF TARA -->
+  <section id="tab-scan" class="tab">
+    <div class="card" style="max-width:760px;">
+      <h2>Toplu Taranmış PDF Yükle ve Otomatik Birleştir</h2>
+      <div class="muted">Karışık sıradaki sayfalar 180 DPI işlenir; 90°/180°/270° ters sayfalar düzeltilir, boş arka sayfalar atlanır, bozuk/sahte/çift sayfalar <strong>Kontrol Bekleyenler</strong> havuzuna ayrılır.</div>
+      <label>Taranmış PDF Dosyası</label>
+      <input id="scanFile" type="file" accept="application/pdf">
+      <label style="display:flex;align-items:center;gap:8px;color:var(--text);">
+        <input id="scanOmr" type="checkbox" checked style="width:auto;"> 1. sayfadaki Öğrenci No optik ızgarasını oku (öneri üret)
+      </label>
+      <label style="display:flex;align-items:center;gap:8px;color:var(--text);">
+        <input id="scanAutoBind" type="checkbox" style="width:auto;"> Yalnızca %100 temiz okunan OMR numaralarını otomatik eşleştir
+      </label>
+      <button class="btn" id="scanBtn" onclick="uploadScanPdf()">Taramayı Başlat</button>
+      <div id="scanResult" style="margin-top:14px;"></div>
+    </div>
+  </section>
+
+  <!-- 4. KOR OKUMA -->
+  <section id="tab-grade" class="tab">
+    <div class="split">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+          <h2 style="margin:0;">Taranmış Paket Sayfası</h2>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button class="btn sec" style="margin:0;padding:5px 9px;" onclick="stepPage(-1)">◀ Sayfa</button>
+            <button class="btn sec" style="margin:0;padding:5px 9px;" onclick="stepPage(1)">Sayfa ▶</button>
+            <button class="btn sec" style="margin:0;padding:5px 9px;" onclick="rotateImg(90)">↻ 90°</button>
+            <button class="btn sec" style="margin:0;padding:5px 9px;" onclick="zoomImg(0.2)">＋</button>
+            <button class="btn sec" style="margin:0;padding:5px 9px;" onclick="zoomImg(-0.2)">－</button>
+          </div>
+        </div>
+        <div class="viewer"><img id="gradeImg" alt="Henüz taranmış sayfa seçilmedi"></div>
+        <div id="gradeImgMeta" class="muted" style="margin-top:6px;"></div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <h2 style="margin:0;">Kör Puanlama Paneli</h2>
+          <span class="badge ok" id="blindFlag">KİMLİK GİZLİ</span>
+        </div>
+        <label>Paket Seç (← / → ile geçiş)</label>
+        <select id="gradePacketSel" onchange="selectGradePacket()"></select>
+        <div id="gradeIdentity" class="muted" style="margin-top:6px;"></div>
+        <div class="row">
+          <div><label>OMR Puanı (0-100)</label><input id="scoreOmr" type="number" step="0.5" min="0" max="100"></div>
+          <div><label>Klasik Puan (0-100)</label><input id="scoreClassic" type="number" step="0.5" min="0" max="100"></div>
+        </div>
+        <label>Değerlendirici Notu</label>
+        <input id="scoreNote" placeholder="İsteğe bağlı not">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn ok" onclick="saveGrade()">Puanı Kaydet (Ctrl+S)</button>
+          <button class="btn sec" onclick="stepPacket(-1)">← Önceki</button>
+          <button class="btn sec" onclick="stepPacket(1)">Sonraki →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. KONTROL & MUTABAKAT -->
+  <section id="tab-review" class="tab">
+    <div id="recKpis" class="kpis"></div>
+    <div class="grid">
+      <div class="card">
+        <h2>Kontrol Bekleyenler (İzole Edilen Hatalı Sayfalar)</h2>
+        <div id="reviewTable"></div>
+      </div>
+      <div class="card">
+        <h2>Bağlı Ama Taranmamış (Kayıp Riski!)</h2>
+        <div id="missingTable"></div>
+        <h2 style="margin-top:16px;">Taranmış Ama Öğrenci Bağlanmamış</h2>
+        <div id="unboundTable"></div>
+        <h2 style="margin-top:16px;">Eksik Sayfalı Paketler</h2>
+        <div id="incompleteTable"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. KILIT AC & CIKTI -->
+  <section id="tab-export" class="tab">
+    <div id="statKpis" class="kpis"></div>
+    <div class="grid">
+      <div class="card">
+        <h2>Not Dağılımı (Saf SVG)</h2>
+        <svg id="histSvg" viewBox="0 0 420 190" style="width:100%;height:auto;"></svg>
+        <h2 style="margin-top:14px;">Kitapçık Bazlı Ortalama</h2>
+        <svg id="bookletSvg" viewBox="0 0 420 140" style="width:100%;height:auto;"></svg>
+      </div>
+      <div class="card">
+        <h2>Kimlik Kilidini Aç (Unblind)</h2>
+        <div class="muted">Sınav puanlaması bittikten sonra <span class="mono">AC</span> yazarak paketlerle öğrenci kimliklerini eşleştirin. Bu işlem denetim loguna kalıcı yazılır.</div>
+        <label>Onay Kodu (<span class="mono">AC</span>)</label>
+        <input id="unblindConfirm" placeholder="AC">
+        <label style="display:flex;align-items:center;gap:8px;color:var(--text);">
+          <input id="unblindForce" type="checkbox" style="width:auto;"> Açık uyarılar olsa da zorla aç
+        </label>
+        <button class="btn err" onclick="unblindExam()">Kimlikleri Aç ve Sonuçları Birleştir</button>
+
+        <hr style="border:0;border-top:1px solid var(--border);margin:14px 0;">
+        <h2>Dışa Aktarım (Excel Uyumlu UTF-8 BOM + ';')</h2>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn sec" onclick="dlExport('export.csv?include_identity=false')">Kör Okuma CSV</button>
+          <button class="btn" onclick="dlExport('export.csv?include_identity=true')">OBİS Final CSV</button>
+          <button class="btn sec" onclick="dlExport('export.json?include_identity=true')">OBİS Final JSON</button>
+          <button class="btn sec" onclick="openProtocol()">Resmi Tutanak (Yazdır)</button>
+        </div>
+      </div>
+    </div>
+    <div class="card" style="margin-top:14px;">
+      <h2>Denetim Logu (SHA-256 Zinciri)</h2>
+      <div id="auditTable"></div>
+    </div>
+  </section>
+</main>
+
+<div id="toast" class="toast"></div>
+
+<script>
+let currentExam = "";
+let gradePackets = [];
+let currentPktIdx = 0;
+let currentPageNo = 1;
+let imgRot = 0;
+let imgZoom = 1.0;
+let camStream = null;
+let camTimer = null;
+
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+function toast(msg, kind="info") {
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.className = "toast " + (kind === "ok" ? "ok" : kind === "err" ? "err" : "");
+  el.style.display = "block";
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => el.style.display = "none", 4800);
+}
+
+async function apiJson(url, opts = {}) {
+  const res = await fetch(url, opts);
+  let data = {};
+  try { data = await res.json(); } catch (_) {}
+  if (!res.ok || data.ok === false) {
+    throw new Error(data.error || data.detail || `HTTP ${res.status}`);
+  }
+  return data;
+}
+
+async function downloadChecked(url, fallbackName, opts = {}) {
+  const res = await fetch(url, opts);
+  if (!res.ok) {
+    let msg = `HTTP ${res.status}`;
+    try { const j = await res.json(); msg = j.error || j.detail || msg; } catch (_) {}
+    throw new Error(msg);
+  }
+  const cd = res.headers.get("Content-Disposition") || "";
+  const m = cd.match(/filename="([^"]+)"/);
+  const fname = m ? m[1] : fallbackName;
+  const blob = await res.blob();
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = fname;
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 400);
+  toast(`İndirildi: ${fname}`, "ok");
+}
+
+function needExam() {
+  if (!currentExam) { toast("Önce bir sınav oluşturun veya üstten seçin.", "err"); return false; }
+  return true;
+}
+
+document.querySelectorAll("#tabs button").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("#tabs button").forEach(b => b.classList.remove("active"));
+    document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+    btn.classList.add("active");
+    document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
+    if (currentExam) {
+      if (btn.dataset.tab === "grade") loadGradePackets();
+      if (btn.dataset.tab === "review") loadReconciliation();
+      if (btn.dataset.tab === "export") loadStatsAndAudit();
+      if (btn.dataset.tab === "bind") loadRosterCount();
+    }
+  });
+});
+
+document.addEventListener("keydown", e => {
+  const gradeActive = document.getElementById("tab-grade").classList.contains("active");
+  if (!gradeActive) return;
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "s") { e.preventDefault(); saveGrade(); }
+  else if (e.target.tagName !== "INPUT" && e.target.tagName !== "TEXTAREA") {
+    if (e.key === "ArrowRight") stepPacket(1);
+    if (e.key === "ArrowLeft") stepPacket(-1);
+  }
+});
+
+async function refreshAll() {
+  try {
+    const h = await apiJson("/api/anon/health");
+    const ab = document.getElementById("auditBadge");
+    ab.textContent = h.audit.valid ? `Audit: OK (${h.audit.checked})` : "Audit: BOZUK!";
+    ab.className = "badge " + (h.audit.valid ? "ok" : "err");
+
+    const data = await apiJson("/api/anon/exams");
+    const sel = document.getElementById("activeExam");
+    const prev = currentExam;
+    sel.innerHTML = `<option value="">Sınav seçin...</option>` + data.exams.map(ex =>
+      `<option value="${esc(ex.exam_code)}">${esc(ex.exam_code)} — ${esc(ex.course_name)} (${ex.counts.packets} pkt)</option>`
+    ).join("");
+    if (prev && data.exams.some(x => x.exam_code === prev)) {
+      sel.value = prev; currentExam = prev;
+    } else if (data.exams.length) {
+      sel.value = data.exams[0].exam_code; currentExam = data.exams[0].exam_code;
+    } else {
+      currentExam = "";
+    }
+    const cur = data.exams.find(x => x.exam_code === currentExam);
+    const lb = document.getElementById("lockBadge");
+    if (!cur) { lb.textContent = "Kilit: —"; lb.className = "badge"; }
+    else if (cur.is_unblinded) { lb.textContent = "KİLİDİ AÇILDI"; lb.className = "badge warn"; }
+    else { lb.textContent = "KÖR OKUMA (KİLİTLİ)"; lb.className = "badge ok"; }
+
+    if (currentExam) {
+      loadRosterCount();
+      if (document.getElementById("tab-grade").classList.contains("active")) loadGradePackets();
+      if (document.getElementById("tab-review").classList.contains("active")) loadReconciliation();
+      if (document.getElementById("tab-export").classList.contains("active")) loadStatsAndAudit();
+    }
+  } catch (err) { toast(err.message, "err"); }
+}
+
+function onExamChange() {
+  currentExam = document.getElementById("activeExam").value;
+  refreshAll();
+}
+
+async function createExam() {
+  try {
+    const res = await apiJson("/api/anon/exams", {
+      method: "POST", headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({
+        exam_code: document.getElementById("exCode").value,
+        course_name: document.getElementById("exName").value,
+        term: document.getElementById("exTerm").value,
+        base_count: +document.getElementById("exBase").value,
+        reserve_count: +document.getElementById("exRes").value,
+        pages_per_packet: +document.getElementById("exPages").value,
+        student_id_digits: +document.getElementById("exDigits").value,
+        booklets: document.getElementById("exBooklets").value.split(",").map(s => s.trim()).filter(Boolean),
+      })
+    });
+    currentExam = res.exam_code;
+    toast(`Oluşturuldu: ${res.exam_code} (${res.first_packet} .. ${res.last_packet})`, "ok");
+    refreshAll();
+  } catch (err) { toast(err.message, "err"); }
+}
+
+function dlPacketsPdf() {
+  if (!needExam()) return;
+  const g = document.getElementById("optOmr").checked;
+  downloadChecked(`/api/anon/exams/${encodeURIComponent(currentExam)}/packets.pdf?include_omr_grid=${g}`, `${currentExam}_ANON_PAKETLER.pdf`).catch(e => toast(e.message, "err"));
+}
+function dlAttendancePdf() {
+  if (!needExam()) return;
+  downloadChecked(`/api/anon/exams/${encodeURIComponent(currentExam)}/attendance-sheet.pdf`, `${currentExam}_YOKLAMA_QR_ETIKET.pdf`).catch(e => toast(e.message, "err"));
+}
+async function uploadOverlayPdf() {
+  if (!needExam()) return;
+  const f = document.getElementById("overlayFile").files[0];
+  if (!f) return toast("Önce şablon PDF dosyası seçin.", "err");
+  const fd = new FormData(); fd.append("file", f);
+  try { await downloadChecked(`/api/anon/exams/${encodeURIComponent(currentExam)}/overlay.pdf`, `${currentExam}_BINDİRME.pdf`, {method:"POST", body: fd}); }
+  catch (err) { toast(err.message, "err"); }
+}
+async function addReserve() {
+  if (!needExam()) return;
+  try {
+    const res = await apiJson(`/api/anon/exams/${encodeURIComponent(currentExam)}/reserve`, {
+      method:"POST", headers:{"Content-Type":"application/json"},
+      body: JSON.stringify({count: +document.getElementById("addResCount").value})
+    });
+    toast(`${res.added.length} yedek paket eklendi (${res.added[0]}..${res.added[res.added.length-1]}).`, "ok");
+    refreshAll();
+  } catch (err) { toast(err.message, "err"); }
+}
+
+async function loadRosterCount() {
+  if (!currentExam) return;
+  try {
+    const d = await apiJson(`/api/anon/exams/${encodeURIComponent(currentExam)}/roster`);
+    document.getElementById("rosterSummary").textContent = `Kayıtlı öğrenci: ${d.roster.length}`;
+  } catch (_) {}
+}
+async function importRosterText() {
+  if (!needExam()) return;
+  try {
+    const d = await apiJson(`/api/anon/exams/${encodeURIComponent(currentExam)}/roster/import-text`, {
+      method:"POST", headers:{"Content-Type":"application/json"},
+      body: JSON.stringify({csv_text: document.getElementById("rosterText").value})
+    });
+    toast(`Liste yüklendi: +${d.added} yeni, ${d.updated} güncelleme, ${d.errors.length} hata.`, d.errors.length ? "info" : "ok");
+    loadRosterCount();
+  } catch (err) { toast(err.message, "err"); }
+}
+
+async function bindSingle() {
+  if (!needExam()) return;
+  try {
+    const d = await apiJson(`/api/anon/exams/${encodeURIComponent(currentExam)}/bind`, {
+      method:"POST", headers:{"Content-Type":"application/json"},
+      body: JSON.stringify({
+        packet_id_or_qr: document.getElementById("bindPkt").value,
+        student_no: document.getElementById("bindStu").value,
+        method: "ATTENDANCE_QR",
+        allow_reassign: document.getElementById("bindReassign").checked,
+      })
+    });
+    toast(`${d.packet_id} ↔ ${d.student_no} (${d.status})${d.warning ? "\n" + d.warning : ""}`, "ok");
+    document.getElementById("bindPkt").value = "";
+    document.getElementById("bindStu").value = "";
+    document.getElementById("bindPkt").focus();
+    refreshAll();
+  } catch (err) { toast(err.message, "err"); }
+}
+
+async function bindBulkText() {
+  if (!needExam()) return;
+  try {
+    const d = await apiJson(`/api/anon/exams/${encodeURIComponent(currentExam)}/bind-bulk-text`, {
+      method:"POST", headers:{"Content-Type":"application/json"},
+      body: JSON.stringify({csv_text: document.getElementById("bulkBindText").value, allow_reassign: document.getElementById("bindReassign").checked})
+    });
+    toast(`Toplu eşleştirme: ${d.bound} yeni, ${d.already_matched} zaten bağlı, ${d.errors.length} hata.`, d.errors.length ? "info" : "ok");
+    refreshAll();
+  } catch (err) { toast(err.message, "err"); }
+}
+
+async function bindBulkFile() {
+  if (!needExam()) return;
+  const f = document.getElementById("bulkBindFile").files[0];
+  if (!f) return toast("CSV dosyası seçin.", "err");
+  const fd = new FormData();
+  fd.append("file", f);
+  fd.append("allow_reassign", document.getElementById("bindReassign").checked ? "true" : "false");
+  try {
+    const d = await apiJson(`/api/anon/exams/${encodeURIComponent(currentExam)}/bind-bulk-file`, {method:"POST", body: fd});
+    toast(`Dosyadan eşleştirme: ${d.bound} yeni, ${d.already_matched} zaten bağlı, ${d.errors.length} hata.`, d.errors.length ? "info" : "ok");
+    refreshAll();
+  } catch (err) { toast(err.message, "err"); }
+}
+
+async function toggleCamera() {
+  const vid = document.getElementById("qrVideo");
+  const st = document.getElementById("camStatus");
+  if (camStream) {
+    clearInterval(camTimer);
+    camStream.getTracks().forEach(t => t.stop());
+    camStream = null;
+    vid.style.display = "none";
+    st.textContent = "Kamera kapatıldı.";
+    return;
+  }
+  if (!("BarcodeDetector" in window)) {
+    st.textContent = "Bu tarayıcıda yerleşik BarcodeDetector yok. El barkod okuyucu veya klavye girişi kullanın.";
+    return;
+  }
+  try {
+    const det = new BarcodeDetector({formats: ["qr_code"]});
+    camStream = await navigator.mediaDevices.getUserMedia({video: {facingMode: "environment"}});
+    vid.srcObject = camStream;
+    vid.style.display = "block";
+    await vid.play();
+    st.textContent = "QR kod bekleniyor...";
+    camTimer = setInterval(async () => {
+      try {
+        const codes = await det.detect(vid);
+        if (codes.length && codes[0].rawValue) {
+          document.getElementById("bindPkt").value = codes[0].rawValue;
+          document.getElementById("bindStu").focus();
+          toast("QR okundu! Öğrenci numarasını girip Enter'a basın.", "ok");
+          toggleCamera();
+        }
+      } catch (_) {}
+    }, 350);
+  } catch (err) { st.textContent = "Kamera açılamadı: " + err.message; }
+}
+
+async function uploadScanPdf() {
+  if (!needExam()) return;
+  const f = document.getElementById("scanFile").files[0];
+  if (!f) return toast("Önce taranmış PDF seçin.", "err");
+  const btn = document.getElementById("scanBtn");
+  btn.disabled = true; btn.textContent = "İşleniyor...";
+  const fd = new FormData();
+  fd.append("file", f);
+  fd.append("read_omr_student_id", document.getElementById("scanOmr").checked ? "true" : "false");
+  fd.append("auto_bind_clean_omr", document.getElementById("scanAutoBind").checked ? "true" : "false");
+  try {
+    const d = await apiJson(`/api/anon/exams/${encodeURIComponent(currentExam)}/scan`, {method:"POST", body: fd});
+    const s = d.reconciliation_summary;
+    document.getElementById("scanResult").innerHTML = `
+      <div class="kpis">
+        <div class="kpi"><div class="v">${d.input_pages}</div><div class="k">Okunan Sayfa</div></div>
+        <div class="kpi"><div class="v" style="color:var(--ok)">${d.matched_pages}</div><div class="k">Eşleşen Sayfa</div></div>
+        <div class="kpi"><div class="v">${d.skipped_blank_pages}</div><div class="k">Atlanan Boş</div></div>
+        <div class="kpi"><div class="v" style="color:${d.review_added ? 'var(--err)' : 'var(--ok)'}">${d.review_added}</div><div class="k">İnceleme Kuyruğu</div></div>
+        <div class="kpi"><div class="v">${d.duration_ms} ms</div><div class="k">Süre</div></div>
+      </div>
+      <div class="muted">OMR otomatik eşleştirilen: ${d.auto_bound_from_omr} | Tam paket: ${s.ok_complete} | Kayıp riskli: ${s.bound_not_scanned} | Eşleşmemiş taranan: ${s.unbound_scanned}</div>`;
+    toast(`Tarama bitti: ${d.matched_pages} sayfa eşleşti, ${d.review_added} inceleme.`, "ok");
+    refreshAll();
+  } catch (err) { toast(err.message, "err"); }
+  finally { btn.disabled = false; btn.textContent = "Taramayı Başlat"; }
+}
+
+async function loadGradePackets() {
+  if (!currentExam) return;
+  try {
+    const isOpen = document.getElementById("lockBadge").textContent.includes("AÇILDI");
+    const d = await apiJson(`/api/anon/exams/${encodeURIComponent(currentExam)}/packets?blind=${isOpen ? "false" : "true"}&only_scanned=false`);
+    gradePackets = d.packets;
+    const sel = document.getElementById("gradePacketSel");
+    sel.innerHTML = gradePackets.map((p, i) =>
+      `<option value="${i}">${esc(p.packet_id)} (${esc(p.booklet)}) — ${p.scanned_page_count}s • ${p.total_score ?? "—"}</option>`
+    ).join("");
+    currentPktIdx = Math.min(currentPktIdx, Math.max(0, gradePackets.length - 1));
+    sel.value = String(currentPktIdx);
+    const bf = document.getElementById("blindFlag");
+    bf.textContent = isOpen ? "KİMLİKLER AÇIK" : "KİMLİK GİZLİ";
+    bf.className = "badge " + (isOpen ? "warn" : "ok");
+    selectGradePacket();
+  } catch (err) { toast(err.message, "err"); }
+}
+
+function selectGradePacket() {
+  currentPktIdx = +document.getElementById("gradePacketSel").value || 0;
+  const p = gradePackets[currentPktIdx];
+  if (!p) return;
+  document.getElementById("scoreOmr").value = p.omr_score ?? "";
+  document.getElementById("scoreClassic").value = p.classic_score ?? "";
+  document.getElementById("scoreNote").value = p.grader_note ?? "";
+  document.getElementById("gradeIdentity").textContent = p.student_no
+    ? `Öğrenci: ${p.student_no} — ${p.full_name || ""}`
+    : "Kör okuma aktif (kimlik API cevabına dahil değil).";
+  imgRot = 0; imgZoom = 1.0;
+  currentPageNo = p.pages.length ? p.pages[0].page_no : 1;
+  renderGradeImg();
+}
+
+function renderGradeImg() {
+  const p = gradePackets[currentPktIdx];
+  const img = document.getElementById("gradeImg");
+  const meta = document.getElementById("gradeImgMeta");
+  if (!p || !p.pages.length) {
+    img.removeAttribute("src");
+    meta.textContent = p ? `${p.packet_id} için henüz taranmış sayfa yok.` : "";
+    return;
+  }
+  const pg = p.pages.find(x => x.page_no === currentPageNo) || p.pages[0];
+  currentPageNo = pg.page_no;
+  img.src = `/api/anon/exams/${encodeURIComponent(currentExam)}/packets/${encodeURIComponent(p.packet_id)}/pages/${pg.page_no}/image?t=${Date.now()}`;
+  img.style.transform = `rotate(${imgRot}deg) scale(${imgZoom})`;
+  meta.textContent = `${p.packet_id} | Kitapçık ${p.booklet} | Sayfa ${pg.page_no}/${pg.total_pages} | Otomatik döndürme: ${pg.rotation_applied}°`;
+}
+
+function stepPage(delta) {
+  const p = gradePackets[currentPktIdx];
+  if (!p || !p.pages.length) return;
+  const idx = p.pages.findIndex(x => x.page_no === currentPageNo);
+  const next = (idx + delta + p.pages.length) % p.pages.length;
+  currentPageNo = p.pages[next].page_no;
+  renderGradeImg();
+}
+function stepPacket(delta) {
+  if (!gradePackets.length) return;
+  currentPktIdx = (currentPktIdx + delta + gradePackets.length) % gradePackets.length;
+  document.getElementById("gradePacketSel").value = String(currentPktIdx);
+  selectGradePacket();
+}
+function rotateImg(deg) { imgRot = (imgRot + deg) % 360; renderGradeImg(); }
+function zoomImg(dz) { imgZoom = Math.min(2.6, Math.max(0.5, +(imgZoom + dz).toFixed(2))); renderGradeImg(); }
+
+async function saveGrade() {
+  const p = gradePackets[currentPktIdx];
+  if (!p) return;
+  const omrVal = document.getElementById("scoreOmr").value;
+  const clsVal = document.getElementById("scoreClassic").value;
+  try {
+    const res = await apiJson(`/api/anon/exams/${encodeURIComponent(currentExam)}/packets/${encodeURIComponent(p.packet_id)}/grade`, {
+      method:"POST", headers:{"Content-Type":"application/json"},
+      body: JSON.stringify({
+        omr_score: omrVal === "" ? null : +omrVal,
+        classic_score: clsVal === "" ? null : +clsVal,
+        grader_note: document.getElementById("scoreNote").value,
+      })
+    });
+    p.omr_score = res.omr_score; p.classic_score = res.classic_score; p.total_score = res.total_score;
+    document.getElementById("gradePacketSel").options[currentPktIdx].text = `${p.packet_id} (${p.booklet}) — ${p.scanned_page_count}s • ${p.total_score}`;
+    toast(`${p.packet_id} kaydedildi: ${res.total_score}`, "ok");
+  } catch (err) { toast(err.message, "err"); }
+}
+
+async function loadReconciliation() {
+  if (!currentExam) return;
+  try {
+    const [rec, rev] = await Promise.all([
+      apiJson(`/api/anon/exams/${encodeURIComponent(currentExam)}/reconciliation`),
+      apiJson(`/api/anon/exams/${encodeURIComponent(currentExam)}/reviews`)
+    ]);
+    const s = rec.summary;
+    document.getElementById("recKpis").innerHTML = `
+      <div class="kpi"><div class="v">${s.total_packets}</div><div class="k">Toplam Paket</div></div>
+      <div class="kpi"><div class="v" style="color:var(--ok)">${s.ok_complete}</div><div class="k">Tam Eşleşen</div></div>
+      <div class="kpi"><div class="v" style="color:${s.bound_not_scanned ? 'var(--err)' : 'var(--ok)'}">${s.bound_not_scanned}</div><div class="k">Kayıp Riski</div></div>
+      <div class="kpi"><div class="v" style="color:${s.unbound_scanned ? 'var(--warn)' : 'var(--ok)'}">${s.unbound_scanned}</div><div class="k">Eşleşmemiş Taranan</div></div>
+      <div class="kpi"><div class="v">${s.incomplete_pages}</div><div class="k">Eksik Sayfa</div></div>
+      <div class="kpi"><div class="v">${s.unused_reserve}</div><div class="k">Yedek / Kullanılmayan</div></div>
+      <div class="kpi"><div class="v" style="color:${s.open_reviews ? 'var(--err)' : 'var(--ok)'}">${s.open_reviews}</div><div class="k">Açık İnceleme</div></div>`;
+
+    document.getElementById("reviewTable").innerHTML = rev.reviews.length
+      ? `<table><tr><th>Kod</th><th>Sayfa</th><th>Detay</th><th></th></tr>` + rev.reviews.map(r =>
+          `<tr><td><span class="badge err">${esc(r.issue_code)}</span></td><td>${esc(r.source_filename)} #${r.source_page_idx}</td><td>${esc(r.detail)}</td><td><button class="btn sec" style="margin:0;padding:4px 8px;" onclick="resolveRev(${r.id})">Çözüldü</button></td></tr>`
+        ).join("") + `</table>`
+      : `<div class="muted">Açık inceleme kaydı yok.</div>`;
+
+    document.getElementById("missingTable").innerHTML = rec.bound_not_scanned.length
+      ? rec.bound_not_scanned.map(x => `<span class="badge err" style="margin:2px;">${esc(x.packet_id)}</span>`).join("")
+      : `<div class="muted">Kayıp riski olan paket yok.</div>`;
+
+    document.getElementById("unboundTable").innerHTML = rec.unbound_scanned.length
+      ? `<table><tr><th>Paket</th><th>OMR Öneri</th><th>Sayfalar</th></tr>` + rec.unbound_scanned.map(x => {
+          const o = x.omr_suggestion ? `${esc(x.omr_suggestion.guess)} (%${x.omr_suggestion.confidence})` : "—";
+          return `<tr><td class="mono">${esc(x.packet_id)}</td><td class="mono">${o}</td><td>${x.scanned_pages.join(", ")}</td></tr>`;
+        }).join("") + `</table>`
+      : `<div class="muted">Eşleşmemiş taranan paket yok.</div>`;
+
+    document.getElementById("incompleteTable").innerHTML = rec.incomplete_pages.length
+      ? rec.incomplete_pages.map(x => `<div class="mono">${esc(x.packet_id)} — Eksik: ${x.missing_pages.join(", ")}</div>`).join("")
+      : `<div class="muted">Eksik sayfalı paket yok.</div>`;
+  } catch (err) { toast(err.message, "err"); }
+}
+
+async function resolveRev(id) {
+  try {
+    await apiJson(`/api/anon/exams/${encodeURIComponent(currentExam)}/reviews/${id}/resolve`, {
+      method:"POST", headers:{"Content-Type":"application/json"},
+      body: JSON.stringify({resolution_note: "Arayüzden manuel onaylandı"})
+    });
+    toast("İnceleme kapatıldı.", "ok");
+    loadReconciliation();
+  } catch (err) { toast(err.message, "err"); }
+}
+
+function drawBarSvg(svgId, labels, values, maxVal, color) {
+  const svg = document.getElementById(svgId);
+  const w = 420, h = svgId === "histSvg" ? 190 : 140;
+  const padL = 36, padB = 28, padT = 18, padR = 14;
+  const plotW = w - padL - padR, plotH = h - padT - padB;
+  const n = Math.max(labels.length, 1);
+  const bw = plotW / n;
+  const mv = Math.max(maxVal, 1);
+  let out = `<line x1="${padL}" y1="${padT+plotH}" x2="${w-padR}" y2="${padT+plotH}" stroke="#334155"/>`;
+  labels.forEach((lab, i) => {
+    const val = values[i] || 0;
+    const bh = (val / mv) * plotH;
+    const x = padL + i * bw + bw * 0.16;
+    const y = padT + plotH - bh;
+    out += `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${(bw*0.68).toFixed(1)}" height="${bh.toFixed(1)}" rx="4" fill="${color}"/>`;
+    out += `<text x="${(padL + i*bw + bw/2).toFixed(1)}" y="${(y-4).toFixed(1)}" fill="#e2e8f0" font-size="11" text-anchor="middle">${val}</text>`;
+    out += `<text x="${(padL + i*bw + bw/2).toFixed(1)}" y="${h-10}" fill="#94a3b8" font-size="11" text-anchor="middle">${esc(lab)}</text>`;
+  });
+  svg.innerHTML = out;
+}
+
+async function loadStatsAndAudit() {
+  if (!currentExam) return;
+  try {
+    const [st, au] = await Promise.all([
+      apiJson(`/api/anon/exams/${encodeURIComponent(currentExam)}/stats`),
+      apiJson(`/api/anon/audit?exam_code=${encodeURIComponent(currentExam)}&limit=40`)
+    ]);
+    document.getElementById("statKpis").innerHTML = `
+      <div class="kpi"><div class="v">${st.graded_count}</div><div class="k">Puanlanan</div></div>
+      <div class="kpi"><div class="v">${st.mean}</div><div class="k">Ortalama</div></div>
+      <div class="kpi"><div class="v">${st.median}</div><div class="k">Medyan</div></div>
+      <div class="kpi"><div class="v">${st.stdev}</div><div class="k">Std. Sapma</div></div>
+      <div class="kpi"><div class="v">%${st.pass_rate}</div><div class="k">Geçme (≥${st.pass_threshold})</div></div>`;
+
+    const hLabels = st.histogram.map(x => x.label);
+    const hVals = st.histogram.map(x => x.count);
+    drawBarSvg("histSvg", hLabels, hVals, Math.max(...hVals, 1), "#38bdf8");
+
+    const bKeys = Object.keys(st.booklet_means);
+    const bVals = bKeys.map(k => st.booklet_means[k]);
+    drawBarSvg("bookletSvg", bKeys.length ? bKeys : ["—"], bVals.length ? bVals : [0], 100, "#22c55e");
+
+    document.getElementById("auditTable").innerHTML = au.entries.length
+      ? `<table><tr><th>Zaman</th><th>İşlem</th><th>Aktör</th><th>Özet Hash</th></tr>` + au.entries.map(e =>
+          `<tr><td class="mono">${esc(e.ts)}</td><td>${esc(e.action)}</td><td>${esc(e.actor)}</td><td class="mono">${esc(e.entry_hash)}</td></tr>`
+        ).join("") + `</table>`
+      : `<div class="muted">Kayıt yok.</div>`;
+  } catch (err) { toast(err.message, "err"); }
+}
+
+async function unblindExam() {
+  if (!needExam()) return;
+  try {
+    await apiJson(`/api/anon/exams/${encodeURIComponent(currentExam)}/unblind`, {
+      method:"POST", headers:{"Content-Type":"application/json"},
+      body: JSON.stringify({
+        confirm_text: document.getElementById("unblindConfirm").value,
+        force: document.getElementById("unblindForce").checked,
+      })
+    });
+    toast("Kimlik kilidi açıldı! Artık OBİS Final CSV/JSON indirebilirsiniz.", "ok");
+    document.getElementById("unblindConfirm").value = "";
+    refreshAll();
+  } catch (err) { toast(err.message, "err"); }
+}
+
+function dlExport(suffix) {
+  if (!needExam()) return;
+  const fallback = suffix.includes("json") ? `${currentExam}.json` : `${currentExam}.csv`;
+  downloadChecked(`/api/anon/exams/${encodeURIComponent(currentExam)}/${suffix}`, fallback).catch(e => toast(e.message, "err"));
+}
+function openProtocol() {
+  if (!needExam()) return;
+  window.open(`/api/anon/exams/${encodeURIComponent(currentExam)}/protocol.html`, "_blank");
+}
+
+let _qrStream = null, _qrTimer = null, _qrBusy = false, _qrCb = null;
+
+function stopQrScan() {
+  clearInterval(_qrTimer); _qrTimer = null;
+  _qrStream?.getTracks().forEach(t => t.stop()); _qrStream = null;
+  const v = document.getElementById("qrVideo");
+  v.srcObject = null; v.style.display = "none";
+  document.getElementById("qrBtn").textContent = "QR Tara";
+}
+
+async function decodeQrFile(blob) {
+  const fd = new FormData();
+  fd.append("file", blob, "qr.jpg");
+  const r = await fetch("/api/anon/decode-qr-frame", { method: "POST", body: fd });
+  const d = await r.json();
+  return d.ok ? d.text : null;
+}
+
+async function startQrScan(onFound) {
+  _qrCb = onFound;
+  if (_qrStream) return stopQrScan();
+
+  // Düz HTTP telefonda canlı kamera engelli olduğu için yerel kamerayı aç
+  if (!window.isSecureContext || !navigator.mediaDevices?.getUserMedia) {
+    return document.getElementById("qrFile").click();
+  }
+
+  const v = document.getElementById("qrVideo");
+  const st = document.getElementById("qrStatus");
+  try {
+    _qrStream = await navigator.mediaDevices.getUserMedia({
+      video: { facingMode: { ideal: "environment" } }, audio: false
+    });
+    v.srcObject = _qrStream; v.style.display = "block"; await v.play();
+    document.getElementById("qrBtn").textContent = "Kamerayı Kapat";
+    st.textContent = "QR kodu göster...";
+
+    const canvas = document.createElement("canvas");
+    const native = "BarcodeDetector" in window ? new BarcodeDetector({ formats: ["qr_code"] }) : null;
+
+    _qrTimer = setInterval(async () => {
+      if (_qrBusy || !v.videoWidth) return;
+      _qrBusy = true;
+      try {
+        let text = native ? (await native.detect(v).catch(() => []))[0]?.rawValue : null;
+        if (!text) {
+          canvas.width = Math.min(960, v.videoWidth);
+          canvas.height = Math.round(canvas.width * v.videoHeight / v.videoWidth);
+          canvas.getContext("2d").drawImage(v, 0, 0, canvas.width, canvas.height);
+          const blob = await new Promise(r => canvas.toBlob(r, "image/jpeg", 0.78));
+          if (blob) text = await decodeQrFile(blob);
+        }
+        if (text) {
+          st.textContent = "Okundu: " + text;
+          navigator.vibrate?.(60);
+          stopQrScan();
+          _qrCb?.(text);
+        }
+      } finally { _qrBusy = false; }
+    }, 500);
+  } catch {
+    stopQrScan();
+    st.textContent = "Canlı kamera açılamadı — fotoğraf çekmek için tekrar bas.";
+    document.getElementById("qrFile").click();
+  }
+}
+
+document.getElementById("qrFile").addEventListener("change", async (e) => {
+  const f = e.target.files?.[0]; if (!f) return;
+  const st = document.getElementById("qrStatus");
+  st.textContent = "Okunuyor...";
+  const text = await decodeQrFile(f);
+  st.textContent = text ? "Okundu: " + text : "QR okunamadı, tekrar dene.";
+  if (text) _qrCb?.(text);
+  e.target.value = "";
+});
+
+// Okunan QR ile ne yapılacaksa buraya bağla
+function parsePacketCode(raw) {
+  const s = String(raw || "").trim();
+  // APQR|v1|{SINAV}|{PAKET}|{KİTAPÇIK}|{SAYFA}|{TOPLAM}|{İMZA12}
+  if (s.startsWith("APQR|")) {
+    const parts = s.split("|");
+    if (parts.length >= 4 && parts[3].trim()) {
+      return parts[3].trim();
+    }
+  }
+  return s;
+}
+
+function onQrResult(text) {
+  const input = document.getElementById("bindPkt");
+  const st = document.getElementById("qrStatus");
+  if (!input) {
+    if (st) st.textContent = "bindPkt inputu bulunamadı.";
+    return;
+  }
+
+  const val = parsePacketCode(text);
+  input.value = val;
+  input.dispatchEvent(new Event("input", { bubbles: true }));
+  input.dispatchEvent(new Event("change", { bubbles: true }));
+  input.scrollIntoView({ behavior: "smooth", block: "center" });
+
+  if (st) st.textContent = "Pakete yazıldı: " + val;
+}
+
+refreshAll();
+</script>
+</body>
+</html>
