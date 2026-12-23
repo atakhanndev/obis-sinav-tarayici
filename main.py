@@ -378,6 +378,32 @@ def seed_demo_data() -> None:
         ("2026002", "Zeynep Demir", "Kurumsal Bilişim Uzmanlığı"),
         ("2026003", "Mehmet Kaya", "Kurumsal Bilişim Uzmanlığı"),
         ("2026004", "Elif Şahin", "Kurumsal Bilişim Uzmanlığı"),
+        ("2026005", "Deniz Arslan", "Kurumsal Bilişim Uzmanlığı"),
+        ("2026006", "Buse Aydın", "Kurumsal Bilişim Uzmanlığı"),
+        ("2026007", "Emre Çelik", "Kurumsal Bilişim Uzmanlığı"),
+        ("2026008", "Selin Koç", "Kurumsal Bilişim Uzmanlığı"),
+        ("2026009", "Kerem Yıldız", "Kurumsal Bilişim Uzmanlığı"),
+        ("2026010", "Melis Öztürk", "Kurumsal Bilişim Uzmanlığı"),
+        ("2026011", "Burak Aksoy", "Kurumsal Bilişim Uzmanlığı"),
+        ("2026012", "Ece Korkmaz", "Kurumsal Bilişim Uzmanlığı"),
+        ("2026013", "Yusuf Erdoğan", "Kurumsal Bilişim Uzmanlığı"),
+        ("2026014", "İrem Özdemir", "Kurumsal Bilişim Uzmanlığı"),
+        ("2026015", "Caner Polat", "Kurumsal Bilişim Uzmanlığı"),
+        ("2026016", "Nazlı Yavuz", "Kurumsal Bilişim Uzmanlığı"),
+        ("2026017", "Furkan Şimşek", "Kurumsal Bilişim Uzmanlığı"),
+        ("2026018", "Sude Kara", "Kurumsal Bilişim Uzmanlığı"),
+        ("2026019", "Mert Can Tekin", "Kurumsal Bilişim Uzmanlığı"),
+        ("2026020", "Yağmur Doğan", "Kurumsal Bilişim Uzmanlığı"),
+        ("2026021", "Onur Kılıç", "Kurumsal Bilişim Uzmanlığı"),
+        ("2026022", "Damla Aslan", "Kurumsal Bilişim Uzmanlığı"),
+        ("2026023", "Batuhan Güneş", "Kurumsal Bilişim Uzmanlığı"),
+        ("2026024", "Cansu Bulut", "Kurumsal Bilişim Uzmanlığı"),
+        ("2026025", "Emirhan Kurt", "Kurumsal Bilişim Uzmanlığı"),
+        ("2026026", "Eylül Aktaş", "Kurumsal Bilişim Uzmanlığı"),
+        ("2026027", "Arda Keskin", "Kurumsal Bilişim Uzmanlığı"),
+        ("2026028", "Beyza Çetin", "Kurumsal Bilişim Uzmanlığı"),
+        ("2026029", "Tarık Koçak", "Kurumsal Bilişim Uzmanlığı"),
+        ("2026030", "Aslıhan Özkan", "Kurumsal Bilişim Uzmanlığı"),
     ]
     for s_no, name, dept in demo_students:
         STUDENTS[s_no] = {"student_no": s_no, "full_name": name, "department": dept}
@@ -1102,9 +1128,9 @@ def download_students_template():
     buf = io.StringIO()
     writer = csv.writer(buf, delimiter=";")
     writer.writerow(["ogrenci_no", "ad_soyad", "bolum"])
-    writer.writerow(["2026005", "Deniz Arslan", "Kurumsal Bilişim Uzmanlığı"])
-    writer.writerow(["2026006", "Buse Aydın", "Kurumsal Bilişim Uzmanlığı"])
-    writer.writerow(["2026007", "Emre Çelik", "Kurumsal Bilişim Uzmanlığı"])
+    writer.writerow(["2026031", "Oğuzhan Yalçın", "Kurumsal Bilişim Uzmanlığı"])
+    writer.writerow(["2026032", "Serra Tan", "Kurumsal Bilişim Uzmanlığı"])
+    writer.writerow(["2026033", "Eren Toprak", "Kurumsal Bilişim Uzmanlığı"])
     return Response(
         content=buf.getvalue().encode("utf-8-sig"),
         media_type="text/csv; charset=utf-8",

@@ -147,28 +147,46 @@ def resolve_booklet_answer_key(exam: dict, booklet: str) -> dict[str, str]:
 def _demo_student_marks(
     student_idx: int, page_q_nums: list[int], answer_key: dict[str, str]
 ) -> dict[int, list[str]]:
-    """Demo PDF'te gerçekçi doğru / yanlış / boş / çift işaret senaryoları üretir."""
+    """
+    30 kişilik sınıf için deterministik ve gerçekçi doğru / yanlış / boş / çift işaret
+    dağılımı üretir. Madde güçlüğü (p) ve ayırt edicilik (r) anlamlı çıkar.
+    """
+    # Öğrenci sırasına göre dağınık yetenek profili (0 = en zayıf, 29 = en güçlü)
+    ability_order = (
+        28, 22, 16, 19, 10, 26, 4, 15, 29, 12,
+        7, 24, 2, 18, 13, 27, 9, 21, 0, 17,
+        25, 11, 6, 23, 14, 8, 20, 5, 1, 3,
+    )
+    ability = ability_order[student_idx % len(ability_order)] / 29.0
+    n_q = max(1, len(page_q_nums))
     marks: dict[int, list[str]] = {}
+
     for pos, q_num in enumerate(page_q_nums):
         correct = answer_key.get(str(q_num), OMR_OPTIONS[q_num % 5])
         c_idx = OMR_OPTIONS.index(correct) if correct in OMR_OPTIONS else 0
-        wrong = OMR_OPTIONS[(c_idx + 1) % 5]
-        other = OMR_OPTIONS[(c_idx + 2) % 5]
+        wrong_1 = OMR_OPTIONS[(c_idx + 1) % 5]
+        wrong_2 = OMR_OPTIONS[(c_idx + 2) % 5]
+        wrong_3 = OMR_OPTIONS[(c_idx + 3) % 5]
 
-        mod = student_idx % 4
-        if mod == 0:
-            marks[q_num] = [correct]  # Tam doğru
-        elif mod == 1:
-            marks[q_num] = [wrong if pos == 1 else correct]  # 1 yanlış
-        elif mod == 2:
-            marks[q_num] = [] if pos == 2 else [correct]  # 1 boş
+        # Örneklemde 3 adet çift işaretleme (inceleme + elle düzeltme demosu için)
+        if (student_idx % 30 == 3 and pos == 0) or (
+            student_idx % 30 == 14 and pos == min(2, n_q - 1)
+        ) or (student_idx % 30 == 25 and pos == min(1, n_q - 1)):
+            marks[q_num] = [correct, wrong_2]
+            continue
+
+        # Soru güçlük eşiği: ilk soru daha kolay, son sorular daha zor
+        diff_rank = (pos / (n_q - 1)) if n_q > 1 else 0.5
+        threshold = 0.16 + 0.62 * diff_rank
+        jitter = (((student_idx * 7 + pos * 13) % 11) - 5) * 0.032
+
+        if ability + jitter >= threshold:
+            marks[q_num] = [correct]
+        elif (student_idx + pos * 3) % 9 == 0 and ability < 0.72:
+            marks[q_num] = []  # Boş bırakılmış soru
         else:
-            if pos == 0:
-                marks[q_num] = [correct, other]  # 1 çift işaret (inceleme gerektirir)
-            elif pos == len(page_q_nums) - 1:
-                marks[q_num] = [wrong]
-            else:
-                marks[q_num] = [correct]
+            distractor = (wrong_1, wrong_2, wrong_3)[(student_idx + pos) % 3]
+            marks[q_num] = [distractor]
     return marks
 
 
@@ -670,3 +688,5 @@ def extract_pages_from_pdf(
         "blank_skipped_hits": blank_skipped_hits,
     }
     return results, metrics
+
+    

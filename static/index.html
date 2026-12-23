@@ -2,9 +2,15 @@
 <html lang="tr">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>OBİS Sınav Tarama — İnteraktif Prototip</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>OBİS Sınav Tarama v0.4.0 — İnteraktif Prototip</title>
+  <script>
+    try {
+      if (localStorage.getItem("obis_theme") === "dark") {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+    } catch {}
+  </script>
 <meta name="theme-color" content="#134e78">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -63,6 +69,7 @@
 }
 
 [data-theme="dark"] {
+  color-scheme: dark;
   --bg-page: #0e1520;
   --bg-sidebar: #111a27;
   --bg-topbar: #141f2e;
@@ -101,12 +108,25 @@
   :root, [data-theme="dark"] {
     --bg-page: #ffffff;
     --bg-card: #ffffff;
+    --bg-subtle: #f8fafc;
     --text-main: #000000;
     --text-muted: #333333;
     --border-color: #999999;
+    --border-strong: #999999;
+    --brand: #134e78;
+    --brand-soft: #e7f1f8;
+    --ok-text: #156d3f;
+    --ok-bg: #eefaf3;
+    --ok-border: #86d3ab;
+    --warn-text: #8a5a00;
+    --warn-bg: #fff9e6;
+    --warn-border: #f2cf66;
   }
-  .topbar, .tabs, .toast, .no-print { display: none !important; }
+  body { background: #fff !important; color: #000 !important; }
+  .topbar, .tabs, .toast, .no-print, .modal { display: none !important; }
+  .wrap { max-width: 100%; padding: 0; }
   .card { box-shadow: none !important; border: 1px solid #999 !important; break-inside: avoid; }
+  .panel-box, .q-bar-item, .kpi-box, .band-chip { break-inside: avoid; }
 }
 
 * { box-sizing: border-box; }
@@ -144,7 +164,7 @@ body {
   height: 40px;
   border-radius: 9px;
   background: var(--brand);
-  color: #fff;
+  color: var(--brand-fg);
   display: grid;
   place-items: center;
   flex-shrink: 0;
@@ -457,7 +477,7 @@ button.tab-btn.active {
   border-radius: 999px;
   font-size: 11px;
   font-weight: 700;
-  background: var(--err-text);
+  background: #a61e2a;
   color: #fff;
 }
 .tab-badge.zero { background: var(--bg-subtle); color: var(--text-muted); border: 1px solid var(--border-color); }
@@ -505,8 +525,9 @@ tbody tr:hover { background: var(--bg-subtle); }
 .empty-state strong { display: block; color: var(--text-main); margin-bottom: 4px; }
 
 /* Analytics */
-.kpi-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-bottom: 16px; }
-@media (max-width: 820px) { .kpi-row { grid-template-columns: repeat(2, 1fr); } }
+.kpi-row { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; margin-bottom: 16px; }
+@media (max-width: 1080px) { .kpi-row { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .kpi-row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .kpi-box {
   background: var(--bg-subtle);
   border: 1px solid var(--border-color);
@@ -646,6 +667,54 @@ pre.json-view {
   font-size: 13px;
 }
 .key-chip select { padding: 4px 6px; font-size: 13px; }
+
+.warn-banner {
+  background: var(--warn-bg);
+  border: 1px solid var(--warn-border);
+  color: var(--warn-text);
+  border-radius: var(--radius-sm);
+  padding: 9px 12px;
+  font-size: 12.5px;
+  margin-bottom: 12px;
+}
+.band-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 10px;
+}
+@media (max-width: 560px) { .band-row { grid-template-columns: 1fr; } }
+.band-chip {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  padding: 7px 9px;
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+.band-chip strong { display: block; font-size: 14px; color: var(--text-main); margin-top: 2px; }
+.meta-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; font-size: 11px; }
+.classic-score-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 9px 11px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  background: var(--bg-subtle);
+}
+.classic-score-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.demo-note-input {
+  width: 100%;
+  font-size: 12px;
+  padding: 5px 8px;
+}
+.note-meta { font-size: 11px; color: var(--text-muted); }
 
 .compare-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 16px; }
 @media (max-width: 780px) { .compare-grid { grid-template-columns: 1fr; } }
@@ -883,13 +952,16 @@ html, body { overflow-x: clip; }
           <h1>OBİS Sınav Tarama &amp; Eşleştirme</h1>
           <div class="brand-meta">
             <span class="brand-sub">QR Kodlu Akıllı Evrak Tanımlama Kavram Kanıtı</span>
-            <span class="demo-pill">ON-PREMISE DEMO • PAKET 3</span>
+            <span class="demo-pill">ON-PREMISE DEMO • v0.4.0</span>
           </div>
         </div>
       </div>
 
       <div class="topbar-actions">
         <select id="examSelect" aria-label="Aktif sınav seç"></select>
+        <button type="button" class="btn-ghost no-print" id="themeToggleBtn" aria-label="Temayı değiştir" title="Aydınlık / Koyu tema">
+          Koyu Tema
+        </button>
         <button type="button" class="btn-ghost" id="resetDemoBtn" title="Bellek içi tüm verileri sıfırla">
           Demo'yu Sıfırla
         </button>
@@ -901,7 +973,7 @@ html, body { overflow-x: clip; }
 
   <main class="wrap">
     <!-- KVKK / On-Premise Durum Şeridi -->
-    <section class="kvkk-strip" aria-label="Gizlilik ve yerel çalışma bilgisi">
+    <section class="kvkk-strip no-print" aria-label="Gizlilik ve yerel çalışma bilgisi">
       <div class="kvkk-left">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
@@ -915,7 +987,7 @@ html, body { overflow-x: clip; }
       </div>
     </section>
 
-    <section class="hero-strip">
+    <section class="hero-strip no-print">
       <div class="hero-text">
         <h2>Tek tarama ile klasik, test (OMR) ve karma sınavları otomatik okuyun</h2>
         <p>
@@ -924,7 +996,7 @@ html, body { overflow-x: clip; }
         </p>
       </div>
       <div class="metric-chip">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1d4ed8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--brand)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <circle cx="12" cy="12" r="9"></circle>
           <polyline points="12 7 12 12 15 15"></polyline>
         </svg>
@@ -935,14 +1007,14 @@ html, body { overflow-x: clip; }
       </div>
     </section>
 
-    <section class="stepper" aria-label="Demo adımları">
+    <section class="stepper no-print" aria-label="Demo adımları">
       <div class="step-item active" id="step1"><span class="step-num">1</span><span>Örnek Demo veya PDF</span></div>
       <div class="step-item" id="step2"><span class="step-num">2</span><span>QR, OMR &amp; Duplex</span></div>
       <div class="step-item" id="step3"><span class="step-num">3</span><span>Hataları Kontrol Et</span></div>
       <div class="step-item" id="step4"><span class="step-num">4</span><span>Analiz &amp; OBİS Önizleme</span></div>
     </section>
 
-    <section class="card">
+    <section class="card no-print">
       <div class="action-grid">
         <div class="action-box">
           <div>
@@ -967,7 +1039,7 @@ html, body { overflow-x: clip; }
 
         <label class="dropzone" id="dropzone" for="pdfFile">
           <input type="file" id="pdfFile" accept="application/pdf" />
-          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--brand)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
             <polyline points="17 8 12 3 7 8"></polyline>
             <line x1="12" y1="3" x2="12" y2="15"></line>
@@ -985,7 +1057,7 @@ html, body { overflow-x: clip; }
       <div id="perfBar" class="perf-bar"></div>
     </section>
 
-    <section class="stats">
+    <section class="stats no-print">
       <div class="stat-card">
         <div><div class="stat-label">Eşleşen Öğrenci</div><div class="stat-num" id="statPapers">0</div></div>
         <div class="stat-icon ic-blue">
@@ -1091,6 +1163,7 @@ html, body { overflow-x: clip; }
           <strong style="font-size:15px;">Sınıf &amp; Soru Bazlı Başarı Analizi (Akreditasyon Önizlemesi)</strong>
           <div class="muted-note">Harici grafik kütüphanesi kullanmadan saf SVG ve CSS ile anlık hesaplanır.</div>
         </div>
+        <button type="button" class="outline sm no-print" id="printAnalyticsBtn">Yazdır / PDF</button>
       </div>
       <div id="analyticsContainer"></div>
     </section>
@@ -1100,7 +1173,7 @@ html, body { overflow-x: clip; }
       <div class="readonly-banner">
         <div>
           <strong>Salt-Okunur Öğrenci Ekranı Simülasyonu</strong>
-          <div class="muted-note" style="color:#1e40af;">Gerçek giriş/şifre sistemi yoktur; öğrencinin kendi kağıdını ve itiraz akışını nasıl göreceğini temsil eder.</div>
+          <div class="muted-note" style="color:var(--brand);">Gerçek giriş/şifre sistemi yoktur; öğrencinin kendi kağıdını ve itiraz akışını nasıl göreceğini temsil eder.</div>
         </div>
         <select id="studentViewSelect" aria-label="Önizlenecek öğrenci kağıdı" style="min-width:260px;"></select>
       </div>
@@ -1117,10 +1190,10 @@ html, body { overflow-x: clip; }
 
     <!-- 5. OBİS Aktarım Önizlemesi (Mock Adaptör) -->
     <section id="tab-obis" class="card hidden">
-      <div class="readonly-banner" style="background:#fefce8;border-color:#fde68a;color:#854d0e;">
+      <div class="readonly-banner" style="background:var(--warn-bg);border-color:var(--warn-border);color:var(--warn-text);">
         <div>
           <strong>Kurumsal Entegrasyon Önizlemesi (Mock Adaptör)</strong>
-          <div class="muted-note" style="color:#a16207;">Gerçek ADÜ OBİS sunucusuna veya SSO servisine bağlanılmaz; standart aktarım sözleşmesi yerelde simüle edilir.</div>
+          <div class="muted-note" style="color:var(--warn-text);">Gerçek ADÜ OBİS sunucusuna veya SSO servisine bağlanılmaz; standart aktarım sözleşmesi yerelde simüle edilir.</div>
         </div>
         <div class="row">
           <button type="button" class="emerald" id="runObisMockSyncBtn">OBİS'e Aktarımı Simüle Et</button>
@@ -1181,13 +1254,25 @@ html, body { overflow-x: clip; }
       </p>
 
       <div class="setup-box hidden" id="answerKeyBox">
-        <h3>Test (OMR) Cevap Anahtarı (<span id="akExamIdLabel"></span>)</h3>
+        <div class="row" style="justify-content:space-between;margin-bottom:6px;">
+          <h3 style="margin:0;">Test (OMR) Cevap Anahtarı (<span id="akExamIdLabel"></span>)</h3>
+          <div class="row">
+            <label class="muted-note" for="akBookletSelect" style="font-weight:600;">Kitapçık:</label>
+            <select id="akBookletSelect" aria-label="Düzenlenecek kitapçık türü" style="padding:4px 8px;font-size:13px;">
+              <option value="A">A</option>
+              <option value="B">B</option>
+              <option value="C">C</option>
+              <option value="D">D</option>
+            </select>
+            <span class="badge b-blue hidden" id="distinctBookletBadge">Farklı Kitapçık Anahtarları Aktif</span>
+          </div>
+        </div>
         <p class="muted-note" style="margin-bottom:10px;">
-          Şıkları değiştirip kaydettiğinizde eşleşmiş tüm kağıtlar anında yeniden puanlanır.
+          Seçili kitapçığın şıklarını değiştirip kaydettiğinizde eşleşmiş tüm kağıtlar anında yeniden puanlanır.
         </p>
         <form id="answerKeyForm">
           <div class="key-grid" id="answerKeyGrid"></div>
-          <button type="submit">Cevap Anahtarını Kaydet &amp; Yeniden Puanla</button>
+          <button type="submit">Seçili Kitapçık Anahtarını Kaydet &amp; Yeniden Puanla</button>
         </form>
       </div>
 
@@ -1254,7 +1339,7 @@ html, body { overflow-x: clip; }
         <div class="muted-note" style="margin-bottom:8px;">
           Kayıtlı Demo Öğrenciler: <strong id="studentCountLabel">0</strong> kişi
         </div>
-        <div style="overflow-x:auto;background:#fff;border:1px solid var(--border);border-radius:8px;">
+        <div style="overflow-x:auto;background:var(--bg-card);border:1px solid var(--border);border-radius:8px;">
           <table>
             <thead>
               <tr>
@@ -1271,13 +1356,13 @@ html, body { overflow-x: clip; }
       </div>
     </section>
 
-    <div class="footer">
+    <div class="footer no-print">
       Bu arayüz kavram kanıtı (PoC) ve tanıtım amacıyla hazırlanmıştır. Tüm öğrenci verileri sentetiktir, veritabanı kullanılmaz ve dış ağa veri gönderilmez.
     </div>
   </main>
 
   <!-- Bölünmüş Ekran İnceleme Modalı -->
-  <div id="splitModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalHeading">
+  <div id="splitModal" class="modal hidden no-print" role="dialog" aria-modal="true" aria-labelledby="modalHeading">
     <div class="modal-shell">
       <div class="modal-head">
         <div>
@@ -1285,7 +1370,7 @@ html, body { overflow-x: clip; }
           <div class="muted-note" id="modalSub"></div>
         </div>
         <div class="row">
-          <label class="chk-label hidden" id="blindModeWrap" style="font-weight:600;color:#1e3a8a;">
+          <label class="chk-label hidden" id="blindModeWrap" style="font-weight:600;color:var(--brand);">
             <input type="checkbox" id="blindModeToggle" />
             Öğrenci Kimliğini Gizle (Kör Okuma)
           </label>
@@ -1339,6 +1424,7 @@ html, body { overflow-x: clip; }
     let activeObjectionQ = null;
     let blindMode = false;
     let imgRotation = 0;
+    let selectedAkBooklet = "A";
 
     const esc = (s) => String(s ?? "")
       .replaceAll("&", "&amp;")
@@ -1489,8 +1575,12 @@ html, body { overflow-x: clip; }
       if (!testIndices.length) { box.classList.add("hidden"); return; }
       box.classList.remove("hidden");
       document.getElementById("akExamIdLabel").textContent = exam.exam_id;
+      const akSel = document.getElementById("akBookletSelect");
+      if (akSel) akSel.value = selectedAkBooklet;
+      const distBadge = document.getElementById("distinctBookletBadge");
+      if (distBadge) distBadge.classList.toggle("hidden", !lastResults?.analytics?.distinct_booklet_keys);
       const opts = ["A", "B", "C", "D", "E"];
-      const ak = exam.answer_key || {};
+      const ak = exam.booklet_answer_keys?.[selectedAkBooklet] || exam.answer_key || {};
       document.getElementById("answerKeyGrid").innerHTML = testIndices.map((qNum) => `
         <div class="key-chip">
           <strong>S${qNum}:</strong>
@@ -1540,6 +1630,10 @@ html, body { overflow-x: clip; }
         const objBadge = pendingByPaper[p.paper_id]
           ? `<div style="margin-top:4px;"><span class="badge b-err">${pendingByPaper[p.paper_id]} açık itiraz</span></div>`
           : "";
+        const noteCount = p.manual_notes ? Object.keys(p.manual_notes).length : 0;
+        const noteBadge = noteCount
+          ? `<div style="margin-top:4px;"><span class="badge b-slate">${noteCount} gerekçe notu</span></div>`
+          : "";
         return `
           <tr>
             <td><strong>${esc(p.full_name)}</strong><div class="muted-note">${esc(p.student_no)}</div></td>
@@ -1548,7 +1642,7 @@ html, body { overflow-x: clip; }
               <span style="font-size:12.5px;font-weight:600;">${p.pages.length} / ${totalPages} sayfa</span>
               <div class="mini-progress ${isDone ? "" : "incomplete"}"><div style="width:${pct}%"></div></div>
             </td>
-            <td><span class="badge ${isDone ? "b-ok" : "b-warn"}">${isDone ? "Tam" : "Eksik Sayfa"}</span>${issueBadge}${objBadge}</td>
+            <td><span class="badge ${isDone ? "b-ok" : "b-warn"}">${isDone ? "Tam" : "Eksik Sayfa"}</span>${issueBadge}${objBadge}${noteBadge}</td>
             <td>${scoreHtml}</td>
             <td style="text-align:right;">
               <button type="button" class="outline btn-inspect sm" data-paper-id="${p.paper_id}">Kağıdı İncele</button>
@@ -1589,8 +1683,8 @@ html, body { overflow-x: clip; }
           <g>
             <title>${esc(b.label)}: ${b.count} öğrenci (%${fmtNum(b.percent)})</title>
             <rect x="${x}" y="${y}" width="${barW}" height="${bh}" rx="6" fill="${barColors[i]}" />
-            <text x="${cx}" y="${y - 6}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">${b.count} (%${fmtNum(b.percent)})</text>
-            <text x="${cx}" y="${chartH - 12}" text-anchor="middle" font-size="11.5" font-weight="600" fill="#475569">${esc(b.label)}</text>
+            <text x="${cx}" y="${y - 6}" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--text-main)">${b.count} (%${fmtNum(b.percent)})</text>
+            <text x="${cx}" y="${chartH - 12}" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--text-muted)">${esc(b.label)}</text>
           </g>`;
       }).join("");
 
@@ -1598,26 +1692,40 @@ html, body { overflow-x: clip; }
         const y = 24 + plotH * (1 - ratio);
         const val = Math.round(maxBucket * ratio * 10) / 10;
         return `
-          <line x1="${padL}" y1="${y}" x2="${chartW - 14}" y2="${y}" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="${ratio === 0 ? "0" : "3 3"}" />
-          <text x="${padL - 8}" y="${y + 4}" text-anchor="end" font-size="10.5" fill="#64748b">${fmtNum(val)}</text>`;
+          <line x1="${padL}" y1="${y}" x2="${chartW - 14}" y2="${y}" stroke="var(--border-color)" stroke-width="1" stroke-dasharray="${ratio === 0 ? "0" : "3 3"}" />
+          <text x="${padL - 8}" y="${y + 4}" text-anchor="end" font-size="10.5" fill="var(--text-muted)">${fmtNum(val)}</text>`;
       }).join("");
 
       const qBarsHtml = a.questions.map((q) => {
         const pct = q.success_pct ?? 0;
-        const color = q.success_pct === null ? "#cbd5e1" : (pct >= 70 ? "#16a34a" : (pct >= 45 ? "#f59e0b" : "#ef4444"));
+        const color = q.success_pct === null ? "var(--border-strong)" : (pct >= 70 ? "#16a34a" : (pct >= 45 ? "#f59e0b" : "#ef4444"));
+        const metaPills = [];
+        if (q.difficulty_p !== null && q.difficulty_p !== undefined) {
+          metaPills.push(`<span class="opt-pill">p=${fmtNum(q.difficulty_p)} • ${esc(q.difficulty_label || "")}</span>`);
+        }
+        if (q.discrimination_r !== null && q.discrimination_r !== undefined) {
+          metaPills.push(`<span class="opt-pill">r=${fmtNum(q.discrimination_r)} • ${esc(q.discrimination_label || "")}</span>`);
+        } else if (q.discrimination_label) {
+          metaPills.push(`<span class="opt-pill">r: ${esc(q.discrimination_label)}</span>`);
+        }
         let extraHtml = "";
         if (q.q_type === "TEST") {
+          const differ = Boolean(q.keys_differ_by_booklet && q.booklet_keys);
           const pills = ["A", "B", "C", "D", "E"].map((opt) => {
             const cnt = q.option_counts?.[opt] ?? 0;
-            const isC = q.correct_answer === opt;
+            const isC = !differ && q.correct_answer === opt;
             return `<span class="opt-pill ${isC ? "correct" : ""}">${opt}: ${cnt}${isC ? " ✓" : ""}</span>`;
           }).join("");
+          const bkSummary = differ
+            ? `<div class="meta-pills"><span class="opt-pill correct">Kitapçık anahtarları: ${Object.entries(q.booklet_keys).map(([b, k]) => `${esc(b)}:${esc(k)}`).join(" • ")}</span></div>`
+            : "";
           extraHtml = `
             <div class="opt-pills">
               ${pills}
               <span class="opt-pill">Boş: ${q.blank_count ?? 0}</span>
-              ${q.multiple_count ? `<span class="opt-pill" style="background:#fef3c7;border-color:#fcd34d;color:#92400e;">Çift: ${q.multiple_count}</span>` : ""}
-            </div>`;
+              ${q.multiple_count ? `<span class="opt-pill" style="background:var(--warn-bg);border-color:var(--warn-border);color:var(--warn-text);">Çift: ${q.multiple_count}</span>` : ""}
+            </div>
+            ${bkSummary}`;
         }
         return `
           <div class="q-bar-item">
@@ -1631,15 +1739,31 @@ html, body { overflow-x: clip; }
               </span>
             </div>
             <div class="bar-track"><div class="bar-fill" style="width:${pct}%;background:${color};"></div></div>
+            ${metaPills.length ? `<div class="meta-pills">${metaPills.join("")}</div>` : ""}
             ${extraHtml}
           </div>`;
       }).join("");
 
+      const warnHtml = a.low_sample_warning && a.low_sample_note
+        ? `<div class="warn-banner"><strong>Düşük Örneklem Uyarısı:</strong> ${esc(a.low_sample_note)}</div>`
+        : "";
+
+      const rb = a.relative_bands;
+      const bandsHtml = rb && rb.available
+        ? `<div class="band-row">
+             <div class="band-chip"><span>Ort. − 1s Altı (&lt;${fmtNum(rb.low_cut)})</span><strong>${rb.below_count} kişi</strong></div>
+             <div class="band-chip"><span>Orta Bant (${fmtNum(rb.low_cut)}–${fmtNum(rb.high_cut)})</span><strong>${rb.middle_count} kişi</strong></div>
+             <div class="band-chip"><span>Ort. + 1s Üstü (&gt;${fmtNum(rb.high_cut)})</span><strong>${rb.above_count} kişi</strong></div>
+           </div>`
+        : `<p class="muted-note" style="margin-top:8px;">Bağıl bantlar (ort. ± 1s) en az 2 farklı puan olduğunda hesaplanır.</p>`;
+
       container.innerHTML = `
+        ${warnHtml}
         <div class="kpi-row">
           <div class="kpi-box"><span>Puanlanan / Toplam</span><strong>${a.graded_count} / ${a.total_papers}</strong></div>
           <div class="kpi-box"><span>Sınıf Ortalaması</span><strong>${fmtNum(a.avg_score)}</strong></div>
           <div class="kpi-box"><span>Medyan</span><strong>${fmtNum(a.median_score)}</strong></div>
+          <div class="kpi-box"><span>Std. Sapma (${esc(a.std_dev_label || "—")})</span><strong>${a.std_dev !== null && a.std_dev !== undefined ? fmtNum(a.std_dev) : "—"}</strong></div>
           <div class="kpi-box"><span>Min / Maks</span><strong>${fmtNum(a.min_score)} – ${fmtNum(a.max_score)}</strong></div>
           <div class="kpi-box"><span>Geçme Oranı (≥${fmtNum(a.pass_threshold)})</span><strong>%${fmtNum(a.pass_rate)}</strong></div>
         </div>
@@ -1650,10 +1774,11 @@ html, body { overflow-x: clip; }
               ${gridLines}
               ${barsSvg}
             </svg>
-            <p class="muted-note" style="margin-top:6px;">Çubukların üzerine gelerek aralık detayını görebilirsiniz. Demo geçme eşiği 50 puandır.</p>
+            <p class="muted-note" style="margin-top:6px;">Çubukların üzerine gelerek aralık detayını görebilirsiniz. Demo geçme eşiği ${fmtNum(a.pass_threshold)} puandır.</p>
+            ${bandsHtml}
           </div>
           <div class="panel-box">
-            <h3>Soru Bazlı Başarı &amp; Şık Dağılımı</h3>
+            <h3>Soru Bazlı Başarı, Güçlük (p), Ayırt Edicilik (r) &amp; Şık Dağılımı</h3>
             ${qBarsHtml}
           </div>
         </div>`;
@@ -1705,16 +1830,18 @@ html, body { overflow-x: clip; }
         const existingPending = paperObjs.find((o) => o.question_num === qNum && o.status === "PENDING");
         const existingResolved = paperObjs.find((o) => o.question_num === qNum && o.status !== "PENDING");
 
+        const classicNote = paper.manual_notes?.[qKey];
+        const correctKey = rec?.correct_answer || exam.booklet_answer_keys?.[paper.booklet]?.[qKey] || exam.answer_key?.[qKey] || "?";
         let detailTxt = qt === "TEST"
-          ? (rec ? `İşaret: <strong>${esc(rec.marked || "Boş")}</strong> • Anahtar: ${esc(exam.answer_key?.[qKey] || "?")}` : "Taranmadı")
-          : "Klasik el yazısı değerlendirme";
+          ? (rec ? `İşaret: <strong>${esc(rec.marked || "Boş")}</strong> • Anahtar (${esc(paper.booklet)}): ${esc(correctKey)}` : "Taranmadı")
+          : `Klasik el yazısı değerlendirme${classicNote ? `<div class="muted-note" style="margin-top:3px;">Gerekçe notu: <em>${esc(classicNote)}</em></div>` : ""}`;
 
         let actionHtml = existingPending
           ? `<span class="badge b-warn">Açık İtiraz Var</span>`
           : `<button type="button" class="outline sm btn-open-obj" data-q="${qNum}">Bu Soruya İtiraz Et</button>`;
 
         const formRow = activeObjectionQ === qNum && !existingPending ? `
-          <tr style="background:#eff6ff;">
+          <tr style="background:var(--brand-soft);">
             <td colspan="5">
               <form id="objectionForm" data-paper-id="${paper.paper_id}" data-q="${qNum}" class="row" style="width:100%;">
                 <strong style="font-size:12.5px;">Soru ${qNum} İtiraz Gerekçesi:</strong>
@@ -1740,7 +1867,7 @@ html, body { overflow-x: clip; }
       }).join("");
 
       content.innerHTML = `
-        <div class="panel-box" style="background:#fff;margin-bottom:14px;">
+        <div class="panel-box" style="background:var(--bg-card);margin-bottom:14px;">
           <div class="row" style="justify-content:space-between;">
             <div>
               <h3 style="margin:0 0 2px;">${esc(paper.full_name)} <span class="muted-note">(${esc(paper.student_no)})</span></h3>
@@ -1785,7 +1912,7 @@ html, body { overflow-x: clip; }
               <strong>#${o.objection_id} • ${esc(o.full_name)} (${esc(o.student_no)}) — Soru ${o.question_num}</strong>
               <span class="badge ${st.cls}">${st.txt}</span>
             </div>
-            <p style="font-size:13px;margin:6px 0 0;color:#334155;">${esc(o.message)}</p>
+            <p style="font-size:13px;margin:6px 0 0;color:var(--text-main);">${esc(o.message)}</p>
             ${actionArea}
           </div>`;
       }).join("");
@@ -1811,7 +1938,7 @@ html, body { overflow-x: clip; }
       }).join("");
 
       const logsHtml = ob.sync_logs.length ? `
-        <div style="overflow-x:auto;background:#fff;border:1px solid var(--border);border-radius:8px;margin-top:10px;">
+        <div style="overflow-x:auto;background:var(--bg-card);border:1px solid var(--border);border-radius:8px;margin-top:10px;">
           <table>
             <thead><tr><th>İşlem Kodu</th><th>Tarih</th><th>Kayıt</th><th>Uyarı</th><th>Doğrulama Özeti</th><th>Durum</th></tr></thead>
             <tbody>
@@ -1915,7 +2042,7 @@ html, body { overflow-x: clip; }
                   <strong>Paket #${r.batch_id}, PDF Sayfa ${r.batch_page}</strong>
                   ${r.hint_text ? `<span class="badge b-blue">${esc(r.hint_text)}</span>` : ""}
                 </div>
-                <p style="font-size:13.5px;color:#334155;margin:0 0 14px;"><strong>Neden ayrıldı?</strong> ${esc(r.reason)}</p>
+                <p style="font-size:13.5px;color:var(--text-main);margin:0 0 14px;"><strong>Neden ayrıldı?</strong> ${esc(r.reason)}</p>
                 <div class="row">
                   <select id="assign-stu-${r.page_id}">${stuOpts}</select>
                   <select id="assign-book-${r.page_id}" title="Kitapçık türü">
@@ -1936,7 +2063,7 @@ html, body { overflow-x: clip; }
         blankList.innerHTML = `<p class="muted-note">Bu sınavda otomatik atlanan boş arka sayfa yok.</p>`;
       } else {
         blankList.innerHTML = blanks.map((b) => `
-          <div class="row" style="justify-content:space-between;padding:8px 10px;border:1px solid var(--border);border-radius:8px;background:#fff;margin-bottom:8px;">
+          <div class="row" style="justify-content:space-between;padding:8px 10px;border:1px solid var(--border);border-radius:8px;background:var(--bg-card);margin-bottom:8px;">
             <div>
               <strong>Paket #${b.batch_id}, PDF Sayfa ${b.batch_page}</strong>
               <div class="muted-note">Mürekkep: %${fmtNum(b.ink_percent)}${b.hint_text ? ` • ${esc(b.hint_text)}` : ""}</div>
@@ -1962,6 +2089,7 @@ html, body { overflow-x: clip; }
       const manualCount = paper.pages.filter((pg) => pg.status === "MANUAL_MATCHED").length;
       const rotCount = paper.pages.filter((pg) => pg.rotation_deg && pg.rotation_deg !== 0).length;
       const enhCount = paper.pages.filter((pg) => pg.enhanced_used).length;
+      const ovrCount = Object.values(paper.omr_results || {}).filter((rec) => rec && rec.manual_override).length;
 
       if (blindMode) {
         heading.textContent = `Anonim Kağıt #${paper.paper_id}`;
@@ -1972,7 +2100,7 @@ html, body { overflow-x: clip; }
       }
 
       metaBox.innerHTML = `
-        <div style="padding:11px 12px;border-radius:10px;background:#f8fafc;border:1px solid var(--border);">
+        <div style="padding:11px 12px;border-radius:10px;background:var(--bg-subtle);border:1px solid var(--border);">
           <div class="row" style="justify-content:space-between;">
             <strong style="font-size:13.5px;">Evrak Doğrulama</strong>
             <span class="badge ${manualCount ? "b-warn" : "b-ok"}">${manualCount ? "Kısmen Elle Eşleşti" : "HMAC İmzalı QR"}</span>
@@ -1981,6 +2109,7 @@ html, body { overflow-x: clip; }
             ${blindMode ? "Bölüm ve numara kör okuma nedeniyle gizlendi." : `Bölüm: ${esc(paper.department)}`} • Sayfa: ${paper.pages.length} / ${lastResults.exam.total_pages}
             ${rotCount ? `<br/>Otomatik yön düzeltme: <strong>${rotCount} sayfa</strong>` : ""}
             ${enhCount ? `<br/>Telefon/gölge kurtarma: <strong>${enhCount} sayfa</strong>` : ""}
+            ${ovrCount ? `<br/>Elle OMR düzeltmesi: <strong>${ovrCount} soru</strong>` : ""}
           </p>
         </div>`;
     }
@@ -2059,6 +2188,7 @@ html, body { overflow-x: clip; }
       const classicIndices = qTypes.map((qt, i) => (qt === "CLASSIC" ? i : null)).filter((v) => v !== null);
       const omrResults = paper.omr_results || {};
       const manualScores = paper.manual_scores || {};
+      const manualNotes = paper.manual_notes || {};
 
       let html = "";
       let omrSumCents = 0;
@@ -2073,7 +2203,7 @@ html, body { overflow-x: clip; }
           return `
             <tr>
               <td><strong>S${qKey}</strong><div class="muted-note">${fmtNum(weights[idx])}p</div></td>
-              <td>${rec && rec.marked ? `<strong>${esc(rec.marked)}</strong>` : "—"}<div class="muted-note">Anahtar: ${esc(exam.answer_key?.[qKey] || "?")}</div></td>
+              <td>${rec && rec.marked ? `<strong>${esc(rec.marked)}</strong>` : "—"}<div class="muted-note">Anahtar (${esc(paper.booklet)}): ${esc(rec?.correct_answer || exam.booklet_answer_keys?.[paper.booklet]?.[qKey] || exam.answer_key?.[qKey] || "?")}</div></td>
               <td><span class="badge ${stInfo.cls}">${stInfo.txt}</span></td>
               <td><strong>${rec && rec.earned !== null && rec.earned !== undefined ? fmtNum(rec.earned) : "—"}</strong></td>
               <td style="text-align:right;">
@@ -2106,11 +2236,16 @@ html, body { overflow-x: clip; }
           const qNum = String(idx + 1);
           const maxW = weights[idx];
           const val = manualScores[qNum] !== undefined ? manualScores[qNum] : "";
+          const noteVal = manualNotes[qNum] || "";
           return `
-            <div class="score-row">
-              <span style="font-size:13px;font-weight:600;">Soru ${qNum} <span class="muted-note">(maks. ${fmtNum(maxW)}p)</span></span>
-              <input type="number" class="demo-score-input" data-q="${qNum}" min="0" max="${maxW}" step="0.25"
-                     value="${esc(val)}" placeholder="0" style="width:84px;text-align:right;" />
+            <div class="classic-score-card">
+              <div class="classic-score-top">
+                <span style="font-size:13px;font-weight:600;">Soru ${qNum} <span class="muted-note">(maks. ${fmtNum(maxW)}p)</span></span>
+                <input type="number" class="demo-score-input" data-q="${qNum}" min="0" max="${maxW}" step="0.25"
+                       value="${esc(val)}" placeholder="0" style="width:84px;text-align:right;" />
+              </div>
+              <input type="text" class="demo-note-input" data-q="${qNum}" maxlength="400"
+                     value="${esc(noteVal)}" placeholder="İsteğe bağlı gerekçe notu (ör. formül doğru, işlem hatası -5p)" />
             </div>`;
         }).join("");
 
@@ -2119,7 +2254,7 @@ html, body { overflow-x: clip; }
             <strong style="font-size:13.8px;display:block;margin-bottom:6px;">Klasik Bölüm Puanlama</strong>
             <div style="display:flex;flex-direction:column;gap:7px;margin-bottom:10px;">${classicRows}</div>
             <div class="score-total-box" id="scoreTotalBox">
-              <span style="font-size:13px;font-weight:600;color:#1e3a8a;">Genel Toplam</span>
+              <span style="font-size:13px;font-weight:600;color:var(--brand);">Genel Toplam</span>
               <strong id="liveTotalScore">${fmtNum(paper.total_score ?? (omrSumCents / 100))} / 100</strong>
             </div>
             <p id="scoreInlineErr" class="inline-err hidden"></p>
@@ -2128,7 +2263,7 @@ html, body { overflow-x: clip; }
       } else {
         html += `
           <div class="score-total-box" id="scoreTotalBox">
-            <span style="font-size:13px;font-weight:600;color:#1e3a8a;">OMR Toplam Puan</span>
+            <span style="font-size:13px;font-weight:600;color:var(--brand);">OMR Toplam Puan</span>
             <strong id="liveTotalScore">${fmtNum(paper.total_score ?? (omrSumCents / 100))} / 100</strong>
           </div>`;
       }
@@ -2158,7 +2293,7 @@ html, body { overflow-x: clip; }
       document.getElementById("modalSub").textContent = "Salt-okunur tarama önizlemesi";
       document.getElementById("modalPageTabs").innerHTML = "";
       document.getElementById("modalMetaBox").innerHTML = `
-        <div style="padding:12px;border-radius:10px;background:#f8fafc;border:1px solid var(--border);">
+        <div style="padding:12px;border-radius:10px;background:var(--bg-subtle);border:1px solid var(--border);">
           <p class="muted-note">Bu görüntü yalnızca önizleme amaçlıdır. Kapatıp işleminize devam edebilirsiniz.</p>
         </div>`;
       document.getElementById("modalScoringArea").innerHTML = "";
@@ -2327,17 +2462,22 @@ html, body { overflow-x: clip; }
 
       if (e.target.id === "saveScoresBtn" && activeModalPaperId !== null) {
         const scores = {};
+        const notes = {};
         document.querySelectorAll(".demo-score-input").forEach((el) => {
           if (el.value.trim() !== "") scores[el.dataset.q] = parseFloat(el.value);
+        });
+        document.querySelectorAll(".demo-note-input").forEach((el) => {
+          const txt = el.value.trim();
+          if (txt) notes[el.dataset.q] = txt;
         });
         const res = await fetch(`/api/papers/${activeModalPaperId}/scores`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ scores }),
+          body: JSON.stringify({ scores, notes }),
         });
         const body = await res.json();
         if (!res.ok) return showToast(body.detail || "Puan kaydedilemedi.", "err");
-        showToast(`Puan kaydedildi — Genel toplam: ${fmtNum(body.total_score ?? 0)} / 100`, "ok");
+        showToast(`Puan ve notlar kaydedildi — Genel toplam: ${fmtNum(body.total_score ?? 0)} / 100`, "ok");
         await loadResults();
       }
     });
@@ -2362,6 +2502,11 @@ html, body { overflow-x: clip; }
     });
 
     document.addEventListener("change", async (e) => {
+      if (e.target.id === "akBookletSelect" && lastResults) {
+        selectedAkBooklet = e.target.value || "A";
+        renderAnswerKeyEditor(lastResults.exam);
+        return;
+      }
       if (e.target.id === "studentViewSelect") {
         studentViewPaperId = Number(e.target.value) || null;
         activeObjectionQ = null;
@@ -2390,11 +2535,18 @@ html, body { overflow-x: clip; }
       }
     });
 
-    document.getElementById("closeModalBtn").addEventListener("click", () => {
+    function closeSplitModal() {
       document.getElementById("splitModal").classList.add("hidden");
-    });
+      activeModalPaperId = null;
+    }
+    document.getElementById("closeModalBtn").addEventListener("click", closeSplitModal);
     document.getElementById("splitModal").addEventListener("click", (e) => {
-      if (e.target.id === "splitModal") document.getElementById("splitModal").classList.add("hidden");
+      if (e.target.id === "splitModal") closeSplitModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !document.getElementById("splitModal").classList.contains("hidden")) {
+        closeSplitModal();
+      }
     });
     document.getElementById("zoomImgBtn").addEventListener("click", () => {
       const img = document.getElementById("modalPreviewImg");
@@ -2418,6 +2570,7 @@ html, body { overflow-x: clip; }
       currentExamId = e.target.value;
       studentViewPaperId = null;
       activeObjectionQ = null;
+      selectedAkBooklet = "A";
       await loadResults();
     });
 
@@ -2517,6 +2670,7 @@ html, body { overflow-x: clip; }
       studentViewPaperId = null;
       activeObjectionQ = null;
       blindMode = false;
+      selectedAkBooklet = "A";
       await loadStudents();
       await loadExams();
       switchTab("papers");
@@ -2530,12 +2684,12 @@ html, body { overflow-x: clip; }
       const res = await fetch(`/api/exams/${encodeURIComponent(currentExamId)}/answer-key`, {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ answer_key }),
+        body: JSON.stringify({ booklet: selectedAkBooklet, answer_key }),
       });
       const body = await res.json();
       if (!res.ok) return showToast(body.detail || "Cevap anahtarı kaydedilemedi.", "err");
       await loadResults();
-      showToast(`Cevap anahtarı kaydedildi; ${body.regraded_papers} kağıt yeniden puanlandı.`, "ok");
+      showToast(`${selectedAkBooklet} kitapçığı anahtarı kaydedildi; ${body.regraded_papers} kağıt yeniden puanlandı.`, "ok");
     });
 
     document.getElementById("evenActiveWeightsBtn").addEventListener("click", () => {
@@ -2635,6 +2789,28 @@ html, body { overflow-x: clip; }
       switchTab("papers");
       showToast("Yeni demo sınav oluşturuldu ve seçildi.", "ok");
     });
+
+    const THEME_KEY = "obis_theme";
+    function applyTheme(theme) {
+      const isDark = theme === "dark";
+      if (isDark) document.documentElement.setAttribute("data-theme", "dark");
+      else document.documentElement.removeAttribute("data-theme");
+      const btn = document.getElementById("themeToggleBtn");
+      if (btn) btn.textContent = isDark ? "Aydınlık Tema" : "Koyu Tema";
+      const meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute("content", isDark ? "#141f2e" : "#134e78");
+    }
+    let initialTheme = "light";
+    try { initialTheme = localStorage.getItem(THEME_KEY) || "light"; } catch {}
+    applyTheme(initialTheme);
+
+    document.getElementById("themeToggleBtn")?.addEventListener("click", () => {
+      const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      try { localStorage.setItem(THEME_KEY, next); } catch {}
+      applyTheme(next);
+    });
+
+    document.getElementById("printAnalyticsBtn")?.addEventListener("click", () => window.print());
 
     (async () => {
       await loadStudents();
